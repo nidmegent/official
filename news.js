@@ -8,22 +8,17 @@ document.addEventListener("DOMContentLoaded", () => {
     NEWS FILTER
     ==================================================*/
 
-    const filterButtons = document.querySelectorAll(".news-filter__btn");
-    const newsCards = document.querySelectorAll(".news-card");
+    const filterButtons =
+        document.querySelectorAll(".news-filter__btn");
 
-    if (!filterButtons.length || !newsCards.length) {
-        console.warn("News filter: buttons or cards not found.");
-        return;
-    }
+    const newsCards =
+        document.querySelectorAll(".news-card");
 
+    const filterTimers = new WeakMap();
 
     filterButtons.forEach(button => {
 
         button.addEventListener("click", () => {
-
-            /*------------------------------------------
-            ACTIVE BUTTON
-            ------------------------------------------*/
 
             filterButtons.forEach(btn => {
                 btn.classList.remove("active");
@@ -31,34 +26,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
             button.classList.add("active");
 
-
-            /*------------------------------------------
-            GET CATEGORY
-            ------------------------------------------*/
-
             const filter = button.dataset.filter;
-
-
-            /*------------------------------------------
-            FILTER CARDS
-            ------------------------------------------*/
 
             newsCards.forEach(card => {
 
-                const category = card.dataset.category;
+                clearTimeout(filterTimers.get(card));
 
                 const match =
                     filter === "all" ||
-                    category === filter;
+                    card.dataset.category === filter;
 
                 if (match) {
 
                     card.classList.remove("is-hidden");
 
-                    // 少し遅らせて表示
-                    setTimeout(() => {
+                    const timer = setTimeout(() => {
+
                         card.classList.add("is-visible");
+
+                        filterTimers.delete(card);
+
                     }, 20);
+
+                    filterTimers.set(card, timer);
 
                 } else {
 
@@ -73,54 +63,57 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-
     /*==================================================
     INITIAL STATE
     ==================================================*/
 
     newsCards.forEach(card => {
-
         card.classList.add("is-visible");
-
     });
-
 
     /*==================================================
     FADE UP
     ==================================================*/
 
-    const fadeElements = document.querySelectorAll(".fade-up");
+    const fadeElements =
+        document.querySelectorAll(".fade-up");
 
-    if (fadeElements.length) {
-
-        const observer = new IntersectionObserver(
-            entries => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add("show");
-
-                        observer.unobserve(entry.target);
-
-                    }
-
-                });
-
-            },
-            {
-                threshold: 0.1
-            }
-        );
-
+    if (
+        !("IntersectionObserver" in window) ||
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) {
 
         fadeElements.forEach(element => {
-
-            observer.observe(element);
-
+            element.classList.add("show");
         });
 
+        return;
+
     }
+
+    const observer = new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (!entry.isIntersecting) return;
+
+                entry.target.classList.add("show");
+
+                observer.unobserve(entry.target);
+
+            });
+
+        },
+        {
+            threshold: 0.1
+        }
+    );
+
+    fadeElements.forEach(element => {
+        observer.observe(element);
+    });
 
 });
