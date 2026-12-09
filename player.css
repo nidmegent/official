@@ -16,13 +16,13 @@ NIDMEGENT PLAYER PROFILE
 PAGE
 ==================================================*/
 
-.player-page{
+.player-page {
 
-    background:#fff;
+    background: #fff;
 
-    min-height:100vh;
+    min-height: 100vh;
 
-    padding-top:95px;
+    padding-top: var(--nd-header-height, 95px);
 
 }
 
