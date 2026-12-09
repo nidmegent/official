@@ -1,95 +1,139 @@
+
 <!DOCTYPE html>
 <html lang="ja">
-<head>
-<!--==================== META ====================-->
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nidmegent Esports</title>
-<meta name="description" content="Nidmegent Esports Official WebSite">
-<meta name="theme-color" content="#ffffff">
-<!--==================== FONT ====================-->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon.ico" type="image/x-icon">
-<!--=================== REMIX ICON =================-->
-<link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
-<!--==================== SWIPER ====================-->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-<!--==================== CSS ====================-->
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<!--====================================
-LOADER
-=====================================-->
-<div class="loader">
-<div class="loader__content">
-<img src="logo/loader.png" alt="Nidmegent Esports" class="loader__logo">
-<div class="loader__line">
-<span></span>
-</div>
-</div>
-</div>
-<!--==================== CURSOR ====================-->
-<div class="cursor"></div>
 
-<!--==================== HEADER ====================-->
-<header class="header home-header">
-<div class="container">
-<a href="#" class="logo">
-<img src="logo/logo-back.png" alt="Nidmegent Logo">
-</a>
-</div>
-</header>
-<!--==================== MAIN ====================-->
-<main>
-<!--==================== HERO ====================-->
-<section class="hero">
-<img src="home.png" alt="nidmegenthome" class="hero__image">
-</section>
-</main>
-<!--==================== FOOTER ====================-->
-<footer class="footer">
-<div class="container">
-<div class="footer__top">
-<div class="footer__brand">
-<img src="logo/logo-back.png" alt="Nidmegent Logo">
-<p>Keep Pushing Forward. Claim the Top.</p>
-</div>
-<div class="footer__menu">
-<div>
-<h4>MENU</h4>
-<a href="about.html">ABOUT</a>
-<a href="players.html">PLAYERS</a>
-<a href="news.html">NEWS</a>
-<a href="sponsor.html">SPONSORS</a>
-<a href="recruit.html">RECRUIT</a>
-<a href="contact.html">CONTACT</a>
-</div>
-<div>
-<h4>COMPANY</h4>
-<a href="https://mellenastudio.github.io/official/">Mellena Studio</a>
-</div>
-<div>
-<h4>SOCIAL</h4>
-<a href="https://x.com/Nidmegent">X</a>
-<a href="https://www.youtube.com/@Nidmegent">YouTube</a>
-<a href="https://discord.com/invite/t7JfJrfwGf">Discord</a>
-<a href="blog.html">Blog</a>
-</div>
-</div>
-</div>
-<div class="footer__bottom">
-<span>© 2026 Nidmegent Esports. All Rights Reserved.</span>
-</div>
-</div>
-</footer>
-<!--==================== LIBRARIES ====================-->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<!--==================== SCRIPT ====================-->
-<script src="script.js"></script>
+<head>
+
+    <!--==================== META ====================-->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Nidmegent Esports</title>
+
+    <meta name="description"
+          content="Nidmegent Esports Official WebSite">
+
+    <meta name="theme-color" content="#ffffff">
+
+    <!--==================== FONT ====================-->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <!--==================== FAVICON ====================-->
+
+    <link rel="icon"
+          href="favicon.ico"
+          type="image/x-icon">
+
+    <!--==================== REMIX ICON ====================-->
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+          rel="stylesheet">
+
+    <!--==================== SWIPER ====================-->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <!--==================== CSS ====================-->
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="common.css">
+
+</head>
+
+<body>
+
+    <!--==================================================
+    LOADER
+    ==================================================-->
+
+    <div class="loader">
+
+        <div class="loader__content">
+
+            <img
+                src="logo/loader.png"
+                alt="Nidmegent Esports"
+                class="loader__logo"
+            >
+
+            <div class="loader__line">
+
+                <span></span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!--==================== CURSOR ====================-->
+
+    <div class="cursor"></div>
+
+    <!--==================================================
+    COMMON HEADER
+    ==================================================-->
+
+    <div id="site-header"></div>
+
+    <!--==================================================
+    MAIN
+    ==================================================-->
+
+    <main>
+
+        <!--==================== HERO ====================-->
+
+        <section class="hero">
+
+            <img
+                src="home.png"
+                alt="Nidmegent Esports"
+                class="hero__image"
+            >
+
+        </section>
+
+    </main>
+
+    <!--==================================================
+    COMMON FOOTER
+    ==================================================-->
+
+    <div id="site-footer"></div>
+
+    <!--==================================================
+    LIBRARIES
+    ==================================================-->
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!--==================================================
+    SCRIPT
+    ==================================================-->
+
+    <script src="common.js"></script>
+
+    <script src="script.js"></script>
+
 </body>
+
 </html>
