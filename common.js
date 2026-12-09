@@ -8,21 +8,20 @@ COMMON COMPONENTS
 
     "use strict";
 
-/*==================================================
-SITE ROOT & PATH RESOLVER
-==================================================*/
+    /*==================================================
+    SITE ROOT & PATH RESOLVER
+    ==================================================*/
 
-const SITE_ROOT = new URL(
-    "./",
-    document.currentScript.src
-);
+    const SITE_ROOT = new URL(
+        "./",
+        document.currentScript.src
+    );
 
-function resolvePath(path) {
+    function resolvePath(path) {
+        return new URL(path, SITE_ROOT).href;
+    }
 
-    return new URL(path, SITE_ROOT).href;
 
-}
-    
     /*==================================================
     CONFIG
     ==================================================*/
@@ -70,62 +69,51 @@ function resolvePath(path) {
 
     };
 
+
     /*==================================================
-CURRENT PAGE
-==================================================*/
+    CURRENT PAGE
+    ==================================================*/
 
-const currentPath =
-    window.location.pathname;
+    const currentPath = window.location.pathname;
 
-const relativePath =
-    currentPath.startsWith(SITE_ROOT.pathname)
-        ? currentPath.slice(SITE_ROOT.pathname.length)
-        : currentPath;
+    const relativePath =
+        currentPath.startsWith(SITE_ROOT.pathname)
+            ? currentPath.slice(SITE_ROOT.pathname.length)
+            : currentPath;
 
-const currentPage =
-    relativePath || "index.html";
+    const currentPage = relativePath || "index.html";
 
-const isHome =
-    currentPage === "index.html";
+    const isHome = currentPage === "index.html";
 
 
-/*==================================================
-ACTIVE PAGE
-==================================================*/
+    /*==================================================
+    ACTIVE PAGE
+    ==================================================*/
 
-function isCurrentPage(href) {
+    function isCurrentPage(href) {
 
-    if (currentPage === href) {
+        if (currentPage === href) {
+            return true;
+        }
 
-        return true;
+        if (
+            href === "news.html" &&
+            currentPage.startsWith("news/")
+        ) {
+            return true;
+        }
 
-    }
+        if (
+            href === "recruit.html" &&
+            currentPage.startsWith("recruit-")
+        ) {
+            return true;
+        }
 
-    /* NEWS DETAIL */
-
-    if (
-        href === "news.html" &&
-        currentPage.startsWith("news/")
-    ) {
-
-        return true;
-
-    }
-
-    /* RECRUIT DETAIL */
-
-    if (
-        href === "recruit.html" &&
-        currentPage.startsWith("recruit-")
-    ) {
-
-        return true;
+        return false;
 
     }
 
-    return false;
-
-}
 
     /*==================================================
     NAVIGATION HTML
@@ -150,14 +138,14 @@ function isCurrentPage(href) {
 
     }
 
+
     /*==================================================
     HEADER
     ==================================================*/
 
     function createHeader() {
 
-        const target =
-            document.getElementById("site-header");
+        const target = document.getElementById("site-header");
 
         if (!target) return;
 
@@ -167,14 +155,14 @@ function isCurrentPage(href) {
 
                 <div class="nd-container nd-header__inner">
 
-                    
-<a href="${resolvePath("index.html")}" class="nd-logo">
-    <img
-        src="${resolvePath(CONFIG.logo)}"
-        alt="Nidmegent Esports"
-    >
-</a>
+                    <a href="${resolvePath("index.html")}" class="nd-logo">
 
+                        <img
+                            src="${resolvePath(CONFIG.logo)}"
+                            alt="Nidmegent Esports"
+                        >
+
+                    </a>
 
                     ${isHome ? "" : `
 
@@ -212,6 +200,7 @@ function isCurrentPage(href) {
 
     }
 
+
     /*==================================================
     FOOTER LINK
     ==================================================*/
@@ -220,23 +209,21 @@ function isCurrentPage(href) {
 
         return items.map(item => {
 
-            const external =
-                /^https?:\/\//i.test(item.href);
+            const external = /^https?:\/\//i.test(item.href);
 
             return `
-
                 <a
                     href="${resolvePath(item.href)}"
                     ${external ? 'target="_blank" rel="noopener noreferrer"' : ""}
                 >
                     ${item.name}
                 </a>
-
             `;
 
         }).join("");
 
     }
+
 
     /*==================================================
     FOOTER
@@ -244,8 +231,7 @@ function isCurrentPage(href) {
 
     function createFooter() {
 
-        const target =
-            document.getElementById("site-footer");
+        const target = document.getElementById("site-footer");
 
         if (!target) return;
 
@@ -261,13 +247,14 @@ function isCurrentPage(href) {
 
                         <div class="nd-footer__brand">
 
-                            
-<a href="${resolvePath("index.html")}">
-    <img
-        src="${resolvePath(CONFIG.logo)}"
-        alt="Nidmegent Esports"
-    >
-</a>
+                            <a href="${resolvePath("index.html")}">
+
+                                <img
+                                    src="${resolvePath(CONFIG.logo)}"
+                                    alt="Nidmegent Esports"
+                                >
+
+                            </a>
 
                             <p>${CONFIG.slogan}</p>
 
@@ -320,20 +307,16 @@ function isCurrentPage(href) {
 
     }
 
+
     /*==================================================
     MOBILE MENU
     ==================================================*/
 
     function initMobileMenu() {
 
-        const menu =
-            document.querySelector(".nd-menu");
-
-        const nav =
-            document.querySelector(".nd-nav");
-
-        const header =
-            document.querySelector(".nd-header");
+        const menu = document.querySelector(".nd-menu");
+        const nav = document.querySelector(".nd-nav");
+        const header = document.querySelector(".nd-header");
 
         if (!menu || !nav || !header) return;
 
@@ -367,9 +350,7 @@ function isCurrentPage(href) {
         nav.querySelectorAll("a").forEach(link => {
 
             link.addEventListener("click", () => {
-
                 setMenu(false);
-
             });
 
         });
@@ -377,9 +358,7 @@ function isCurrentPage(href) {
         document.addEventListener("click", event => {
 
             if (!header.contains(event.target)) {
-
                 setMenu(false);
-
             }
 
         });
@@ -401,14 +380,13 @@ function isCurrentPage(href) {
         window.addEventListener("resize", () => {
 
             if (window.innerWidth > 900) {
-
                 setMenu(false);
-
             }
 
         });
 
     }
+
 
     /*==================================================
     FOOTER ANIMATION
@@ -416,8 +394,7 @@ function isCurrentPage(href) {
 
     function initFooterAnimation() {
 
-        const footer =
-            document.querySelector(".nd-footer");
+        const footer = document.querySelector(".nd-footer");
 
         if (!footer) return;
 
@@ -433,6 +410,7 @@ function isCurrentPage(href) {
         footer.classList.add("is-animated");
 
         const observer = new IntersectionObserver(
+
             entries => {
 
                 entries.forEach(entry => {
@@ -448,14 +426,17 @@ function isCurrentPage(href) {
                 });
 
             },
+
             {
                 threshold: 0
             }
+
         );
 
         observer.observe(footer);
 
     }
+
 
     /*==================================================
     INITIALIZE
@@ -464,14 +445,9 @@ function isCurrentPage(href) {
     function init() {
 
         createHeader();
-
         createFooter();
-
         initMobileMenu();
-
         initFooterAnimation();
-
-        console.log("NIDMEGENT COMMON COMPONENTS READY");
 
     }
 
