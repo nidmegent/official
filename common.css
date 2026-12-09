@@ -473,3 +473,29 @@ REDUCED MOTION
     }
 
 }
+
+
+/*==================================================
+LOGO ANIMATION DISABLE
+==================================================*/
+
+.nd-logo,
+.nd-logo img,
+.nd-footer__brand img {
+
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+
+    cursor: default;
+
+}
+
+.nd-logo:hover,
+.nd-logo:active,
+.nd-footer__brand a:hover img,
+.nd-footer__brand a:active img {
+
+    transform: none !important;
+
+}
