@@ -34,7 +34,6 @@ document.addEventListener("DOMContentLoaded", () => {
             publicKey: EMAILJS_PUBLIC_KEY
         });
 
-        console.log("EmailJS initialized");
 
     } else {
 
@@ -256,8 +255,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         event.preventDefault();
 
-        console.log("FAN LETTER submit");
-
         if (!validateForm()) {
 
             return;
@@ -318,24 +315,12 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
 
-        console.log(
-            "Sending:",
-            templateParams
-        );
+                try {
 
-
-        try {
-
-            const result = await emailjs.send(
+            await emailjs.send(
                 EMAILJS_SERVICE_ID,
                 EMAILJS_TEMPLATE_ID,
                 templateParams
-            );
-
-
-            console.log(
-                "EmailJS success:",
-                result
             );
 
 
@@ -395,7 +380,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             console.error(
                 "FAN LETTER SEND ERROR:",
-                error
             );
 
 
