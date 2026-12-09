@@ -67,34 +67,6 @@
     margin-inline:auto;
 }
 
-
-/* ==================================================
-   HEADER
-================================================== */
-
-.blog-page .header{
-    background:
-        rgba(255,255,255,.92);
-
-    backdrop-filter:
-        blur(20px);
-
-    -webkit-backdrop-filter:
-        blur(20px);
-
-    border-bottom:
-        1px solid rgba(0,0,0,.05);
-}
-
-.blog-page .header .nav__list a{
-    color:#111111;
-}
-
-.blog-page .header .nav__list a:hover{
-    color:var(--blog-red);
-}
-
-
 /* ==================================================
    HERO
 ================================================== */
@@ -2150,18 +2122,6 @@
 
     }
 
-}
-
-/* ==================================================
-   FOOTER LOGO
-   INDEX PAGE SIZE
-================================================== */
-
-.blog-page .footer__brand img{
-    height:42px;
-    width:auto;
-    max-width:none;
-    object-fit:contain;
 }
 
 /*==================================================
