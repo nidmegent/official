@@ -8,35 +8,16 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
 <!-- Favicon -->
 <link rel="icon" href="favicon.ico" type="image/x-icon">
-<!-- Common CSS -->
 <link rel="stylesheet" href="style.css">
-<!-- Contact CSS -->
 <link rel="stylesheet" href="contact.css">
+<link rel="stylesheet" href="common.css">
 </head>
 <body>
 <!--==================================================
-HEADER
+COMMON HEADER
 ==================================================-->
-<header class="header">
-<div class="container">
-<!-- Logo -->
-<a href="index.html" class="logo">
-<img src="logo/logo-back.png" alt="Nidmegent Logo">
-</a>
-<!-- Navigation -->
-<nav class="nav">
-<ul class="nav__list">
-<li><a href="about.html">ABOUT</a></li>
-<li><a href="players.html">PLAYERS</a></li>
-<li><a href="news.html">NEWS</a></li>
-<li><a href="sponsor.html">SPONSORS</a></li>
-<li><a href="recruit.html">RECRUIT</a></li>
-<li><a href="contact.html" class="active">CONTACT</a></li>
-</ul>
-</nav>
-
-</div>
-</header>
+<div id="site-header"></div>
+  
 <!--=================================================
 CONTACT HERO
 ==================================================-->
@@ -133,12 +114,11 @@ CONTACT FORM
 <select id="category" name="category" required>
 <option value="" selected disabled>Select Category</option>
 <option value="加入についてのご相談">加入についてのご相談</option>
-<option value="加入についてのご相談">加入についてのご相談</option>
 <option value="パートナー提携について">パートナー提携について</option>
 <option value="NIDMEGENT BUSINESS SPACEについて">NIDMEGENT BUSINESS SPACEについて</option>
 <option value="主催イベントについて">主催イベントについて</option>
 <option value="NAGI CUSTOMについて">NAGI CUSTOMについて</option>
-<option value="取材・メディア関連について>取材・メディア関連について</option>
+<option value="取材・メディア関連について">取材・メディア関連について</option>
 <option value="その他">その他</option>
 </select>
 </div>
@@ -162,56 +142,23 @@ CONTACT FORM
 </section>
 </main>
 <!--==================================================
-FOOTER
+COMMON FOOTER
 ==================================================-->
-<footer class="footer">
-<div class="container">
-<div class="footer__top">
-<!-- BRAND -->
-<div class="footer__brand">
-<img src="logo/logo-back.png" alt="Nidmegent Logo">
-<p>Keep Pushing Forward. Claim the Top.</p>
-</div>
-<!-- MENU -->
-<div class="footer__menu">
-<!-- MENU -->
-<div>
-<h4>MENU</h4>
-<a href="about.html">ABOUT</a>
-<a href="players.html">PLAYERS</a>
-<a href="news.html">NEWS</a>
-<a href="sponsor.html">SPONSORS</a>
-<a href="recruit.html">RECRUIT</a>
-<a href="contact.html" class="active">CONTACT</a>
-</div>
-<!-- COMPANY -->
-<div>
-<h4>COMPANY</h4>
-<a href="https://mellenastudio.github.io/official/" target="_blank"rel="noopener noreferrer">Mellena Studio</a>
-</div>
-<!-- SOCIAL -->
-<div>
-<h4>SOCIAL</h4>
-<a href="https://x.com/Nidmegent" target="_blank" rel="noopener noreferrer">X</a>
-<a href="https://www.youtube.com/@Nidmegent" target="_blank" rel="noopener noreferrer">YouTube</a>
-<a href="https://discord.com/invite/t7JfJrfwGfp" target="_blank" rel="noopener noreferrer">Discord</a>
-<a href="blog.html">BLOG</a>
-</div>
-</div>
-</div>
-<!-- FOOTER BOTTOM -->
-<div class="footer__bottom">
-<span>© 2026 Nidmegent Esports. All Rights Reserved.</span>
-</div>
-</div>
-</footer>
-<!--====================================
+<div id="site-footer"></div>
+
+<!--==================================================
 EMAILJS
-=====================================-->
+==================================================-->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<!--====================================
+
+<!--==================================================
+COMMON SCRIPT
+==================================================-->
+<script src="common.js"></script>
+
+<!--==================================================
 CONTACT SCRIPT
-=====================================-->
+==================================================-->
 <script src="contact.js"></script>
 </body>
 </html>
