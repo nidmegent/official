@@ -20,9 +20,6 @@ DOM READY
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("RECRUIT FORM JS LOADED");
-
-
     /*==================================================
     EMAILJS INIT
     ==================================================*/
@@ -38,8 +35,6 @@ document.addEventListener("DOMContentLoaded", () => {
     emailjs.init({
         publicKey: EMAILJS_PUBLIC_KEY
     });
-
-    console.log("EmailJS initialized");
 
 
     /*==================================================
@@ -61,12 +56,15 @@ document.addEventListener("DOMContentLoaded", () => {
     SUBMIT
     ==================================================*/
 
-    form.addEventListener("submit", async (event) => {
+        form.addEventListener("submit", async (event) => {
 
         event.preventDefault();
 
-        console.log("FORM SUBMIT START");
-
+        form.querySelectorAll(
+            ".form-success, .submit-error"
+        ).forEach(element => {
+            element.remove();
+        });
 
         /*==================================================
         BUTTON
@@ -194,16 +192,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
 
-            const result = await emailjs.send(
+            await emailjs.send(
                 EMAILJS_SERVICE_ID,
                 EMAILJS_TEMPLATE_ID,
                 templateParams
-            );
-
-
-            console.log(
-                "EmailJS SUCCESS:",
-                result
             );
 
 
@@ -280,10 +272,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
 
-            console.error(
-                "EmailJS ERROR:",
-                error
-            );
+        console.error("Recruit form submission failed.");
 
 
             /*==================================================
