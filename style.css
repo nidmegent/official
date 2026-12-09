@@ -2754,3 +2754,23 @@ team.js add css
     filter:blur(20px);
 
 }
+
+
+/*==================================================
+HOME HEADER
+==================================================*/
+
+.header.home-header,
+.header.home-header.active{
+
+    background:transparent;
+
+    backdrop-filter:none;
+
+    -webkit-backdrop-filter:none;
+
+    box-shadow:none;
+
+    border:none;
+
+}
