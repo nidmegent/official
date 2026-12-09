@@ -290,7 +290,14 @@ const playerId = params.get("id");
 /*==================================================
 PLAYER
 ==================================================*/
-const player = players[playerId];
+const player =
+    playerId &&
+    Object.prototype.hasOwnProperty.call(
+        players,
+        playerId
+    )
+        ? players[playerId]
+        : null;
 /*==================================================
 ERROR
 ==================================================*/
