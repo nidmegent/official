@@ -35,49 +35,6 @@
   max-width: 100%;
 }
 
-
-/* =====================================================
-   HEADER
-===================================================== */
-
-.about-page .header {
-  background: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition:
-    background 0.35s ease,
-    box-shadow 0.35s ease;
-}
-
-.about-page .header.scrolled {
-  background: rgba(255, 255, 255, 0.97);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
-}
-
-.about-page .nav__list a {
-  transition: color 0.25s ease;
-}
-
-.about-page .nav__list a:hover,
-.about-page .nav__list a.active {
-  color: var(--about-red);
-}
-
-.about-page .about-menu-toggle {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--about-border);
-  background: #ffffff;
-  color: var(--about-black);
-  font-size: 1.5rem;
-  cursor: pointer;
-}
-
-
 /* =====================================================
    HERO
 ===================================================== */
@@ -941,33 +898,6 @@
   transform: translateY(0);
 }
 
-
-/* =====================================================
-   FOOTER
-===================================================== */
-
-.about-page .footer {
-  background: #101010;
-  color: #ffffff;
-}
-
-.about-page .footer__brand p {
-  color: #b7b7b7;
-}
-
-.about-page .footer__menu a {
-  transition: color 0.25s ease;
-}
-
-.about-page .footer__menu a:hover {
-  color: #ff506f;
-}
-
-.about-page .footer__bottom {
-  border-top-color: rgba(255, 255, 255, 0.13);
-}
-
-
 /* =====================================================
    RESPONSIVE
 ===================================================== */
@@ -1001,46 +931,6 @@
 
 
 @media (max-width: 760px) {
-  .about-page .about-menu-toggle {
-    display: inline-flex;
-  }
-
-  .about-page .header .container {
-    position: relative;
-  }
-
-  .about-page .nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    z-index: 100;
-    padding: 20px;
-    border: 1px solid var(--about-border);
-    background: #ffffff;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-  }
-
-  .about-page .nav.about-nav-open {
-    display: block;
-  }
-
-  .about-page .nav__list {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-
-  .about-page .nav__list li {
-    width: 100%;
-  }
-
-  .about-page .nav__list a {
-    display: block;
-    padding: 14px 8px;
-  }
 
   .about-page .about-hero {
     min-height: auto;
