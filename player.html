@@ -1,126 +1,202 @@
+
 <!DOCTYPE html>
 <html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLAYER | Nidmegent Esports</title>
-<link rel="icon" href="favicon.ico" type="image/x-icon">
-<meta name="description" content="Nidmegent Esports Player Profile">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="player.css">
-</head>
-<body>
-<!-- =========================================
-HEADER
-========================================= -->
-<header class="header">
-<div class="container">
-<a href="index.html" class="logo">
-<img src="logo/logo-back.png" alt="Nidmegent Logo">
-</a>
-<nav class="nav">
-<ul class="nav__list">
-<li><a href="about.html">ABOUT</a></li>
-<li><a href="players.html" class="active">PLAYERS</a></li>
-<li> <a href="news.html">NEWS</a></li>
-<li><a href="sponsor.html">SPONSORS</a></li>
-</li><a href="recruit.html">RECRUIT</a></li>
-<li><a href="contact.html">CONTACT</a></li>
-</ul>
-</nav>
 
-</div>
-</header>
-<!-- =========================================
-PLAYER PROFILE
-========================================= -->
-<main class="player-page">
-<!-- =====================================
-PROFILE
-====================================== -->
-<section class="player-profile">
-<div class="player-container">
-<div class="player-photo">
-<img id="playerImage" src=""alt="">
-</div>
-<!-- INFO -->
-<div class="player-information">
-<span id="playerRole" class="player-role">ATHLETE</span>
-<h1 id="playerName" class="player-name">Player</h1>
-<div class="player-basic">
-<span id="playerRealName">-</span>
-<span id="playerBirthday">-</span>
-</div>
-<div class="player-social">
-<a id="playerX" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
-<i class="fa-brands fa-x-twitter"></i>
-</a>
-<a id="playerYoutube" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-<i class="fa-brands fa-youtube"></i>
-</a>
-<a id="playerTwitch" href="#" target="_blank" rel="noopener noreferrer" aria-label="Twitch">
-<i class="fa-brands fa-twitch"></i>
-</a>
-</div>
-<div class="player-description">
-<p id="playerDescription">-</p>
-</div>
-</div>
-</div>
-</section>
-<!-- =====================================
-RESULTS
-====================================== -->
-<section class="player-result">
-<div class="player-container">
-<h2>RESULT</h2>
-<div id="playerResults"></div>
-</section>
-  
-</main>
-<!-- =========================================
-FOOTER
-========================================= -->
-<footer class="footer">
-<div class="container">
-<div class="footer__top">
-<div class="footer__brand">
-<img src="logo/logo-back.png" alt="Nidmegent Logo">
-<p>Keep Pushing Forward. Claim the Top.</p>
-</div>
-<div class="footer__menu">
-<div>
-<h4>MENU</h4>
-<a href="about.html">ABOUT</a>
-<a href="players.html">PLAYERS</a>
-<a href="news.html">NEWS</a>
-<a href="sponsor.html">SPONSORS</a>
-<a href="recruit.html">RECRUIT</a>
-<a href="contact.html">CONTACT</a>
-</div>
-<div>
-<h4>COMPANY</h4>
-<a href="https://mellenastudio.github.io/official/" target="_blank">Mellena Studio</a>
-</div>
-<div>
-<h4>SOCIAL</h4>
-<a href="https://x.com/Nidmegent" target="_blank">X</a>
-<a href="https://www.youtube.com/@Nidmegent" target="_blank">YouTube</a>
-<a href="https://discord.com/invite/t7JfJrfwGf" target="_blank">Discord</a>
-<a href="blog.html">BLOG</a>
-</div>
-</div>
-</div>
-<div class="footer__bottom">
-<span>© 2026 Nidmegent Esports. All Rights Reserved.</span>
-</div>
-</div>
-</footer>
-<script src="script.js"></script>
-<script src="player.js"></script>
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PLAYER | Nidmegent Esports</title>
+
+    <meta name="description"
+          content="Nidmegent Esports Player Profile">
+
+    <link rel="icon"
+          href="favicon.ico"
+          type="image/x-icon">
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+          rel="stylesheet">
+
+    <!-- ICONS -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="player.css">
+
+    <link rel="stylesheet" href="common.css">
+
+</head>
+
+<body>
+
+    <!--==================================================
+    COMMON HEADER
+    ==================================================-->
+
+    <div id="site-header"></div>
+
+
+    <!--==================================================
+    PLAYER PROFILE
+    ==================================================-->
+
+    <main class="player-page">
+
+        <!--==================================================
+        PROFILE
+        ==================================================-->
+
+        <section class="player-profile">
+
+            <div class="player-container">
+
+                <!-- PLAYER PHOTO -->
+
+                <div class="player-photo">
+
+                    <img
+                        id="playerImage"
+                        src="player/comingsoon.png"
+                        alt=""
+                    >
+
+                </div>
+
+
+                <!-- PLAYER INFORMATION -->
+
+                <div class="player-information">
+
+                    <span
+                        id="playerRole"
+                        class="player-role"
+                    >
+                        ATHLETE
+                    </span>
+
+                    <h1
+                        id="playerName"
+                        class="player-name"
+                    >
+                        Player
+                    </h1>
+
+
+                    <!-- BASIC INFORMATION -->
+
+                    <div class="player-basic">
+
+                        <span id="playerRealName">-</span>
+
+                        <span id="playerBirthday">-</span>
+
+                    </div>
+
+
+                    <!-- SOCIAL LINKS -->
+
+                    <div class="player-social">
+
+                        <a
+                            id="playerX"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="X"
+                        >
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+
+                        <a
+                            id="playerYoutube"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="YouTube"
+                        >
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+
+                        <a
+                            id="playerTwitch"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Twitch"
+                        >
+                            <i class="fa-brands fa-twitch"></i>
+                        </a>
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="player-description">
+
+                        <p id="playerDescription">-</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!--==================================================
+        RESULTS
+        ==================================================-->
+
+        <section class="player-result">
+
+            <div class="player-container">
+
+                <h2>RESULT</h2>
+
+                <div id="playerResults"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!--==================================================
+    COMMON FOOTER
+    ==================================================-->
+
+    <div id="site-footer"></div>
+
+
+    <!--==================================================
+    JAVASCRIPT
+    ==================================================-->
+
+    <script src="common.js"></script>
+
+    <script src="player.js"></script>
+
 </body>
+
 </html>
