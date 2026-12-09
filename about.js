@@ -13,83 +13,23 @@
 // GASのウェブアプリURLを設定
 const GAS_API_URL = "https://script.google.com/macros/s/AKfycbyu9Pp9wFQf2fQbpSmnz_jNrp2J7qgBbLZN57a9FPDmmtVrptMrs3PKymGalMoR8B-L0Q/exec";
 
-
 /* =====================================================
    DOM READY
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-  initHeader();
-  initMobileMenu();
-  initScrollReveal();
-  initAchievements();
-  initNumberCounters();
-  initBirthdaySection();
-  initSmoothScroll();
+
+    initScrollReveal();
+
+    initAchievements();
+
+    initNumberCounters();
+
+    initBirthdaySection();
+
+    initSmoothScroll();
+
 });
-
-
-/* =====================================================
-   HEADER
-===================================================== */
-
-function initHeader() {
-  const header = document.querySelector(".about-page .header");
-
-  if (!header) return;
-
-  const updateHeader = () => {
-    header.classList.toggle("scrolled", window.scrollY > 40);
-  };
-
-  updateHeader();
-
-  window.addEventListener("scroll", updateHeader, {
-    passive: true
-  });
-}
-
-
-/* =====================================================
-   MOBILE MENU
-===================================================== */
-
-function initMobileMenu() {
-  const button = document.querySelector(".about-menu-toggle");
-  const nav = document.querySelector(".about-page .nav");
-
-  if (!button || !nav) return;
-
-  button.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("about-nav-open");
-
-    button.setAttribute("aria-expanded", String(isOpen));
-    button.innerHTML = isOpen
-      ? '<i class="ri-close-line"></i>'
-      : '<i class="ri-menu-line"></i>';
-  });
-
-  nav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("about-nav-open");
-
-      button.setAttribute("aria-expanded", "false");
-      button.innerHTML = '<i class="ri-menu-line"></i>';
-    });
-  });
-
-  document.addEventListener("click", event => {
-    if (
-      !nav.contains(event.target)
-      && !button.contains(event.target)
-    ) {
-      nav.classList.remove("about-nav-open");
-      button.setAttribute("aria-expanded", "false");
-      button.innerHTML = '<i class="ri-menu-line"></i>';
-    }
-  });
-}
-
 
 /* =====================================================
    SCROLL REVEAL
