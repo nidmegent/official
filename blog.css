@@ -2163,3 +2163,67 @@
     max-width:none;
     object-fit:contain;
 }
+
+/*==================================================
+COMMON HEADER & FOOTER
+==================================================*/
+
+.blog-page .nd-header {
+    background: var(--nd-black);
+    color: var(--nd-white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+}
+
+
+/*==================================================
+NAVIGATION & FOOTER LINK
+==================================================*/
+
+.blog-page .nd-nav a,
+.blog-page .nd-footer__menu a {
+    color: var(--nd-white);
+}
+
+.blog-page .nd-nav a:hover,
+.blog-page .nd-nav a.is-current,
+.blog-page .nd-footer__menu a:hover {
+    color: var(--nd-red);
+}
+
+
+/*==================================================
+LOGO SIZE
+==================================================*/
+
+.blog-page .nd-logo img,
+.blog-page .nd-footer__brand img {
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+}
+
+
+/*==================================================
+LOGO ANIMATION DISABLE
+==================================================*/
+
+.blog-page .nd-logo,
+.blog-page .nd-logo img,
+.blog-page .nd-footer__brand a,
+.blog-page .nd-footer__brand img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    cursor: pointer;
+}
+
+
+/*==================================================
+HERO HEADER OFFSET
+==================================================*/
+
+.blog-page .blog-hero {
+    margin-top: var(--nd-header-height);
+}
