@@ -127,14 +127,12 @@ COMMON COMPONENTS
                 <div class="nd-container nd-header__inner">
 
                     
-<div class="nd-logo">
-
+<a href="index.html" class="nd-logo">
     <img
         src="${CONFIG.logo}"
         alt="Nidmegent Esports"
     >
-
-</div>
+</a>
 
 
                     ${isHome ? "" : `
@@ -223,11 +221,12 @@ COMMON COMPONENTS
                         <div class="nd-footer__brand">
 
                             
-<img
-    src="${CONFIG.logo}"
-    alt="Nidmegent Esports"
->
-
+<a href="index.html">
+    <img
+        src="${CONFIG.logo}"
+        alt="Nidmegent Esports"
+    >
+</a>
 
                             <p>${CONFIG.slogan}</p>
 
