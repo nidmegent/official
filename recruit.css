@@ -1297,3 +1297,47 @@
     }
 
 }
+
+/*==================================================
+COMMON HEADER & FOOTER
+==================================================*/
+
+.recruit-page .nd-header {
+    background: var(--nd-black);
+    color: var(--nd-white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+}
+
+/* NAVIGATION */
+
+.recruit-page .nd-nav a,
+.recruit-page .nd-footer__menu a {
+    color: var(--nd-white);
+}
+
+.recruit-page .nd-nav a:hover,
+.recruit-page .nd-nav a.is-current,
+.recruit-page .nd-footer__menu a:hover {
+    color: var(--nd-red);
+}
+
+/* LOGO SIZE */
+
+.recruit-page .nd-logo img,
+.recruit-page .nd-footer__brand img {
+    width: auto;
+}
+
+/* LOGO ANIMATION DISABLE */
+
+.recruit-page .nd-logo,
+.recruit-page .nd-logo img,
+.recruit-page .nd-footer__brand a,
+.recruit-page .nd-footer__brand img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    cursor: pointer;
+}
