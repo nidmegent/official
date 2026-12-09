@@ -86,7 +86,7 @@ COMMON COMPONENTS
     const isHome = currentPage === "index.html";
 
 
-    /*==================================================
+        /*==================================================
     ACTIVE PAGE
     ==================================================*/
 
@@ -96,12 +96,25 @@ COMMON COMPONENTS
             return true;
         }
 
+        /* PLAYER PROFILE */
+
+        if (
+            href === "players.html" &&
+            currentPage === "player.html"
+        ) {
+            return true;
+        }
+
+        /* NEWS DETAIL */
+
         if (
             href === "news.html" &&
             currentPage.startsWith("news/")
         ) {
             return true;
         }
+
+        /* RECRUIT DETAIL */
 
         if (
             href === "recruit.html" &&
