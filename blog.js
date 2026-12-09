@@ -5,7 +5,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    /* ==================================================
+        /* ==================================================
        CATEGORY FILTER
     ================================================== */
 
@@ -15,72 +15,57 @@ document.addEventListener("DOMContentLoaded", () => {
     const blogCards =
         document.querySelectorAll(".blog-card");
 
+    const filterTimers = new WeakMap();
 
     if (
         categoryButtons.length > 0 &&
         blogCards.length > 0
     ) {
 
-        categoryButtons.forEach((button) => {
+        categoryButtons.forEach(button => {
 
             button.addEventListener("click", () => {
 
-                const filter =
-                    button.dataset.filter;
+                const filter = button.dataset.filter;
 
-
-                /* ------------------------------
-                   ACTIVE BUTTON
-                ------------------------------ */
-
-                categoryButtons.forEach((item) => {
-
+                categoryButtons.forEach(item => {
                     item.classList.remove("active");
-
                 });
 
                 button.classList.add("active");
 
+                blogCards.forEach(card => {
 
-                /* ------------------------------
-                   FILTER CARDS
-                ------------------------------ */
+                    clearTimeout(
+                        filterTimers.get(card)
+                    );
 
-                blogCards.forEach((card) => {
-
-                    const category =
-                        card.dataset.category;
-
-
-                    if (
+                    const match =
                         filter === "all" ||
-                        category === filter
-                    ) {
+                        card.dataset.category === filter;
+
+                    if (match) {
 
                         card.style.display = "";
-
-                        requestAnimationFrame(() => {
-
-                            card.style.opacity = "1";
-
-                            card.style.transform =
-                                "translateY(0)";
-
-                        });
+                        card.style.opacity = "1";
+                        card.style.transform =
+                            "translateY(0)";
 
                     } else {
 
                         card.style.opacity = "0";
-
                         card.style.transform =
                             "translateY(15px)";
 
-                        setTimeout(() => {
+                        const timer = setTimeout(() => {
 
-                            card.style.display =
-                                "none";
+                            card.style.display = "none";
+
+                            filterTimers.delete(card);
 
                         }, 300);
+
+                        filterTimers.set(card, timer);
 
                     }
 
@@ -91,8 +76,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     }
-
-
     /* ==================================================
        CARD INITIAL STATE
     ================================================== */
@@ -367,11 +350,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.body.classList.add(
         "blog-ready"
-    );
-
-
-    console.log(
-        "Nidmegent Blog initialized."
     );
 
 });
