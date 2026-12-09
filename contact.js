@@ -34,11 +34,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-        console.log(
+    console.log(
             "%cEmailJS initialized",
             "color:#2962FF;font-weight:bold;"
         );
-
     } else {
 
         console.error(
@@ -107,55 +106,43 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
 
-    if ("IntersectionObserver" in window) {
+        if (
+        "IntersectionObserver" in window &&
+        !window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) {
 
-        const observer =
-            new IntersectionObserver(
+        const observer = new IntersectionObserver(
+            entries => {
 
-                entries => {
+                entries.forEach(entry => {
 
-                    entries.forEach(
-                        entry => {
+                    if (!entry.isIntersecting) return;
 
-                            if (
-                                entry.isIntersecting
-                            ) {
+                    entry.target.classList.add("show");
 
-                                entry.target
-                                    .classList
-                                    .add("show");
+                    observer.unobserve(entry.target);
 
-                                observer
-                                    .unobserve(
-                                        entry.target
-                                    );
+                });
 
-                            }
-
-                        }
-                    );
-
-                },
-
-                {
-
-                    threshold:0.12
-
-                }
-
-            );
-
-
-        fadeItems.forEach(
-            item => {
-
-                observer.observe(item);
-
+            },
+            {
+                threshold: 0.12
             }
         );
 
-    }
+        fadeItems.forEach(item => {
+            observer.observe(item);
+        });
 
+    } else {
+
+        fadeItems.forEach(item => {
+            item.classList.add("show");
+        });
+
+    }
 
     console.log(
         "%cNIDMEGENT CONTACT PAGE READY",
@@ -520,11 +507,7 @@ async function handleFormSubmit(event) {
 
     } catch (error) {
 
-        console.error(
-            "EmailJS Error:",
-            error
-        );
-
+    console.error("Contact form submission failed.");
 
         /*==============================================
         ERROR
