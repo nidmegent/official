@@ -1,3 +1,4 @@
+
 /*==================================================
 SPONSOR PAGE
 ==================================================*/
@@ -11,7 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const fadeElements =
         document.querySelectorAll(".fade-up");
 
-
     const observer =
         new IntersectionObserver(
 
@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 entries.forEach(entry => {
 
-                    if(entry.isIntersecting){
+                    if (entry.isIntersecting) {
 
                         entry.target.classList.add("show");
 
@@ -34,38 +34,15 @@ document.addEventListener("DOMContentLoaded", () => {
             },
 
             {
-                threshold:.12
+                threshold: .12
             }
 
         );
-
 
     fadeElements.forEach(element => {
 
         observer.observe(element);
 
     });
-
-
-    /*==================================================
-    MOBILE MENU
-    ==================================================*/
-
-    const menu =
-        document.querySelector(".menu");
-
-    const nav =
-        document.querySelector(".nav");
-
-
-    if(menu && nav){
-
-        menu.addEventListener("click", () => {
-
-            nav.classList.toggle("active");
-
-        });
-
-    }
 
 });
