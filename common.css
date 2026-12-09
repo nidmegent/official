@@ -496,3 +496,70 @@ LOGO ANIMATION DISABLE
 .nd-footer__brand a:active img {
     transform: none !important;
 }
+
+/*==================================================
+HEADER & FOOTER DESIGN NORMALIZE
+==================================================*/
+
+.nd-header,
+.nd-footer {
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: normal;
+    box-sizing: border-box;
+}
+
+.nd-header *,
+.nd-footer * {
+    box-sizing: border-box;
+}
+
+/* HEADER NAVIGATION */
+
+.nd-nav a {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+}
+
+/* FOOTER BRAND */
+
+.nd-footer__brand p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+/* FOOTER MENU TITLE */
+
+.nd-footer__menu h4 {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 20px;
+    letter-spacing: 3px;
+    margin: 0 0 20px;
+}
+
+/* FOOTER MENU LINK */
+
+.nd-footer__menu a {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    margin: 0 0 13px;
+}
+
+.nd-footer__menu a:last-child {
+    margin-bottom: 0;
+}
+
+/* FOOTER COPYRIGHT */
+
+.nd-footer__bottom {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+}
