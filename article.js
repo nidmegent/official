@@ -103,10 +103,3 @@ document.addEventListener("DOMContentLoaded", () => {
     ==================================================*/
 
     document.body.classList.add("article-loaded");
-
-    console.log(
-        "%cNIDMEGENT ARTICLE READY",
-        "color:#2962FF;font-size:16px;font-weight:bold;"
-    );
-
-});
