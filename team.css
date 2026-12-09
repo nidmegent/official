@@ -1109,5 +1109,61 @@ background:#fff;
 }
 
 /*==================================================
-END
+COMMON HEADER & FOOTER
 ==================================================*/
+
+.nd-header {
+    background: var(--nd-black);
+    color: var(--nd-white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+}
+
+/* NAVIGATION */
+
+.nd-nav a,
+.nd-footer__group a {
+    color: var(--nd-white);
+}
+
+.nd-nav a:hover,
+.nd-nav a.is-current,
+.nd-footer__group a:hover {
+    color: var(--nd-red);
+}
+
+/* HEADER LOGO */
+
+.nd-logo img {
+    width: auto;
+}
+
+/* FOOTER LOGO */
+
+.nd-footer__brand img {
+    width: auto;
+}
+
+/* LOGO ANIMATION DISABLE */
+
+.nd-logo,
+.nd-logo img,
+.nd-footer__brand a,
+.nd-footer__brand img {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    cursor: pointer;
+}
+
+/* PRINT */
+
+@media print {
+
+    .nd-header,
+    .nd-footer {
+        display: none !important;
+    }
+
+}
