@@ -1029,28 +1029,7 @@
     opacity:1;
 
     transform:translateY(0);
-}
 
-
-/* ==================================================
-   12. FOOTER
-================================================== */
-
-.recruit-page .footer{
-    background:#111;
-
-    color:#fff;
-
-    border-top:1px solid #282828;
-}
-
-.recruit-page .footer a{
-    color:#fff;
-}
-
-.recruit-page .footer a:hover{
-    color:var(--recruit-red);
-}
 
 
 /* ==================================================
@@ -1085,14 +1064,6 @@
 ================================================== */
 
 @media(max-width:900px){
-
-    .recruit-nav{
-        display:none;
-    }
-
-    .recruit-menu{
-        display:flex;
-    }
 
     .join-hero{
         min-height:auto;
@@ -1142,18 +1113,6 @@
 
     .recruit-container{
         width:90%;
-    }
-
-    .recruit-header__inner{
-        width:90%;
-    }
-
-    .recruit-logo img{
-        height:32px;
-    }
-
-    .recruit-mobile-menu{
-        top:70px;
     }
 
     .join-hero{
