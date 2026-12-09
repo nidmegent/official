@@ -1,13 +1,13 @@
-/* ==================================================
-   NIDMEGENT RECRUIT JS
-================================================== */
+
+/*==================================================
+NIDMEGENT RECRUIT JS
+==================================================*/
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    
-    /* ==================================================
-       SCROLL REVEAL
-    ================================================== */
+    /*==================================================
+    SCROLL REVEAL
+    ==================================================*/
 
     const revealElements =
         document.querySelectorAll(".reveal");
@@ -25,9 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             return;
                         }
 
-                        entry.target.classList.add(
-                            "show"
-                        );
+                        entry.target.classList.add("show");
 
                         revealObserver.unobserve(
                             entry.target
@@ -61,14 +59,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* ==================================================
-       RECRUIT POSITION CARDS
-    ================================================== */
+    /*==================================================
+    RECRUIT POSITION CARDS
+    ==================================================*/
 
     const positionCards =
-    document.querySelectorAll(
-        ".role-item"
-    );
+        document.querySelectorAll(".role-item");
 
     if (
         "IntersectionObserver" in window &&
@@ -86,9 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             return;
                         }
 
-                        entry.target.classList.add(
-                            "show"
-                        );
+                        entry.target.classList.add("show");
 
                         positionObserver.unobserve(
                             entry.target
@@ -122,99 +116,45 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* ==================================================
-       HEADER SCROLL
-    ================================================== */
-
-    const header =
-        document.querySelector(
-            ".recruit-header"
-        );
-
-    if (header) {
-
-        const updateHeader =
-            () => {
-
-                if (window.scrollY > 30) {
-
-                    header.classList.add(
-                        "scrolled"
-                    );
-
-                } else {
-
-                    header.classList.remove(
-                        "scrolled"
-                    );
-
-                }
-
-            };
-
-        window.addEventListener(
-            "scroll",
-            updateHeader,
-            {
-                passive: true
-            }
-        );
-
-        /* 初期状態 */
-
-        updateHeader();
-
-    }
-
-
-    /* ==================================================
-       SMOOTH ANCHOR
-    ================================================== */
+    /*==================================================
+    SMOOTH ANCHOR
+    ==================================================*/
 
     document
         .querySelectorAll('a[href^="#"]')
         .forEach(link => {
 
-            link.addEventListener(
-                "click",
-                event => {
+            link.addEventListener("click", event => {
 
-                    const targetId =
-                        link.getAttribute("href");
+                const targetId =
+                    link.getAttribute("href");
 
-                    if (
-                        !targetId ||
-                        targetId === "#"
-                    ) {
-                        return;
-                    }
-
-                    const target =
-                        document.querySelector(
-                            targetId
-                        );
-
-                    if (!target) {
-                        return;
-                    }
-
-                    event.preventDefault();
-
-                    target.scrollIntoView({
-                        behavior: "smooth",
-                        block: "start"
-                    });
-
+                if (!targetId || targetId === "#") {
+                    return;
                 }
-            );
+
+                const target =
+                    document.querySelector(targetId);
+
+                if (!target) {
+                    return;
+                }
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            });
 
         });
 
 
-    /* ==================================================
-       CURRENT YEAR
-       ※ HTMLに .current-year がある場合のみ
-    ================================================== */
+    /*==================================================
+    CURRENT YEAR
+    ==================================================*/
 
     document
         .querySelectorAll(".current-year")
