@@ -146,19 +146,38 @@ progress.className = "scroll-progress";
 
 document.body.appendChild(progress);
 
-window.addEventListener("scroll",()=>{
+function updateScrollProgress() {
 
     const total =
         document.documentElement.scrollHeight
         - window.innerHeight;
 
-    const percent =
-        (window.scrollY / total) * 100;
+    const percent = total > 0
+        ? Math.min(
+            100,
+            Math.max(
+                0,
+                (window.scrollY / total) * 100
+            )
+        )
+        : 0;
 
-    progress.style.width =
-        percent + "%";
+    progress.style.width = percent + "%";
 
-});
+}
+
+window.addEventListener(
+    "scroll",
+    updateScrollProgress,
+    { passive: true }
+);
+
+window.addEventListener(
+    "resize",
+    updateScrollProgress
+);
+
+updateScrollProgress();
 
 
 /*==================================================
@@ -172,8 +191,6 @@ window.addEventListener("resize",()=>{
     ScrollTrigger.refresh();
 
 });
-
-console.log("TEAM PAGE READY");
 
 /*==================================================
 
@@ -457,6 +474,3 @@ window.addEventListener("load",()=>{
     ScrollTrigger.refresh();
 
 });
-
-console.log("%cTEAM PAGE READY",
-"color:#2962FF;font-size:18px;font-weight:bold;");
