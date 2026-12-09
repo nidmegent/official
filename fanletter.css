@@ -35,14 +35,16 @@
     color:var(--fan-red);
 }
 
-
 /* =========================================================
    HERO
 ========================================================= */
 
 .fanletter-hero{
     position:relative;
-    min-height:calc(100vh - 95px);
+
+    min-height:calc(
+        100vh - var(--nd-header-height, 95px)
+    );
 
     display:flex;
     align-items:center;
@@ -1194,4 +1196,43 @@
 
 .fanletter-submit.is-loading{
     pointer-events:none;
+}
+
+
+/*==================================================
+COMMON HEADER & FOOTER
+==================================================*/
+
+.fanletter-page .nd-header {
+    background: var(--nd-black);
+    color: var(--nd-white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+}
+
+.fanletter-page .nd-nav a,
+.fanletter-page .nd-footer__menu a {
+    color: var(--nd-white);
+}
+
+.fanletter-page .nd-nav a:hover,
+.fanletter-page .nd-nav a.is-current,
+.fanletter-page .nd-footer__menu a:hover {
+    color: var(--nd-red);
+}
+
+.fanletter-page .nd-logo img,
+.fanletter-page .nd-footer__brand img {
+    width: auto;
+}
+
+.fanletter-page .nd-logo,
+.fanletter-page .nd-logo img,
+.fanletter-page .nd-footer__brand a,
+.fanletter-page .nd-footer__brand img {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    cursor: pointer;
 }
