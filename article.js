@@ -1,74 +1,9 @@
+
 /*==================================================
 NIDMEGENT ARTICLE JS
 ==================================================*/
 
 document.addEventListener("DOMContentLoaded", () => {
-
-
-    /*==================================================
-    HEADER
-    ==================================================*/
-
-    const header = document.querySelector(".header");
-
-    if (header) {
-
-        const updateHeader = () => {
-
-            if (window.scrollY > 50) {
-
-                header.classList.add("active");
-
-            } else {
-
-                header.classList.remove("active");
-
-            }
-
-        };
-
-        updateHeader();
-
-        window.addEventListener(
-            "scroll",
-            updateHeader,
-            { passive:true }
-        );
-
-    }
-
-
-
-    /*==================================================
-    MOBILE MENU
-    ==================================================*/
-
-    const menu = document.querySelector(".menu");
-
-    const nav = document.querySelector(".nav");
-
-    if (menu && nav) {
-
-        menu.addEventListener("click", () => {
-
-            nav.classList.toggle("active");
-
-        });
-
-
-        document.querySelectorAll(".nav a").forEach(link => {
-
-            link.addEventListener("click", () => {
-
-                nav.classList.remove("active");
-
-            });
-
-        });
-
-    }
-
-
 
     /*==================================================
     ARTICLE FADE
@@ -78,40 +13,48 @@ document.addEventListener("DOMContentLoaded", () => {
         ".article-body > *"
     );
 
+    if (
+        "IntersectionObserver" in window &&
+        !window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) {
 
-    const observer = new IntersectionObserver(
+        const observer = new IntersectionObserver(
 
-        entries => {
+            entries => {
 
-            entries.forEach(entry => {
+                entries.forEach(entry => {
 
-                if (entry.isIntersecting) {
+                    if (entry.isIntersecting) {
 
-                    entry.target.classList.add("article-visible");
+                        entry.target.classList.add(
+                            "article-visible"
+                        );
 
-                    observer.unobserve(entry.target);
+                        observer.unobserve(entry.target);
 
-                }
+                    }
 
-            });
+                });
 
-        },
+            },
 
-        {
-            threshold:.1
-        }
+            {
+                threshold: .1
+            }
 
-    );
+        );
 
+        fadeItems.forEach(item => {
 
-    fadeItems.forEach(item => {
+            item.classList.add("article-fade");
 
-        item.classList.add("article-fade");
+            observer.observe(item);
 
-        observer.observe(item);
+        });
 
-    });
-
+    }
 
 
     /*==================================================
@@ -120,7 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const copyButton =
         document.querySelector(".copy-link");
-
 
     if (copyButton) {
 
@@ -132,10 +74,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     window.location.href
                 );
 
-
                 copyButton.innerHTML =
                     '<i class="ri-check-line"></i>';
-
 
                 setTimeout(() => {
 
@@ -143,7 +83,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         '<i class="ri-link"></i>';
 
                 }, 1800);
-
 
             } catch (error) {
 
@@ -159,13 +98,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-
     /*==================================================
     PAGE READY
     ==================================================*/
 
     document.body.classList.add("article-loaded");
-
 
     console.log(
         "%cNIDMEGENT ARTICLE READY",
