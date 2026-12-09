@@ -8,6 +8,21 @@ COMMON COMPONENTS
 
     "use strict";
 
+/*==================================================
+SITE ROOT & PATH RESOLVER
+==================================================*/
+
+const SITE_ROOT = new URL(
+    "./",
+    document.currentScript.src
+);
+
+function resolvePath(path) {
+
+    return new URL(path, SITE_ROOT).href;
+
+}
+    
     /*==================================================
     CONFIG
     ==================================================*/
@@ -56,35 +71,61 @@ COMMON COMPONENTS
     };
 
     /*==================================================
-    CURRENT PAGE
-    ==================================================*/
+CURRENT PAGE
+==================================================*/
 
-    const currentPage =
-        window.location.pathname.split("/").pop()
-        || "index.html";
+const currentPath =
+    window.location.pathname;
 
-    const isHome = currentPage === "index.html";
+const relativePath =
+    currentPath.startsWith(SITE_ROOT.pathname)
+        ? currentPath.slice(SITE_ROOT.pathname.length)
+        : currentPath;
 
-    /*==================================================
-    ACTIVE PAGE
-    ==================================================*/
+const currentPage =
+    relativePath || "index.html";
 
-    function isCurrentPage(href) {
+const isHome =
+    currentPage === "index.html";
 
-        if (currentPage === href) {
-            return true;
-        }
 
-        if (
-            href === "recruit.html" &&
-            currentPage.startsWith("recruit-")
-        ) {
-            return true;
-        }
+/*==================================================
+ACTIVE PAGE
+==================================================*/
 
-        return false;
+function isCurrentPage(href) {
+
+    if (currentPage === href) {
+
+        return true;
 
     }
+
+    /* NEWS DETAIL */
+
+    if (
+        href === "news.html" &&
+        currentPage.startsWith("news/")
+    ) {
+
+        return true;
+
+    }
+
+    /* RECRUIT DETAIL */
+
+    if (
+        href === "recruit.html" &&
+        currentPage.startsWith("recruit-")
+    ) {
+
+        return true;
+
+    }
+
+    return false;
+
+}
 
     /*==================================================
     NAVIGATION HTML
@@ -98,7 +139,7 @@ COMMON COMPONENTS
 
             return `
                 <a
-                    href="${item.href}"
+                    href="${resolvePath(item.href)}"
                     ${active ? 'class="is-current" aria-current="page"' : ""}
                 >
                     ${item.name}
@@ -127,9 +168,9 @@ COMMON COMPONENTS
                 <div class="nd-container nd-header__inner">
 
                     
-<a href="index.html" class="nd-logo">
+<a href="${resolvePath("index.html")}" class="nd-logo">
     <img
-        src="${CONFIG.logo}"
+        src="${resolvePath(CONFIG.logo)}"
         alt="Nidmegent Esports"
     >
 </a>
@@ -185,7 +226,7 @@ COMMON COMPONENTS
             return `
 
                 <a
-                    href="${item.href}"
+                    href="${resolvePath(item.href)}"
                     ${external ? 'target="_blank" rel="noopener noreferrer"' : ""}
                 >
                     ${item.name}
@@ -221,9 +262,9 @@ COMMON COMPONENTS
                         <div class="nd-footer__brand">
 
                             
-<a href="index.html">
+<a href="${resolvePath("index.html")}">
     <img
-        src="${CONFIG.logo}"
+        src="${resolvePath(CONFIG.logo)}"
         alt="Nidmegent Esports"
     >
 </a>
