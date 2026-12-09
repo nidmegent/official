@@ -1,6 +1,5 @@
-
 /*==================================================
-SPONSOR PAGE
+NIDMEGENT SPONSOR PAGE
 ==================================================*/
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -12,37 +11,42 @@ document.addEventListener("DOMContentLoaded", () => {
     const fadeElements =
         document.querySelectorAll(".fade-up");
 
-    const observer =
-        new IntersectionObserver(
+    if (
+        !("IntersectionObserver" in window) ||
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) {
 
-            entries => {
+        fadeElements.forEach(element => {
+            element.classList.add("show");
+        });
 
-                entries.forEach(entry => {
+        return;
 
-                    if (entry.isIntersecting) {
+    }
 
-                        entry.target.classList.add("show");
+    const observer = new IntersectionObserver(
+        entries => {
 
-                        observer.unobserve(
-                            entry.target
-                        );
+            entries.forEach(entry => {
 
-                    }
+                if (!entry.isIntersecting) return;
 
-                });
+                entry.target.classList.add("show");
 
-            },
+                observer.unobserve(entry.target);
 
-            {
-                threshold: .12
-            }
+            });
 
-        );
+        },
+        {
+            threshold: 0.12
+        }
+    );
 
     fadeElements.forEach(element => {
-
         observer.observe(element);
-
     });
 
 });
