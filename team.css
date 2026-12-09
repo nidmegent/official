@@ -87,128 +87,7 @@ COMMON
     font-weight:900;
     letter-spacing:-.05em;
 }
-/*==================================================
-HEADER
-==================================================*/
-.header{
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:var(--header);
-    z-index:9999;
-    transition:.35s;
-}
-.header.active{
-    background:rgba(255,255,255,.88);
-    backdrop-filter:blur(18px);
-    box-shadow:0 12px 40px rgba(0,0,0,.05);
-}
-.header .container{
-    height:100%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-/*==================================================
-LOGO
-==================================================*/
-.logo{
-    display:flex;
-    align-items:center;
-}
-.logo img{
-    height:42px;
-    width:auto;
-}
-/*==================================================
-NAVIGATION
-==================================================*/
-.nav{
-    display:flex;
-    align-items:center;
-}
-.nav__list{
-    display:flex;
-    align-items:center;
-    gap:48px;
-}
-.nav__list a{
-    position:relative;
-    font-size:.92rem;
-    font-weight:700;
-    letter-spacing:.08em;
-    transition:var(--transition);
-}
-.nav__list a::after{
-    content:"";
-    position:absolute;
-    left:0;
-    bottom:-8px;
-    width:0;
-    height:2px;
-    background:var(--blue);
-    transition:.35s;
-}
-.nav__list a:hover{
-    color:var(--blue);
-}
-.nav__list a:hover::after,
-.nav__list a.active::after{
-    width:100%;
-}
-.nav__list a.active{
-    color:var(--blue);
-}
-/*==================================================
-MENU BUTTON
-==================================================*/
-/*==================================================
-HEADER MOBILE
-==================================================*/
-@media(max-width:900px){
-    .menu{
-        display:block;
-        font-size:1.8rem;
-    }
-    .nav{
-        position:fixed;
-        top:92px;
-        left:0;
-        width:100%;
-        background:#fff;
-        display:none;
-        border-top:1px solid var(--border);
-        z-index:999;
-    }
-    .nav.active{
-        display:block;
-    }
-    .nav__list{
-        flex-direction:column;
-        gap:0;
-    }
-    .nav__list li{
-        border-bottom:1px solid var(--border);
-    }
-    .nav__list a{
-        display:block;
-        padding:24px;
-    }
-    .footer__top{
-        flex-direction:column;
-        gap:50px;
-    }
-    .footer__menu{
-        flex-direction:column;
-        gap:40px;
-    }
-    .footer__bottom{
-        flex-direction:column;
-        gap:16px;
-        text-align:center;
-    }
-}
+
 /*==================================================
 SMALL MOBILE
 ==================================================*/
@@ -796,60 +675,6 @@ JOIN US
     box-shadow:0 20px 40px rgba(41,98,255,.35);
 }
 /*==================================================
-FOOTER
-==================================================*/
-.footer{
-    background:#111;
-    color:#ffffff;
-    border-top:1px solid var(--line);
-}
-.footer__top{
-    display:grid;
-    grid-template-columns:1.3fr 2fr;
-    gap:80px;
-    padding:90px 0;
-}
-.footer__brand img{
-    height:42px;
-    width:auto;
-    margin-bottom:20px;
-}
-.footer__brand p{
-    color:var(--white);
-    max-width:340px;
-    line-height:1.8;
-}
-.footer__menu{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:50px;
-}
-.footer__menu h4{
-    margin-bottom:20px;
-    font-size:14px;
-    letter-spacing:3px;
-    color:var(--blue);
-}
-.footer__menu a{
-    display:block;
-    margin-bottom:16px;
-    color:var(--white);
-    transition:var(--transition);
-}
-.footer__menu a:hover{
-    color:var(--blue);
-    transform:translateX(5px);
-}
-.footer__bottom{
-    border-top:1px solid var(--line);
-    padding:28px 0;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    color:var(--white);
-    font-size:14px;
-}
-/*==================================================
 RESPONSIVE
 ==================================================*/
 @media(max-width:1200px){
@@ -858,42 +683,6 @@ RESPONSIVE
         grid-template-columns:repeat(2,1fr);
         column-gap:45px;
         row-gap:65px;
-    }
-}
-@media(max-width:900px){
-    .menu{
-        display:flex;
-    }
-    .nav{
-        position:fixed;
-        top:92px;
-        left:0;
-        width:100%;
-        background:#fff;
-        border-top:1px solid var(--border);
-        display:none;
-    }
-    .nav.active{
-        display:block;
-    }
-    .nav__list{
-        flex-direction:column;
-        gap:0;
-    }
-    .nav__list li{
-        border-bottom:1px solid var(--border);
-    }
-    .nav__list a{
-        display:block;
-        padding:22px 28px;
-    }
-    .footer__top{
-        flex-direction:column;
-        gap:50px;
-    }
-    .footer__menu{
-        flex-direction:column;
-        gap:35px;
     }
 }
 @media(max-width:768px){
@@ -1025,15 +814,17 @@ transform:none;
 /*==================================================
 PRINT
 ==================================================*/
-@media print{
-.header,
-.footer,
-.join{
-display:none;
-}
-body{
-background:#fff;
-}
+
+@media print {
+
+    .join {
+        display: none;
+    }
+
+    body {
+        background: #fff;
+    }
+
 }
 .section-ja{
     display:inline-block;
@@ -1053,59 +844,6 @@ background:#fff;
     width:10px;
     height:2px;
     background:#2962FF;
-}
-
-/*==================================================
-   PLAYERS FOOTER
-   ABOUT PAGEと同じスマホレイアウト
-==================================================*/
-
-@media (max-width: 768px){
-
-    .footer{
-        width:100%;
-        overflow:hidden;
-    }
-
-    /* フッター上部を完全に縦並び */
-    .footer__top{
-        display:grid !important;
-        grid-template-columns:1fr !important;
-        gap:70px !important;
-        padding:80px 0 !important;
-    }
-
-    /* ブランド */
-    .footer__brand{
-        width:100% !important;
-    }
-
-    /* MENU / COMPANY / SOCIAL */
-    .footer__menu{
-        display:grid !important;
-        grid-template-columns:1fr !important;
-        gap:55px !important;
-        width:100% !important;
-    }
-
-    /* 各カラム */
-    .footer__menu > div{
-        width:100% !important;
-    }
-
-    /* 見出し */
-    .footer__menu h4{
-        margin-bottom:28px;
-    }
-
-    /* フッター下部 */
-    .footer__bottom{
-        display:flex !important;
-        flex-direction:column !important;
-        gap:14px !important;
-        text-align:center;
-    }
-
 }
 
 /*==================================================
