@@ -27,7 +27,6 @@ window.addEventListener("load", () => {
 
 });
 
-
 /*==================================================
 
 HEADER
@@ -36,21 +35,23 @@ HEADER
 
 const header = document.querySelector(".header");
 
-window.addEventListener("scroll", () => {
+if (header && !header.classList.contains("home-header")) {
 
-    if (!header) return;
+    window.addEventListener("scroll", () => {
 
-    if (window.scrollY > 80) {
+        if (window.scrollY > 80) {
 
-        header.classList.add("active");
+            header.classList.add("active");
 
-    } else {
+        } else {
 
-        header.classList.remove("active");
+            header.classList.remove("active");
 
-    }
+        }
 
-});
+    });
+
+}
 
 /*==================================================
 MOBILE MENU
