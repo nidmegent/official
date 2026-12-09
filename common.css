@@ -19,16 +19,6 @@ COMMON DESIGN SYSTEM
 COMMON RESET
 ==================================================*/
 
-.nd-header *,
-.nd-footer * {
-    box-sizing: border-box;
-}
-
-.nd-header,
-.nd-footer {
-    font-family: "Inter", sans-serif;
-}
-
 .nd-header a,
 .nd-footer a {
     text-decoration: none;
@@ -93,8 +83,6 @@ LOGO
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
-
-    transition: transform var(--nd-transition);
 }
 
 .nd-logo img {
@@ -102,10 +90,6 @@ LOGO
     width: auto;
     height: 50px;
     object-fit: contain;
-}
-
-.nd-logo:hover {
-    transform: scale(1.05);
 }
 
 /*==================================================
@@ -232,28 +216,18 @@ FOOTER BRAND
 
 .nd-footer__brand img {
     display: block;
-
     width: auto;
     height: 42px;
-
     margin-bottom: 24px;
-
-    transition: transform var(--nd-transition);
 }
 
 .nd-footer__brand a {
     display: inline-block;
 }
 
-.nd-footer__brand a:hover img {
-    transform: scale(1.05);
-}
-
 .nd-footer__brand p {
     margin: 0;
-
     max-width: 340px;
-
     color: var(--nd-white);
     font-size: 14px;
     line-height: 1.8;
@@ -486,15 +460,6 @@ LOGO ANIMATION DISABLE
     animation: none !important;
     transform: none !important;
     cursor: pointer;
-}
-
-.nd-logo:hover,
-.nd-logo:active,
-.nd-footer__brand a:hover,
-.nd-footer__brand a:active,
-.nd-footer__brand a:hover img,
-.nd-footer__brand a:active img {
-    transform: none !important;
 }
 
 /*==================================================
