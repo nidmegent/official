@@ -129,21 +129,6 @@ results: [
 {date: "Scrims：",title: "ECSL ApexLegends CL Scrims",rank: "Group7"}
 ]},
 
-arufu: {
-role: "VALORANT",
-name: "arufu",
-realName: "JOIND：2025.8",
-birthday: "BIRTHDAY：09/29",
-image: "player/arufu.png",
-x: "https://x.com/arfy_vl",
-youtube: "#",
-twitch: "https://www.twitch.tv/arfy_ry",
-description: "VALORANTシーンで存在感を放つ、実力派プレイヤー",
-results: [
-{date: "大会実況：",title: "StreamerValorantCustom 2",rank: ""},
-{date: "PREMIER：",title: "V25 Act4 INTERMEDIATE3",rank: "Playoff進出権獲得"}
-]},
-
 keto: {
 role: "VALORANT",
 name: "keto",
