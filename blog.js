@@ -6,39 +6,6 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     /* ==================================================
-       HEADER
-    ================================================== */
-
-    const header = document.querySelector(".header");
-
-    if (header) {
-
-        const updateHeader = () => {
-
-            if (window.scrollY > 40) {
-
-                header.classList.add("active");
-
-            } else {
-
-                header.classList.remove("active");
-
-            }
-
-        };
-
-        updateHeader();
-
-        window.addEventListener(
-            "scroll",
-            updateHeader,
-            { passive: true }
-        );
-
-    }
-
-
-    /* ==================================================
        CATEGORY FILTER
     ================================================== */
 
@@ -393,43 +360,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
     }
-
-
-    /* ==================================================
-       CURRENT PAGE
-    ================================================== */
-
-    const currentPath =
-        window.location.pathname;
-
-
-    document
-        .querySelectorAll(".nav__list a")
-        .forEach((link) => {
-
-            const href =
-                link.getAttribute("href");
-
-            if (!href) {
-                return;
-            }
-
-
-            if (
-                href === "blog.html" &&
-                currentPath.endsWith(
-                    "blog.html"
-                )
-            ) {
-
-                link.classList.add(
-                    "current"
-                );
-
-            }
-
-        });
-
 
     /* ==================================================
        PAGE READY
