@@ -1139,3 +1139,16 @@ NID OS - COMPACT FOOTER
     }
 
 }
+
+/*==================================================
+PC HEADER LOGO SIZE
+==================================================*/
+
+@media (min-width: 901px) {
+
+    .nd-header .nd-logo img {
+        height: 65px;
+        width: auto;
+    }
+
+}
