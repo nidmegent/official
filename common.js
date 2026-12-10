@@ -275,30 +275,11 @@ COMMON COMPONENTS
 
                         <div class="nd-footer__menu nd-os">
 
-    <!-- OS TOP BAR -->
-
-    <div class="nd-os__topbar">
-
-        <div class="nd-os__identity">
-            <span class="nd-os__indicator"></span>
-            NID <strong>OS.</strong>
-        </div>
-
-        <span class="nd-os__version">
-            SYSTEM / V.1.0
-        </span>
-
-    </div>
-
+<div class="nd-footer__menu nd-os">
 
     <!-- OS DESKTOP -->
 
     <div class="nd-os__desktop">
-
-        <div class="nd-os__caption">
-            NIDMEGENT NAVIGATION SYSTEM
-        </div>
-
 
         <!-- MENU WINDOW -->
 
@@ -359,29 +340,6 @@ COMMON COMPONENTS
                 ${createLinks(CONFIG.social)}
 
             </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- OS TASKBAR -->
-
-    <div class="nd-os__taskbar">
-
-        <span class="nd-os__start">
-            NID OS
-        </span>
-
-        <span class="nd-os__task">
-            OFFICIAL WEBSITE
-        </span>
-
-        <div class="nd-os__status">
-
-            <span class="nd-os__status-dot"></span>
-
-            READY
 
         </div>
 
