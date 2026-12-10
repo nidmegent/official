@@ -700,3 +700,343 @@ PLAYERS / CRIMSON SPIRIT
 END OF KYOTO CINEMATIC — WHITE EDITION
 
 ==================================================*/
+
+/*==================================================
+
+KYOTO CINEMATIC — WHITE EDITION
+
+PLAYER / SILENT STRENGTH
+
+墨・竹林
+
+==================================================*/
+
+
+/*==================================================
+01. THEME SETTINGS
+==================================================*/
+
+.kyoto-page.kyoto-player {
+
+    --kyoto-base: #ffffff;
+
+    --kyoto-accent: #71875c;
+
+    --kyoto-glow: rgba(113, 135, 92, 0.12);
+
+    --kyoto-line: rgba(113, 135, 92, 0.10);
+
+    --kyoto-pattern-size: 120px 180px;
+
+    background-color: #ffffff;
+
+}
+
+
+/*==================================================
+02. BAMBOO PATTERN
+==================================================*/
+
+.kyoto-player {
+
+    --kyoto-pattern:
+
+        /* BAMBOO STEM */
+
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 18px,
+            var(--kyoto-line) 19px,
+            var(--kyoto-line) 21px,
+            transparent 22px,
+            transparent 26px,
+            var(--kyoto-line) 27px,
+            transparent 28px,
+            transparent 120px
+        ),
+
+        /* BAMBOO SHADOW */
+
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 75px,
+            rgba(113, 135, 92, 0.045) 76px,
+            rgba(113, 135, 92, 0.045) 82px,
+            transparent 83px,
+            transparent 120px
+        );
+
+}
+
+
+/*==================================================
+03. FULL PAGE BACKGROUND
+==================================================*/
+
+.kyoto-player main {
+
+    position: relative;
+
+    isolation: isolate;
+
+    background-color: #ffffff;
+
+    background-image:
+
+        /* WHITE LIGHT */
+
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.30),
+            rgba(255, 255, 255, 0.65) 50%,
+            rgba(255, 255, 255, 0.10)
+        ),
+
+        /* BAMBOO PATTERN */
+
+        var(--kyoto-pattern),
+
+        /* GREEN LIGHT */
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(113, 135, 92, 0.15),
+            transparent 70%
+        ),
+
+        /* SECONDARY LIGHT */
+
+        radial-gradient(
+            ellipse at 0% 70%,
+            rgba(113, 135, 92, 0.08),
+            transparent 60%
+        );
+
+    background-size:
+
+        100% 100%,
+        var(--kyoto-pattern-size),
+        var(--kyoto-pattern-size),
+        100% 900px,
+        100% 1400px;
+
+    background-repeat:
+
+        no-repeat,
+        repeat,
+        repeat,
+        no-repeat,
+        repeat-y;
+
+    background-position:
+
+        center,
+        top left,
+        top left,
+        top right,
+        top left;
+
+    animation: none;
+
+}
+
+
+/*==================================================
+04. PROFILE SECTION
+==================================================*/
+
+.kyoto-player .player-profile {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: transparent;
+
+    color: #111111;
+
+}
+
+.kyoto-player .player-profile .player-container {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+/*==================================================
+05. JAPANESE CIRCLE
+==================================================*/
+
+.kyoto-player .player-profile::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 30px;
+
+    right: 5%;
+
+    width: 420px;
+
+    height: 420px;
+
+    border: 1px solid rgba(113, 135, 92, 0.20);
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(113, 135, 92, 0.04),
+            transparent 70%
+        );
+
+    box-shadow:
+
+        0 0 0 18px rgba(113, 135, 92, 0.025),
+
+        0 0 0 19px rgba(113, 135, 92, 0.10);
+
+    pointer-events: none;
+
+}
+
+
+/*==================================================
+06. PLAYER INFORMATION
+==================================================*/
+
+.kyoto-player .player-name {
+
+    color: #111111;
+
+}
+
+.kyoto-player .player-role {
+
+    color: #e6002f;
+
+}
+
+.kyoto-player .player-basic span {
+
+    color: #666666;
+
+}
+
+.kyoto-player .player-description {
+
+    border-top-color: rgba(113, 135, 92, 0.25);
+
+}
+
+.kyoto-player .player-description p {
+
+    color: #111111;
+
+}
+
+
+/*==================================================
+07. RESULTS
+==================================================*/
+
+.kyoto-player .player-results {
+
+    position: relative;
+
+    background: transparent;
+
+    color: #111111;
+
+}
+
+.kyoto-player .player-results h2 {
+
+    color: #111111;
+
+}
+
+.kyoto-player .result-date,
+.kyoto-player .result-title,
+.kyoto-player .result-rank {
+
+    color: #111111;
+
+}
+
+.kyoto-player .result-item:hover .result-title {
+
+    color: #e6002f;
+
+}
+
+
+/*==================================================
+08. TABLET RESPONSIVE
+==================================================*/
+
+@media (max-width: 900px) {
+
+    .kyoto-page.kyoto-player {
+
+        --kyoto-pattern-size: 90px 140px;
+
+    }
+
+    .kyoto-player .player-profile::before {
+
+        width: 300px;
+
+        height: 300px;
+
+        right: 3%;
+
+    }
+
+}
+
+
+/*==================================================
+09. MOBILE RESPONSIVE
+==================================================*/
+
+@media (max-width: 600px) {
+
+    .kyoto-page.kyoto-player {
+
+        --kyoto-pattern-size: 72px 100px;
+
+        --kyoto-line: rgba(113, 135, 92, 0.07);
+
+    }
+
+    .kyoto-player .player-profile::before {
+
+        width: 220px;
+
+        height: 220px;
+
+        top: 20px;
+
+        right: -60px;
+
+    }
+
+}
+
+
+/*==================================================
+
+END OF PLAYER / SILENT STRENGTH
+
+KYOTO CINEMATIC — WHITE EDITION
+
+==================================================*/
