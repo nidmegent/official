@@ -86,21 +86,11 @@ function parseBirthday(value) {
   const month = Number(match[1]);
   const day = Number(match[2]);
 
-  if (
-    month < 1 ||
-    month > 12 ||
-    day < 1 ||
-    day > 31
-  ) {
-    return null;
-  }
-
   return {
     month,
     day
   };
 }
-
 
 // 月日を表示用に整形
 function formatBirthday(value) {
@@ -420,11 +410,6 @@ async function loadMonthlyBirthdays() {
     const birthdays = await fetchBirthdayData();
 
     renderBirthdays(birthdays);
-
-    console.log(
-      "誕生日データを読み込みました。",
-      birthdays.length
-    );
 
   } catch (error) {
     console.error(
