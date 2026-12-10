@@ -420,73 +420,79 @@
 ==================================================*/
 
 
+
 /*==================================================
 
-PLAYERS — CRIMSON SPIRIT
+KYOTO CINEMATIC — WHITE EDITION
 
-CINEMATIC BACKGROUND REFINEMENT
+PLAYERS / CRIMSON SPIRIT
 
 ==================================================*/
 
-.kyoto-players {
+.kyoto-page.kyoto-players {
 
-    --kyoto-glow: rgba(230, 0, 47, 0.28);
+    --kyoto-base: #ffffff;
 
-    --kyoto-line: rgba(230, 0, 47, 0.12);
+    --kyoto-accent: #e6002f;
+
+    --kyoto-glow: rgba(230, 0, 47, 0.10);
+
+    --kyoto-line: rgba(230, 0, 47, 0.09);
+
+    --kyoto-pattern-size: 80px 40px;
+
+    background-color: #ffffff;
 
 }
 
+
+/*==================================================
+01. FULL PAGE BACKGROUND
+==================================================*/
+
 .kyoto-players main {
+
+    position: relative;
+    isolation: isolate;
+
+    background-color: #ffffff;
 
     background-image:
 
-        /* FADE */
+        /* WHITE GRADIENT */
 
         linear-gradient(
-            to bottom,
-            transparent 0px,
-            rgba(17, 17, 17, 0.35) 400px,
-            #111111 1100px
+            90deg,
+            rgba(255, 255, 255, 0.85),
+            rgba(255, 255, 255, 0.15) 50%,
+            rgba(255, 255, 255, 0.55)
         ),
 
-        /* SEIGAIHA */
+        /* SEIGAIHA PATTERN */
 
         var(--kyoto-pattern),
-
-        /* JAPANESE CIRCLE */
-
-        radial-gradient(
-            circle at 82% 32%,
-            rgba(230, 0, 47, 0.06) 0 178px,
-            rgba(230, 0, 47, 0.20) 179px 180px,
-            transparent 181px 198px,
-            rgba(230, 0, 47, 0.08) 199px 200px,
-            transparent 201px
-        ),
 
         /* CRIMSON LIGHT */
 
         radial-gradient(
-            ellipse at 90% 0%,
-            rgba(150, 0, 30, 0.40),
+            ellipse at 100% 0%,
+            rgba(230, 0, 47, 0.13),
             transparent 65%
         ),
 
-        /* SECONDARY LIGHT */
-
         radial-gradient(
-            ellipse at 0% 30%,
-            rgba(230, 0, 47, 0.10),
-            transparent 55%
+            ellipse at 0% 70%,
+            rgba(230, 0, 47, 0.07),
+            transparent 60%
         );
 
     background-size:
 
         100% 100%,
         var(--kyoto-pattern-size),
-        100% var(--kyoto-height),
-        100% var(--kyoto-height),
-        100% var(--kyoto-height);
+        var(--kyoto-pattern-size),
+        100% 900px,
+        100% 1400px;
 
     background-repeat:
 
@@ -494,54 +500,203 @@ CINEMATIC BACKGROUND REFINEMENT
         repeat,
         repeat,
         no-repeat,
-        no-repeat,
-        no-repeat;
+        repeat-y;
+
+    background-position:
+
+        center,
+        top left,
+        top left,
+        top right,
+        top left;
+
+    animation: none;
 
 }
 
 
 /*==================================================
-MOBILE ADJUSTMENT
+02. HERO CIRCLE DECORATION
 ==================================================*/
 
-@media (max-width: 600px) {
+.kyoto-players .team-hero::before {
 
-    .kyoto-players {
+    content: "";
 
-        --kyoto-glow: rgba(230, 0, 47, 0.18);
+    display: block;
 
-        --kyoto-line: rgba(230, 0, 47, 0.08);
+    position: absolute;
+
+    inset: auto;
+
+    top: 50%;
+    right: 8%;
+
+    width: 380px;
+    height: 380px;
+
+    border: 1px solid rgba(230, 0, 47, 0.20);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(230, 0, 47, 0.05),
+        transparent 70%
+    );
+
+    box-shadow:
+
+        0 0 0 18px rgba(230, 0, 47, 0.025),
+
+        0 0 0 19px rgba(230, 0, 47, 0.08);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+
+}
+
+
+/*==================================================
+03. HERO TITLE
+==================================================*/
+
+.kyoto-players .team-hero__title {
+
+    color: #111111;
+
+    text-shadow: none;
+
+}
+
+.kyoto-players .team-hero__eyebrow {
+
+    color: #e6002f;
+
+}
+
+.kyoto-players .team-hero__line {
+
+    background: #e6002f;
+
+    box-shadow: none;
+
+}
+
+.kyoto-players .team-hero__subtitle {
+
+    color: #666666;
+
+}
+
+
+/*==================================================
+04. CONTENT BACKGROUND
+==================================================*/
+
+.kyoto-players .team-hero,
+.kyoto-players .players,
+.kyoto-players .join {
+
+    background: transparent;
+
+    color: #111111;
+
+}
+
+.kyoto-players .players::before {
+
+    color: rgba(230, 0, 47, 0.035);
+
+}
+
+.kyoto-players .players::after,
+.kyoto-players .team-hero::after {
+
+    display: none;
+
+}
+
+
+/*==================================================
+05. PLAYER FILTER
+==================================================*/
+
+.kyoto-players .player-filter {
+
+    border-bottom-color: rgba(0, 0, 0, 0.12);
+
+}
+
+.kyoto-players .filter-btn {
+
+    color: #777777;
+
+}
+
+.kyoto-players .filter-btn:hover,
+.kyoto-players .filter-btn.active {
+
+    color: #e6002f;
+
+}
+
+.kyoto-players .filter-btn::after {
+
+    background: #e6002f;
+
+}
+
+
+/*==================================================
+06. RESPONSIVE
+==================================================*/
+
+@media (max-width: 900px) {
+
+    .kyoto-page.kyoto-players {
+
+        --kyoto-pattern-size: 64px 32px;
 
     }
 
-    .kyoto-players main {
+    .kyoto-players .team-hero::before {
 
-        background-image:
+        width: 280px;
+        height: 280px;
 
-            linear-gradient(
-                to bottom,
-                transparent 0px,
-                rgba(17, 17, 17, 0.4) 250px,
-                #111111 750px
-            ),
-
-            var(--kyoto-pattern),
-
-            radial-gradient(
-                circle at 90% 20%,
-                rgba(230, 0, 47, 0.06) 0 89px,
-                rgba(230, 0, 47, 0.16) 90px 91px,
-                transparent 92px 104px,
-                rgba(230, 0, 47, 0.08) 105px 106px,
-                transparent 107px
-            ),
-
-            radial-gradient(
-                ellipse at 100% 0%,
-                rgba(150, 0, 30, 0.30),
-                transparent 70%
-            );
+        right: 5%;
 
     }
 
 }
+
+
+@media (max-width: 600px) {
+
+    .kyoto-page.kyoto-players {
+
+        --kyoto-pattern-size: 48px 24px;
+
+        --kyoto-line: rgba(230, 0, 47, 0.07);
+
+    }
+
+    .kyoto-players .team-hero::before {
+
+        width: 200px;
+        height: 200px;
+
+        right: -40px;
+
+    }
+
+}
+
+
+/*==================================================
+
+END OF KYOTO CINEMATIC — WHITE EDITION
+
+==================================================*/
