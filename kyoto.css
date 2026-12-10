@@ -1386,3 +1386,382 @@ END OF NEWS / ANCIENT CITY, NEW ERA
 KYOTO CINEMATIC — WHITE EDITION
 
 ==================================================*/
+
+/*==================================================
+
+KYOTO CINEMATIC — WHITE EDITION
+
+SPONSORS / GOLDEN LEGACY
+
+金箔・西陣織
+
+==================================================*/
+
+
+/*==================================================
+01. THEME SETTINGS
+==================================================*/
+
+.kyoto-page.kyoto-sponsors {
+
+    --kyoto-base: #ffffff;
+
+    --kyoto-accent: #c4a46b;
+
+    --kyoto-glow: rgba(196, 164, 107, 0.18);
+
+    --kyoto-line: rgba(196, 164, 107, 0.14);
+
+    --kyoto-pattern-size: 64px 64px;
+
+    background-color: #ffffff;
+
+}
+
+
+/*==================================================
+02. NISHIJIN PATTERN
+==================================================*/
+
+.kyoto-sponsors {
+
+    --kyoto-pattern:
+
+        /* DIAMOND LINE */
+
+        repeating-linear-gradient(
+            45deg,
+            transparent 0px,
+            transparent 21px,
+            var(--kyoto-line) 21px,
+            var(--kyoto-line) 22px,
+            transparent 22px,
+            transparent 45.2548px
+        ),
+
+        /* REVERSE DIAMOND LINE */
+
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0px,
+            transparent 21px,
+            var(--kyoto-line) 21px,
+            var(--kyoto-line) 22px,
+            transparent 22px,
+            transparent 45.2548px
+        );
+
+}
+
+
+/*==================================================
+03. FULL PAGE BACKGROUND
+==================================================*/
+
+.kyoto-sponsors main {
+
+    position: relative;
+
+    isolation: isolate;
+
+    background-color: #ffffff;
+
+    background-image:
+
+        /* WHITE LIGHT */
+
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.60),
+            rgba(255, 255, 255, 0.10) 50%,
+            rgba(255, 255, 255, 0.35)
+        ),
+
+        /* NISHIJIN PATTERN */
+
+        var(--kyoto-pattern),
+
+        /* GOLDEN LIGHT */
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(196, 164, 107, 0.22),
+            transparent 70%
+        ),
+
+        /* SECONDARY LIGHT */
+
+        radial-gradient(
+            ellipse at 0% 70%,
+            rgba(196, 164, 107, 0.10),
+            transparent 60%
+        );
+
+    background-size:
+
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 900px,
+        100% 1400px;
+
+    background-repeat:
+
+        no-repeat,
+        no-repeat,
+        no-repeat,
+        no-repeat,
+        repeat-y;
+
+    background-position:
+
+        center,
+        top left,
+        top left,
+        top right,
+        top left;
+
+    animation: none;
+
+}
+
+
+/*==================================================
+04. CONTENT BACKGROUND
+==================================================*/
+
+.kyoto-sponsors .sponsor-hero,
+.kyoto-sponsors .sponsors,
+.kyoto-sponsors .partnership,
+.kyoto-sponsors .sponsorship,
+.kyoto-sponsors .join {
+
+    background: transparent;
+
+    color: #111111;
+
+}
+
+
+/*==================================================
+05. OLD BACKGROUND RESET
+==================================================*/
+
+.kyoto-sponsors .sponsor-hero::before {
+
+    display: none;
+
+}
+
+.kyoto-sponsors .sponsors::before {
+
+    color: rgba(196, 164, 107, 0.06);
+
+}
+
+
+/*==================================================
+06. GOLDEN CIRCLE
+==================================================*/
+
+.kyoto-sponsors .sponsor-hero::after {
+
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    inset: auto;
+
+    top: 50%;
+
+    right: 8%;
+
+    width: 380px;
+
+    height: 380px;
+
+    border: 1px solid rgba(196, 164, 107, 0.35);
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(196, 164, 107, 0.08),
+            transparent 70%
+        );
+
+    box-shadow:
+
+        0 0 0 18px rgba(196, 164, 107, 0.035),
+
+        0 0 0 19px rgba(196, 164, 107, 0.16);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+
+}
+
+
+/*==================================================
+07. HERO TITLE
+==================================================*/
+
+.kyoto-sponsors .sponsor-hero__title {
+
+    color: #111111;
+
+    text-shadow: none;
+
+}
+
+.kyoto-sponsors .sponsor-hero__eyebrow {
+
+    color: #e6002f;
+
+}
+
+.kyoto-sponsors .sponsor-hero__subtitle {
+
+    color: #666666;
+
+}
+
+.kyoto-sponsors .sponsor-hero__line {
+
+    background: #e6002f;
+
+    box-shadow: none;
+
+}
+
+
+/*==================================================
+08. SECTION TITLE
+==================================================*/
+
+.kyoto-sponsors main .section-title {
+
+    color: #111111;
+
+}
+
+.kyoto-sponsors main .section-number {
+
+    color: #e6002f;
+
+}
+
+
+/*==================================================
+09. SPONSOR CARD
+==================================================*/
+
+.kyoto-sponsors .sponsor-card {
+
+    background: #ffffff;
+
+    border-color: rgba(196, 164, 107, 0.25);
+
+}
+
+.kyoto-sponsors .sponsor-card:hover {
+
+    border-color: rgba(196, 164, 107, 0.65);
+
+    box-shadow:
+
+        0 25px 60px rgba(120, 95, 45, 0.10),
+
+        0 0 0 1px rgba(196, 164, 107, 0.10);
+
+}
+
+.kyoto-sponsors .sponsor-card::before {
+
+    color: rgba(196, 164, 107, 0.06);
+
+}
+
+
+/*==================================================
+10. TABLET RESPONSIVE
+==================================================*/
+
+@media (max-width: 900px) {
+
+    .kyoto-sponsors .sponsor-hero::after {
+
+        width: 280px;
+
+        height: 280px;
+
+        right: 5%;
+
+    }
+
+}
+
+
+/*==================================================
+11. MOBILE RESPONSIVE
+==================================================*/
+
+@media (max-width: 600px) {
+
+    .kyoto-page.kyoto-sponsors {
+
+        --kyoto-line: rgba(196, 164, 107, 0.09);
+
+    }
+
+    .kyoto-sponsors {
+
+        --kyoto-pattern:
+
+            repeating-linear-gradient(
+                45deg,
+                transparent 0px,
+                transparent 15px,
+                var(--kyoto-line) 15px,
+                var(--kyoto-line) 16px,
+                transparent 16px,
+                transparent 32px
+            ),
+
+            repeating-linear-gradient(
+                -45deg,
+                transparent 0px,
+                transparent 15px,
+                var(--kyoto-line) 15px,
+                var(--kyoto-line) 16px,
+                transparent 16px,
+                transparent 32px
+            );
+
+    }
+
+    .kyoto-sponsors .sponsor-hero::after {
+
+        width: 200px;
+
+        height: 200px;
+
+        right: -40px;
+
+    }
+
+}
+
+
+/*==================================================
+
+END OF SPONSORS / GOLDEN LEGACY
+
+KYOTO CINEMATIC — WHITE EDITION
+
+==================================================*/
