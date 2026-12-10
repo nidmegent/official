@@ -95,13 +95,24 @@
 
         <section class="hero">
 
-            <img
-                src="home.png"
-                alt="Nidmegent Esports"
-                class="hero__image"
-            >
+    <picture class="hero__picture">
 
-        </section>
+        <!-- MOBILE IMAGE -->
+
+        <source
+            media="(max-width: 900px)"
+            srcset="home-mobile.png">
+
+        <!-- PC IMAGE -->
+
+        <img
+            src="home.png"
+            alt="Nidmegent Esports"
+            class="hero__image">
+
+    </picture>
+
+</section>
 
     </main>
 
