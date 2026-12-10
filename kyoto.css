@@ -1,0 +1,420 @@
+
+/*==================================================
+
+    NIDMEGENT ESPORTS
+
+    KYOTO CINEMATIC — CSS EDITION
+
+    TRADITION MEETS COMPETITION.
+
+    Version : 1.0
+
+==================================================*/
+
+
+/*==================================================
+01. GLOBAL SETTINGS
+==================================================*/
+
+.kyoto-page {
+
+    --kyoto-base: #111111;
+    --kyoto-accent: #e6002f;
+    --kyoto-glow: rgba(230, 0, 47, 0.16);
+    --kyoto-line: rgba(230, 0, 47, 0.08);
+
+    --kyoto-height: 850px;
+    --kyoto-pattern: none;
+    --kyoto-pattern-size: 48px 48px;
+
+    background-color: var(--kyoto-base);
+
+}
+
+
+/*==================================================
+02. CINEMATIC BACKGROUND
+==================================================*/
+
+.kyoto-page main {
+
+    position: relative;
+    isolation: isolate;
+
+    background-color: var(--kyoto-base);
+
+    background-image:
+
+        /* 下部へのフェード */
+
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            rgba(17, 17, 17, 0.15) 35%,
+            #111111 100%
+        ),
+
+        /* 和柄 */
+
+        var(--kyoto-pattern),
+
+        /* 円形装飾 */
+
+        radial-gradient(
+            circle at 82% 20%,
+            transparent 0 119px,
+            var(--kyoto-line) 120px 121px,
+            transparent 122px 139px,
+            var(--kyoto-line) 140px 141px,
+            transparent 142px
+        ),
+
+        /* 右上の光 */
+
+        radial-gradient(
+            ellipse at 85% 0%,
+            var(--kyoto-glow),
+            transparent 65%
+        ),
+
+        /* 左側の光 */
+
+        radial-gradient(
+            ellipse at 0% 40%,
+            var(--kyoto-glow),
+            transparent 55%
+        );
+
+    background-size:
+
+        100% var(--kyoto-height),
+        var(--kyoto-pattern-size),
+        100% var(--kyoto-height),
+        100% var(--kyoto-height),
+        100% var(--kyoto-height);
+
+    background-repeat:
+
+        no-repeat,
+        repeat,
+        no-repeat,
+        no-repeat,
+        no-repeat;
+
+    background-position:
+
+        top center,
+        top center,
+        top center,
+        top center,
+        top center;
+
+}
+
+
+/*==================================================
+03. PLAYERS
+
+    CRIMSON SPIRIT
+    紅蓮・青海波
+==================================================*/
+
+.kyoto-players {
+
+    --kyoto-accent: #e6002f;
+
+    --kyoto-glow:
+        rgba(230, 0, 47, 0.20);
+
+    --kyoto-line:
+        rgba(230, 0, 47, 0.09);
+
+    --kyoto-pattern-size:
+        64px 32px;
+
+    --kyoto-pattern:
+
+        radial-gradient(
+            circle at 50% 100%,
+            transparent 7px,
+            var(--kyoto-line) 8px,
+            transparent 9px 15px,
+            var(--kyoto-line) 16px,
+            transparent 17px 23px,
+            var(--kyoto-line) 24px,
+            transparent 25px 31px,
+            var(--kyoto-line) 32px,
+            transparent 33px
+        ),
+
+        radial-gradient(
+            circle at 0% 50%,
+            transparent 7px,
+            var(--kyoto-line) 8px,
+            transparent 9px 15px,
+            var(--kyoto-line) 16px,
+            transparent 17px 23px,
+            var(--kyoto-line) 24px,
+            transparent 25px
+        );
+
+}
+
+
+/*==================================================
+04. PLAYER
+
+    SILENT STRENGTH
+    墨・竹林
+==================================================*/
+
+.kyoto-player {
+
+    --kyoto-accent: #71875c;
+
+    --kyoto-glow:
+        rgba(85, 120, 60, 0.16);
+
+    --kyoto-line:
+        rgba(145, 165, 120, 0.07);
+
+    --kyoto-pattern-size:
+        140px 180px;
+
+    --kyoto-pattern:
+
+        repeating-linear-gradient(
+            94deg,
+            transparent 0px,
+            transparent 28px,
+            var(--kyoto-line) 29px,
+            var(--kyoto-line) 32px,
+            transparent 33px,
+            transparent 72px
+        );
+
+}
+
+
+/*==================================================
+05. NEWS
+
+    ANCIENT CITY, NEW ERA
+    京町家・格子
+==================================================*/
+
+.kyoto-news {
+
+    --kyoto-accent: #b66a42;
+
+    --kyoto-glow:
+        rgba(180, 65, 30, 0.17);
+
+    --kyoto-line:
+        rgba(190, 125, 85, 0.08);
+
+    --kyoto-pattern-size:
+        64px 64px;
+
+    --kyoto-pattern:
+
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 14px,
+            var(--kyoto-line) 15px,
+            var(--kyoto-line) 16px
+        ),
+
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 62px,
+            var(--kyoto-line) 63px,
+            var(--kyoto-line) 64px
+        );
+
+}
+
+
+/*==================================================
+06. SPONSORS
+
+    GOLDEN LEGACY
+    金箔・西陣織
+==================================================*/
+
+.kyoto-sponsors {
+
+    --kyoto-accent: #c4a46b;
+
+    --kyoto-glow:
+        rgba(196, 164, 107, 0.17);
+
+    --kyoto-line:
+        rgba(196, 164, 107, 0.09);
+
+    --kyoto-pattern-size:
+        48px 48px;
+
+    --kyoto-pattern:
+
+        repeating-linear-gradient(
+            45deg,
+            transparent 0px,
+            transparent 23px,
+            var(--kyoto-line) 24px,
+            transparent 25px,
+            transparent 47px,
+            var(--kyoto-line) 48px
+        ),
+
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0px,
+            transparent 23px,
+            var(--kyoto-line) 24px,
+            transparent 25px,
+            transparent 47px,
+            var(--kyoto-line) 48px
+        );
+
+}
+
+
+/*==================================================
+07. BACKGROUND LAYER SIZING
+
+    和柄のレイヤー数に合わせて調整
+==================================================*/
+
+.kyoto-players main,
+.kyoto-news main,
+.kyoto-sponsors main {
+
+    background-size:
+
+        100% var(--kyoto-height),
+        var(--kyoto-pattern-size),
+        var(--kyoto-pattern-size),
+        100% var(--kyoto-height),
+        100% var(--kyoto-height),
+        100% var(--kyoto-height);
+
+    background-repeat:
+
+        no-repeat,
+        repeat,
+        repeat,
+        no-repeat,
+        no-repeat,
+        no-repeat;
+
+}
+
+
+/*==================================================
+08. CINEMATIC ANIMATION
+==================================================*/
+
+@keyframes kyoto-ambient {
+
+    0%,
+    100% {
+
+        background-color: #111111;
+
+    }
+
+    50% {
+
+        background-color: #191416;
+
+    }
+
+}
+
+.kyoto-page main {
+
+    animation:
+        kyoto-ambient 14s ease-in-out infinite;
+
+}
+
+
+/*==================================================
+09. TABLET RESPONSIVE
+==================================================*/
+
+@media (max-width: 900px) {
+
+    .kyoto-page {
+
+        --kyoto-height: 650px;
+
+    }
+
+    .kyoto-players {
+
+        --kyoto-pattern-size: 48px 24px;
+
+    }
+
+    .kyoto-news {
+
+        --kyoto-pattern-size: 48px 48px;
+
+    }
+
+    .kyoto-sponsors {
+
+        --kyoto-pattern-size: 36px 36px;
+
+    }
+
+}
+
+
+/*==================================================
+10. MOBILE RESPONSIVE
+==================================================*/
+
+@media (max-width: 600px) {
+
+    .kyoto-page {
+
+        --kyoto-height: 500px;
+
+    }
+
+    .kyoto-page main {
+
+        animation: none;
+
+    }
+
+}
+
+
+/*==================================================
+11. ACCESSIBILITY
+==================================================*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    .kyoto-page main {
+
+        animation: none;
+
+    }
+
+}
+
+
+/*==================================================
+
+    END OF KYOTO CINEMATIC
+
+    NIDMEGENT ESPORTS
+
+==================================================*/
