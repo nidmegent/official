@@ -1040,3 +1040,349 @@ END OF PLAYER / SILENT STRENGTH
 KYOTO CINEMATIC — WHITE EDITION
 
 ==================================================*/
+
+/*==================================================
+
+KYOTO CINEMATIC — WHITE EDITION
+
+NEWS / ANCIENT CITY, NEW ERA
+
+京町家・格子
+
+==================================================*/
+
+
+/*==================================================
+01. THEME SETTINGS
+==================================================*/
+
+.kyoto-page.kyoto-news {
+
+    --kyoto-base: #ffffff;
+
+    --kyoto-accent: #b66a42;
+
+    --kyoto-glow: rgba(182, 106, 66, 0.13);
+
+    --kyoto-line: rgba(182, 106, 66, 0.10);
+
+    --kyoto-pattern-size: 80px 96px;
+
+    background-color: #ffffff;
+
+}
+
+
+/*==================================================
+02. KYOMACHIYA LATTICE PATTERN
+==================================================*/
+
+.kyoto-news {
+
+    --kyoto-pattern:
+
+        /* VERTICAL LATTICE */
+
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 18px,
+            var(--kyoto-line) 18px,
+            var(--kyoto-line) 19px,
+            transparent 19px,
+            transparent 23px,
+            var(--kyoto-line) 23px,
+            var(--kyoto-line) 24px,
+            transparent 24px,
+            transparent 40px
+        ),
+
+        /* HORIZONTAL LATTICE */
+
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 90px,
+            var(--kyoto-line) 90px,
+            var(--kyoto-line) 91px,
+            transparent 91px,
+            transparent 95px,
+            var(--kyoto-line) 95px,
+            var(--kyoto-line) 96px
+        );
+
+}
+
+
+/*==================================================
+03. FULL PAGE BACKGROUND
+==================================================*/
+
+.kyoto-news main {
+
+    position: relative;
+
+    isolation: isolate;
+
+    background-color: #ffffff;
+
+    background-image:
+
+        /* WHITE LIGHT */
+
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.60),
+            rgba(255, 255, 255, 0.15) 50%,
+            rgba(255, 255, 255, 0.35)
+        ),
+
+        /* KYOMACHIYA PATTERN */
+
+        var(--kyoto-pattern),
+
+        /* PRIMARY LIGHT */
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(182, 106, 66, 0.18),
+            transparent 70%
+        ),
+
+        /* SECONDARY LIGHT */
+
+        radial-gradient(
+            ellipse at 0% 70%,
+            rgba(230, 0, 47, 0.055),
+            transparent 60%
+        );
+
+    background-size:
+
+        100% 100%,
+        var(--kyoto-pattern-size),
+        var(--kyoto-pattern-size),
+        100% 900px,
+        100% 1400px;
+
+    background-repeat:
+
+        no-repeat,
+        repeat,
+        repeat,
+        no-repeat,
+        repeat-y;
+
+    background-position:
+
+        center,
+        top left,
+        top left,
+        top right,
+        top left;
+
+    animation: none;
+
+}
+
+
+/*==================================================
+04. CONTENT BACKGROUND
+==================================================*/
+
+.kyoto-news .news-hero,
+.kyoto-news .news-page,
+.kyoto-news .join {
+
+    background: transparent;
+
+    color: #111111;
+
+}
+
+
+/*==================================================
+05. OLD BACKGROUND RESET
+==================================================*/
+
+.kyoto-news .news-hero::before,
+.kyoto-news .news-page::after {
+
+    display: none;
+
+}
+
+.kyoto-news .news-page::before {
+
+    color: rgba(182, 106, 66, 0.045);
+
+}
+
+
+/*==================================================
+06. JAPANESE CIRCLE
+==================================================*/
+
+.kyoto-news .news-hero::after {
+
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    inset: auto;
+
+    top: 50%;
+
+    right: 8%;
+
+    width: 380px;
+
+    height: 380px;
+
+    border: 1px solid rgba(182, 106, 66, 0.22);
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(182, 106, 66, 0.05),
+            transparent 70%
+        );
+
+    box-shadow:
+
+        0 0 0 18px rgba(182, 106, 66, 0.025),
+
+        0 0 0 19px rgba(182, 106, 66, 0.10);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+
+}
+
+
+/*==================================================
+07. HERO TITLE
+==================================================*/
+
+.kyoto-news .news-hero__title {
+
+    color: #111111;
+
+    text-shadow: none;
+
+}
+
+.kyoto-news .news-hero__eyebrow {
+
+    color: #e6002f;
+
+}
+
+.kyoto-news .news-hero__subtitle {
+
+    color: #666666;
+
+}
+
+.kyoto-news .news-hero__line {
+
+    background: #e6002f;
+
+    box-shadow: none;
+
+}
+
+
+/*==================================================
+08. NEWS FILTER
+==================================================*/
+
+.kyoto-news .news-filter {
+
+    border-bottom-color: rgba(0, 0, 0, 0.12);
+
+}
+
+.kyoto-news .news-filter__btn {
+
+    color: #777777;
+
+}
+
+.kyoto-news .news-filter__btn:hover,
+.kyoto-news .news-filter__btn.active {
+
+    color: #e6002f;
+
+}
+
+.kyoto-news .news-filter__btn::after {
+
+    background: #e6002f;
+
+}
+
+
+/*==================================================
+09. TABLET RESPONSIVE
+==================================================*/
+
+@media (max-width: 900px) {
+
+    .kyoto-page.kyoto-news {
+
+        --kyoto-pattern-size: 80px 96px;
+
+    }
+
+    .kyoto-news .news-hero::after {
+
+        width: 280px;
+
+        height: 280px;
+
+        right: 5%;
+
+    }
+
+}
+
+
+/*==================================================
+10. MOBILE RESPONSIVE
+==================================================*/
+
+@media (max-width: 600px) {
+
+    .kyoto-page.kyoto-news {
+
+        --kyoto-line: rgba(182, 106, 66, 0.07);
+
+    }
+
+    .kyoto-news .news-hero::after {
+
+        width: 200px;
+
+        height: 200px;
+
+        right: -40px;
+
+    }
+
+}
+
+
+/*==================================================
+
+END OF NEWS / ANCIENT CITY, NEW ERA
+
+KYOTO CINEMATIC — WHITE EDITION
+
+==================================================*/
