@@ -1043,3 +1043,99 @@ a:hover::after {
     }
 
 }
+
+/*==================================================
+NID OS - COMPACT FOOTER
+==================================================*/
+
+.nd-footer .nd-footer__top {
+    padding: 50px 0;
+    gap: 40px;
+}
+
+
+/* OS DESKTOP */
+
+.nd-footer .nd-os__desktop {
+
+    grid-template-areas:
+        "menu company"
+        "menu social";
+
+    gap: 12px;
+    padding: 14px;
+
+}
+
+
+/* WINDOW TITLE */
+
+.nd-footer .nd-os__window h4 {
+    padding: 7px 12px;
+}
+
+
+/* WINDOW LINKS */
+
+.nd-footer .nd-os__links {
+    gap: 2px;
+    padding: 8px;
+}
+
+.nd-footer .nd-os .nd-os__links a {
+    min-height: 32px;
+    padding: 6px 10px;
+}
+
+
+/* COPYRIGHT */
+
+.nd-footer .nd-footer__bottom {
+    padding: 20px 0;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+
+    .nd-footer .nd-footer__top {
+        padding: 40px 0;
+        gap: 28px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .nd-footer .nd-footer__top {
+        padding: 30px 0;
+        gap: 24px;
+    }
+
+    .nd-footer .nd-os__desktop {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "menu"
+            "company"
+            "social";
+
+        padding: 10px;
+        gap: 12px;
+
+    }
+
+    .nd-footer .nd-os .nd-os__links a {
+        min-height: 44px;
+    }
+
+    .nd-footer .nd-footer__bottom {
+        padding: 16px 0;
+    }
+
+}
