@@ -1388,5 +1388,546 @@ ERROR
 }
 
 /*==================================================
-END
+NID OS - FOOTER NAVIGATION SYSTEM
 ==================================================*/
+
+.nd-footer .nd-footer__top {
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 2.4fr);
+
+    align-items: center;
+
+    gap: 60px;
+}
+
+
+/*==================================================
+01. OS BASE
+==================================================*/
+
+.nd-footer .nd-os {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0;
+
+    width: 100%;
+    min-width: 0;
+
+    background: #101010;
+    border: 1px solid #444;
+
+    font-family:
+        "Consolas",
+        "SFMono-Regular",
+        "Courier New",
+        monospace;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, .3);
+}
+
+
+/*==================================================
+02. OS TOP BAR
+==================================================*/
+
+.nd-os__topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 14px 18px;
+
+    background: #252525;
+    border-bottom: 1px solid #444;
+}
+
+.nd-os__identity {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #fff;
+
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.nd-os__identity strong {
+    color: var(--nd-red);
+}
+
+.nd-os__indicator {
+    width: 8px;
+    height: 8px;
+
+    background: var(--nd-red);
+
+    box-shadow:
+        0 0 12px rgba(230, 0, 47, .7);
+}
+
+.nd-os__version {
+    color: #aaa;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/*==================================================
+03. OS DESKTOP
+==================================================*/
+
+.nd-os__desktop {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.2fr);
+
+    grid-template-areas:
+        "caption caption"
+        "menu company"
+        "menu social";
+
+    gap: 14px;
+
+    padding: 20px;
+
+    background-color: #101010;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, .035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, .035) 1px,
+            transparent 1px
+        );
+
+    background-size: 24px 24px;
+}
+
+.nd-os__caption {
+    grid-area: caption;
+
+    color: #999;
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+
+    padding-bottom: 4px;
+}
+
+
+/*==================================================
+04. OS WINDOW
+==================================================*/
+
+.nd-os__window--menu {
+    grid-area: menu;
+}
+
+.nd-os__window--company {
+    grid-area: company;
+}
+
+.nd-os__window--social {
+    grid-area: social;
+}
+
+.nd-footer .nd-os__window {
+    min-width: 0;
+
+    background: #191919;
+    border: 1px solid #555;
+
+    box-shadow:
+        5px 5px 0 rgba(0, 0, 0, .35);
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.nd-footer .nd-os__window:hover,
+.nd-footer .nd-os__window:focus-within {
+    border-color: var(--nd-red);
+
+    box-shadow:
+        5px 5px 0 rgba(230, 0, 47, .15);
+}
+
+
+/*==================================================
+05. WINDOW TITLE BAR
+==================================================*/
+
+.nd-footer .nd-os__window h4 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin: 0;
+    padding: 9px 12px;
+
+    background: #c90029;
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 20px;
+
+    letter-spacing: .3px;
+    text-transform: none;
+
+    overflow-wrap: anywhere;
+}
+
+.nd-os__controls {
+    flex-shrink: 0;
+
+    color: rgba(255, 255, 255, .9);
+
+    font-size: 11px;
+    font-weight: 400;
+
+    white-space: nowrap;
+
+    user-select: none;
+}
+
+
+/*==================================================
+06. WINDOW LINKS
+==================================================*/
+
+.nd-os__links {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+
+    padding: 10px;
+}
+
+.nd-footer .nd-os .nd-os__links a {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+
+    margin: 0;
+    padding: 9px 10px;
+
+    border: 1px solid transparent;
+
+    background: transparent;
+    color: #eee;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    letter-spacing: .2px;
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    transform: none;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        color .2s ease;
+}
+
+
+/* FOLDER ICON */
+
+.nd-footer .nd-os .nd-os__links a::before {
+    content: "";
+
+    position: static;
+    display: block;
+
+    flex: 0 0 15px;
+
+    width: 15px;
+    height: 12px;
+
+    background: #999;
+
+    clip-path: polygon(
+        0 0,
+        42% 0,
+        55% 22%,
+        100% 22%,
+        100% 100%,
+        0 100%
+    );
+
+    transition: background .2s ease;
+}
+
+
+/* LINK ARROW */
+
+.nd-footer .nd-os .nd-os__links a::after {
+    content: "›";
+
+    position: static;
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    margin-left: auto;
+
+    background: none;
+    color: #999;
+
+    font-size: 16px;
+
+    opacity: 1;
+    transform: none;
+}
+
+.nd-footer .nd-os .nd-os__links
+a[target="_blank"]::after {
+    content: "↗";
+}
+
+
+/* LINK HOVER */
+
+.nd-footer .nd-os .nd-os__links a:hover,
+.nd-footer .nd-os .nd-os__links a:focus-visible {
+    background: rgba(230, 0, 47, .15);
+
+    border-color: rgba(230, 0, 47, .6);
+
+    color: #fff;
+
+    transform: none;
+}
+
+.nd-footer .nd-os .nd-os__links
+a:hover::before,
+.nd-footer .nd-os .nd-os__links
+a:focus-visible::before {
+    background: var(--nd-red);
+}
+
+.nd-footer .nd-os .nd-os__links
+a:hover::after {
+    color: var(--nd-red);
+}
+
+
+/*==================================================
+07. OS TASKBAR
+==================================================*/
+
+.nd-os__taskbar {
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 9px 12px;
+
+    background: #252525;
+    border-top: 1px solid #444;
+}
+
+.nd-os__start {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 12px;
+
+    background: var(--nd-red);
+    color: #fff;
+
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .5px;
+}
+
+.nd-os__task {
+    color: #aaa;
+
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+.nd-os__status {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    margin-left: auto;
+
+    color: #ccc;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.nd-os__status-dot {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--nd-red);
+
+    box-shadow:
+        0 0 10px rgba(230, 0, 47, .7);
+}
+
+
+/*==================================================
+08. OS BOOT ANIMATION
+==================================================*/
+
+@keyframes nd-os-boot {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+.nd-footer.is-visible .nd-os__window--menu {
+    animation:
+        nd-os-boot .45s ease .1s both;
+}
+
+.nd-footer.is-visible .nd-os__window--company {
+    animation:
+        nd-os-boot .45s ease .25s both;
+}
+
+.nd-footer.is-visible .nd-os__window--social {
+    animation:
+        nd-os-boot .45s ease .4s both;
+}
+
+
+/*==================================================
+09. TABLET
+==================================================*/
+
+@media (max-width: 1100px) {
+
+    .nd-footer .nd-footer__top {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 40px;
+    }
+
+}
+
+
+/*==================================================
+10. MOBILE
+==================================================*/
+
+@media (max-width: 600px) {
+
+    .nd-footer .nd-footer__top {
+        gap: 32px;
+    }
+
+    .nd-os__desktop {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "caption"
+            "menu"
+            "company"
+            "social";
+
+        padding: 12px;
+        gap: 14px;
+    }
+
+    .nd-os__topbar {
+        padding: 12px;
+    }
+
+    .nd-os__identity {
+        font-size: 15px;
+    }
+
+    .nd-os__caption {
+        font-size: 9px;
+        letter-spacing: .5px;
+    }
+
+    .nd-footer .nd-os .nd-os__links a {
+        min-height: 44px;
+        font-size: 13px;
+    }
+
+    .nd-os__taskbar {
+        gap: 8px;
+    }
+
+    .nd-os__task {
+        font-size: 9px;
+    }
+
+    .nd-os__status {
+        font-size: 9px;
+    }
+
+}
+
+
+/*==================================================
+11. REDUCED MOTION
+==================================================*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nd-footer .nd-os *,
+    .nd-footer .nd-os *::before,
+    .nd-footer .nd-os *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
