@@ -2404,3 +2404,22 @@ team.js add css
     filter:blur(20px);
 
 }
+
+/*==================================================
+HERO RESPONSIVE IMAGE
+==================================================*/
+
+.hero__picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.hero__picture .hero__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
