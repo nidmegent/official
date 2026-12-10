@@ -1300,3 +1300,73 @@ COMMON HEADER & FOOTER
     transform: none !important;
     cursor: pointer;
 }
+
+/*==================================================
+18. RESPONSIVE OVERFLOW FIX
+==================================================*/
+
+@media (max-width: 1100px) {
+
+    .recruit-page .join-intro__layout,
+    .recruit-page .role-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .recruit-page .recruit-container {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .recruit-page .process-line {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .recruit-page .join-intro__title,
+    .recruit-page .join-intro__text,
+    .recruit-page .role-item,
+    .recruit-page .role-item__main,
+    .recruit-page .process-step {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .recruit-page .role-item h3,
+    .recruit-page .role-item p,
+    .recruit-page .role-details,
+    .recruit-page .process-step h3,
+    .recruit-page .process-step p {
+        overflow-wrap: anywhere;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .recruit-page .role-item {
+        grid-template-columns: 52px minmax(0, 1fr);
+    }
+
+    .recruit-page .join-intro__title h2,
+    .recruit-page .roles-heading h2,
+    .recruit-page .process-heading h2 {
+        font-size: clamp(2rem, 10vw, 3.4rem);
+        overflow-wrap: anywhere;
+    }
+
+    .recruit-page .role-item h3 {
+        font-size: clamp(1.3rem, 6vw, 2.2rem);
+    }
+
+    .recruit-page .final-button {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+}
