@@ -58,10 +58,6 @@ COMMON COMPONENTS
                 href: "https://www.youtube.com/@Nidmegent"
             },
             {
-                name: "Discord",
-                href: "https://discord.com/invite/t7JfJrfwGf"
-            },
-            {
                 name: "Blog",
                 href: "blog.html"
             }
