@@ -905,3 +905,120 @@ COMMON HEADER & FOOTER
     }
 
 }
+
+
+/*==================================================
+
+KYOTO CINEMATIC — PLAYERS
+
+CRIMSON SPIRIT
+
+==================================================*/
+
+
+/*==================================================
+01. BACKGROUND RESET
+==================================================*/
+
+.kyoto-players .team-hero,
+.kyoto-players .players,
+.kyoto-players .join {
+
+    background: transparent;
+
+}
+
+
+/*==================================================
+02. OLD BACKGROUND RESET
+==================================================*/
+
+.kyoto-players .team-hero::before,
+.kyoto-players .team-hero::after,
+.kyoto-players .players::after {
+
+    display: none;
+
+}
+
+
+/*==================================================
+03. BACKGROUND TITLE
+==================================================*/
+
+.kyoto-players .players::before {
+
+    color: rgba(255, 255, 255, 0.025);
+
+}
+
+
+/*==================================================
+04. HERO TITLE
+==================================================*/
+
+.kyoto-players .team-hero__title {
+
+    color: #ffffff;
+
+    text-shadow:
+        0 8px 40px rgba(0, 0, 0, 0.5);
+
+}
+
+.kyoto-players .team-hero__eyebrow {
+
+    color: #e6002f;
+
+}
+
+.kyoto-players .team-hero__line {
+
+    background: #e6002f;
+
+    box-shadow:
+        0 0 20px rgba(230, 0, 47, 0.35);
+
+}
+
+.kyoto-players .team-hero__subtitle {
+
+    color: #bbbbbb;
+
+}
+
+
+/*==================================================
+05. PLAYER FILTER
+==================================================*/
+
+.kyoto-players .player-filter {
+
+    border-bottom-color:
+        rgba(255, 255, 255, 0.12);
+
+}
+
+.kyoto-players .filter-btn {
+
+    color: #aaaaaa;
+
+}
+
+.kyoto-players .filter-btn:hover,
+.kyoto-players .filter-btn.active {
+
+    color: #e6002f;
+
+}
+
+.kyoto-players .filter-btn::after {
+
+    background: #e6002f;
+
+}
+
+
+/*==================================================
+END OF KYOTO CINEMATIC — PLAYERS
+==================================================*/
