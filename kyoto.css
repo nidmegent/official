@@ -1765,3 +1765,425 @@ END OF SPONSORS / GOLDEN LEGACY
 KYOTO CINEMATIC — WHITE EDITION
 
 ==================================================*/
+
+/*==================================================
+
+KYOTO CINEMATIC — WHITE EDITION
+
+NEWS ARTICLE / ANCIENT CITY, NEW ERA
+
+京町家・格子
+
+==================================================*/
+
+
+/*==================================================
+01. THEME SETTINGS
+==================================================*/
+
+main.article-page {
+
+    --kyoto-article-base: #ffffff;
+
+    --kyoto-article-accent: #b66a42;
+
+    --kyoto-article-line: rgba(182, 106, 66, 0.10);
+
+    --kyoto-article-glow: rgba(182, 106, 66, 0.18);
+
+}
+
+
+/*==================================================
+02. FULL PAGE BACKGROUND
+==================================================*/
+
+main.article-page {
+
+    position: relative;
+
+    isolation: isolate;
+
+    background-color: var(--kyoto-article-base);
+
+    background-image:
+
+        /* WHITE LIGHT */
+
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.60),
+            rgba(255, 255, 255, 0.15) 50%,
+            rgba(255, 255, 255, 0.35)
+        ),
+
+        /* VERTICAL LATTICE */
+
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 18px,
+            var(--kyoto-article-line) 18px,
+            var(--kyoto-article-line) 19px,
+            transparent 19px,
+            transparent 23px,
+            var(--kyoto-article-line) 23px,
+            var(--kyoto-article-line) 24px,
+            transparent 24px,
+            transparent 40px
+        ),
+
+        /* HORIZONTAL LATTICE */
+
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 90px,
+            var(--kyoto-article-line) 90px,
+            var(--kyoto-article-line) 91px,
+            transparent 91px,
+            transparent 95px,
+            var(--kyoto-article-line) 95px,
+            var(--kyoto-article-line) 96px
+        ),
+
+        /* PRIMARY LIGHT */
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            var(--kyoto-article-glow),
+            transparent 70%
+        ),
+
+        /* SECONDARY LIGHT */
+
+        radial-gradient(
+            ellipse at 0% 70%,
+            rgba(230, 0, 47, 0.055),
+            transparent 60%
+        );
+
+    background-size:
+
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 900px,
+        100% 1400px;
+
+    background-repeat:
+
+        no-repeat,
+        no-repeat,
+        no-repeat,
+        no-repeat,
+        repeat-y;
+
+    background-position:
+
+        center,
+        top left,
+        top left,
+        top right,
+        top left;
+
+}
+
+
+/*==================================================
+03. CONTENT BACKGROUND
+==================================================*/
+
+.article-page .article-hero,
+.article-page .article-content,
+.article-page .article-navigation {
+
+    background: transparent;
+
+    color: #111111;
+
+}
+
+
+/*==================================================
+04. OLD BACKGROUND RESET
+==================================================*/
+
+.article-page .article-hero::before {
+
+    display: none;
+
+}
+
+
+/*==================================================
+05. JAPANESE CIRCLE
+==================================================*/
+
+.article-page .article-hero {
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.article-page .article-hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+
+    right: 8%;
+
+    width: 380px;
+
+    height: 380px;
+
+    border: 1px solid rgba(182, 106, 66, 0.22);
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(182, 106, 66, 0.05),
+            transparent 70%
+        );
+
+    box-shadow:
+
+        0 0 0 18px rgba(182, 106, 66, 0.025),
+
+        0 0 0 19px rgba(182, 106, 66, 0.10);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+.article-page .article-hero__inner {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+/*==================================================
+06. ARTICLE TITLE
+==================================================*/
+
+.article-page .article-title {
+
+    color: #111111;
+
+    text-shadow: none;
+
+}
+
+.article-page .article-lead {
+
+    color: #666666;
+
+}
+
+.article-page .article-line {
+
+    background: #e6002f;
+
+    box-shadow: none;
+
+}
+
+
+/*==================================================
+07. ARTICLE BODY
+==================================================*/
+
+.article-page .article-body {
+
+    background: rgba(255, 255, 255, 0.90);
+
+    padding: clamp(20px, 3vw, 40px);
+
+    border: 1px solid rgba(182, 106, 66, 0.12);
+
+    border-radius: 8px;
+
+    box-sizing: border-box;
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+.article-page .article-body p {
+
+    color: #333333;
+
+}
+
+.article-page .article-body h2 {
+
+    color: #111111;
+
+    border-left-color: #e6002f;
+
+}
+
+
+/*==================================================
+08. ARTICLE IMAGE
+==================================================*/
+
+.article-page .article-image__placeholder {
+
+    background:
+
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(182, 106, 66, 0.12),
+            transparent 65%
+        ),
+
+        #faf8f5;
+
+}
+
+
+/*==================================================
+09. ARTICLE SIDEBAR
+==================================================*/
+
+.article-page .article-sidebar {
+
+    background: rgba(255, 255, 255, 0.75);
+
+    padding: 20px;
+
+    border: 1px solid rgba(182, 106, 66, 0.12);
+
+    border-radius: 8px;
+
+    box-sizing: border-box;
+
+    min-width: 0;
+
+    align-self: start;
+
+}
+
+
+/*==================================================
+10. ARTICLE NAVIGATION
+==================================================*/
+
+.article-page .article-navigation {
+
+    border-top-color: rgba(182, 106, 66, 0.20);
+
+}
+
+.article-page .article-nav {
+
+    background: rgba(255, 255, 255, 0.55);
+
+}
+
+.article-page .article-nav:hover {
+
+    background: rgba(182, 106, 66, 0.08);
+
+}
+
+.article-page .article-nav--prev,
+.article-page .article-nav--next {
+
+    border-color: rgba(182, 106, 66, 0.15);
+
+}
+
+.article-page .article-nav:hover strong {
+
+    color: #e6002f;
+
+}
+
+
+/*==================================================
+11. TABLET RESPONSIVE
+==================================================*/
+
+@media (max-width: 900px) {
+
+    .article-page .article-hero::after {
+
+        width: 280px;
+
+        height: 280px;
+
+        right: 5%;
+
+    }
+
+}
+
+
+/*==================================================
+12. MOBILE RESPONSIVE
+==================================================*/
+
+@media (max-width: 600px) {
+
+    main.article-page {
+
+        --kyoto-article-line:
+            rgba(182, 106, 66, 0.07);
+
+    }
+
+    .article-page .article-hero::after {
+
+        width: 200px;
+
+        height: 200px;
+
+        right: -40px;
+
+    }
+
+    .article-page .article-body {
+
+        padding: 16px;
+
+        border-radius: 5px;
+
+    }
+
+    .article-page .article-sidebar {
+
+        padding: 16px;
+
+        border-radius: 5px;
+
+    }
+
+}
+
+
+/*==================================================
+
+END OF NEWS ARTICLE
+
+KYOTO CINEMATIC — WHITE EDITION
+
+==================================================*/
