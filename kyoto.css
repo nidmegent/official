@@ -418,3 +418,130 @@
     NIDMEGENT ESPORTS
 
 ==================================================*/
+
+
+/*==================================================
+
+PLAYERS — CRIMSON SPIRIT
+
+CINEMATIC BACKGROUND REFINEMENT
+
+==================================================*/
+
+.kyoto-players {
+
+    --kyoto-glow: rgba(230, 0, 47, 0.28);
+
+    --kyoto-line: rgba(230, 0, 47, 0.12);
+
+}
+
+.kyoto-players main {
+
+    background-image:
+
+        /* FADE */
+
+        linear-gradient(
+            to bottom,
+            transparent 0px,
+            rgba(17, 17, 17, 0.35) 400px,
+            #111111 1100px
+        ),
+
+        /* SEIGAIHA */
+
+        var(--kyoto-pattern),
+
+        /* JAPANESE CIRCLE */
+
+        radial-gradient(
+            circle at 82% 32%,
+            rgba(230, 0, 47, 0.06) 0 178px,
+            rgba(230, 0, 47, 0.20) 179px 180px,
+            transparent 181px 198px,
+            rgba(230, 0, 47, 0.08) 199px 200px,
+            transparent 201px
+        ),
+
+        /* CRIMSON LIGHT */
+
+        radial-gradient(
+            ellipse at 90% 0%,
+            rgba(150, 0, 30, 0.40),
+            transparent 65%
+        ),
+
+        /* SECONDARY LIGHT */
+
+        radial-gradient(
+            ellipse at 0% 30%,
+            rgba(230, 0, 47, 0.10),
+            transparent 55%
+        );
+
+    background-size:
+
+        100% 100%,
+        var(--kyoto-pattern-size),
+        100% var(--kyoto-height),
+        100% var(--kyoto-height),
+        100% var(--kyoto-height);
+
+    background-repeat:
+
+        no-repeat,
+        repeat,
+        repeat,
+        no-repeat,
+        no-repeat,
+        no-repeat;
+
+}
+
+
+/*==================================================
+MOBILE ADJUSTMENT
+==================================================*/
+
+@media (max-width: 600px) {
+
+    .kyoto-players {
+
+        --kyoto-glow: rgba(230, 0, 47, 0.18);
+
+        --kyoto-line: rgba(230, 0, 47, 0.08);
+
+    }
+
+    .kyoto-players main {
+
+        background-image:
+
+            linear-gradient(
+                to bottom,
+                transparent 0px,
+                rgba(17, 17, 17, 0.4) 250px,
+                #111111 750px
+            ),
+
+            var(--kyoto-pattern),
+
+            radial-gradient(
+                circle at 90% 20%,
+                rgba(230, 0, 47, 0.06) 0 89px,
+                rgba(230, 0, 47, 0.16) 90px 91px,
+                transparent 92px 104px,
+                rgba(230, 0, 47, 0.08) 105px 106px,
+                transparent 107px
+            ),
+
+            radial-gradient(
+                ellipse at 100% 0%,
+                rgba(150, 0, 30, 0.30),
+                transparent 70%
+            );
+
+    }
+
+}
