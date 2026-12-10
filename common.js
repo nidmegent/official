@@ -273,33 +273,121 @@ COMMON COMPONENTS
 
                         </div>
 
-                        <div class="nd-footer__menu">
+                        <div class="nd-footer__menu nd-os">
 
-                            <div class="nd-footer__group">
+    <!-- OS TOP BAR -->
 
-                                <h4>MENU</h4>
+    <div class="nd-os__topbar">
 
-                                ${createLinks(CONFIG.menu)}
+        <div class="nd-os__identity">
+            <span class="nd-os__indicator"></span>
+            NID <strong>OS.</strong>
+        </div>
 
-                            </div>
+        <span class="nd-os__version">
+            SYSTEM / V.1.0
+        </span>
 
-                            <div class="nd-footer__group">
+    </div>
 
-                                <h4>COMPANY</h4>
 
-                                ${createLinks(CONFIG.company)}
+    <!-- OS DESKTOP -->
 
-                            </div>
+    <div class="nd-os__desktop">
 
-                            <div class="nd-footer__group">
+        <div class="nd-os__caption">
+            NIDMEGENT NAVIGATION SYSTEM
+        </div>
 
-                                <h4>SOCIAL</h4>
 
-                                ${createLinks(CONFIG.social)}
+        <!-- MENU WINDOW -->
 
-                            </div>
+        <div class="nd-footer__group nd-os__window nd-os__window--menu">
 
-                        </div>
+            <h4>
+                <span>menu.exe</span>
+
+                <span class="nd-os__controls" aria-hidden="true">
+                    ─ □ ×
+                </span>
+            </h4>
+
+            <div class="nd-os__links">
+
+                ${createLinks(CONFIG.menu)}
+
+            </div>
+
+        </div>
+
+
+        <!-- COMPANY WINDOW -->
+
+        <div class="nd-footer__group nd-os__window nd-os__window--company">
+
+            <h4>
+                <span>company.exe</span>
+
+                <span class="nd-os__controls" aria-hidden="true">
+                    ─ □ ×
+                </span>
+            </h4>
+
+            <div class="nd-os__links">
+
+                ${createLinks(CONFIG.company)}
+
+            </div>
+
+        </div>
+
+
+        <!-- SOCIAL WINDOW -->
+
+        <div class="nd-footer__group nd-os__window nd-os__window--social">
+
+            <h4>
+                <span>social.exe</span>
+
+                <span class="nd-os__controls" aria-hidden="true">
+                    ─ □ ×
+                </span>
+            </h4>
+
+            <div class="nd-os__links">
+
+                ${createLinks(CONFIG.social)}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- OS TASKBAR -->
+
+    <div class="nd-os__taskbar">
+
+        <span class="nd-os__start">
+            NID OS
+        </span>
+
+        <span class="nd-os__task">
+            OFFICIAL WEBSITE
+        </span>
+
+        <div class="nd-os__status">
+
+            <span class="nd-os__status-dot"></span>
+
+            READY
+
+        </div>
+
+    </div>
+
+</div>
 
                     </div>
 
