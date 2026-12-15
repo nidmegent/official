@@ -1347,7 +1347,6 @@ COMMON HEADER & FOOTER
 .about-page .event-row:hover { padding-right: 18px; padding-left: 18px; background: rgba(255,255,255,.78); }
 .about-page .event-date { display: flex; flex-direction: column; gap: 4px; color: var(--about-red); font-weight: 900; }
 .about-page .event-date__day { font-size: 1.55rem; letter-spacing: -.04em; line-height: 1.1; }
-.about-page .event-date__weekday { color: #777; font-size: .72rem; font-weight: 700; letter-spacing: .08em; }
 .about-page .event-main { min-width: 0; }
 .about-page .event-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
 .about-page .event-tag { display: inline-flex; align-items: center; min-height: 23px; padding: 4px 8px; background: #171717; color: #fff; font-size: .65rem; font-weight: 800; letter-spacing: .06em; }
@@ -1376,3 +1375,37 @@ COMMON HEADER & FOOTER
   .about-page .event-main { grid-column: 1; }
   .about-page .event-link { grid-column: 2; grid-row: 2; }
 }
+
+
+/* =====================================================
+   FIRESTORE ACHIEVEMENTS STATES
+===================================================== */
+.about-page .achievements-status,
+.about-page .achievements-empty {
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #777;
+  text-align: center;
+}
+.about-page .achievements-status p,
+.about-page .achievements-empty p { margin: 0; font-size: .85rem; }
+.about-page .achievements-loader {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border: 2px solid #ddd;
+  border-top-color: var(--about-red);
+  border-radius: 50%;
+  animation: birthdaySpin .8s linear infinite;
+}
+.about-page .achievements-empty {
+  min-height: 180px;
+  flex-direction: column;
+  padding: 35px 20px;
+}
+.about-page .achievements-empty[hidden] { display: none !important; }
+.about-page .achievements-empty > i { color: var(--about-red); font-size: 2.3rem; }
+.about-page .achievements-empty h3 { margin: 4px 0 0; font-size: 1.3rem; }

@@ -63,26 +63,19 @@ function safeExternalURL(value) {
 ----------------------------- */
 
 function formatEventDate(date) {
-  const dateText = new Intl.DateTimeFormat("ja-JP", {
+  return new Intl.DateTimeFormat("ja-JP", {
     timeZone: "Asia/Tokyo",
     year: "numeric",
     month: "2-digit",
     day: "2-digit"
   }).format(date);
-
-  const weekday = new Intl.DateTimeFormat("ja-JP", {
-    timeZone: "Asia/Tokyo",
-    weekday: "short"
-  }).format(date);
-
-  return { dateText, weekday };
 }
 
 function renderEvent(event) {
   const date = toDate(event.date);
   if (!date) return "";
 
-  const { dateText, weekday } = formatEventDate(date);
+  const dateText = formatEventDate(date);
   const url = safeExternalURL(event.url);
   const division = event.division ? `<span class="event-tag">${escapeHTML(event.division)}</span>` : "";
   const category = event.category ? `<span class="event-tag event-tag--category">${escapeHTML(event.category)}</span>` : "";
@@ -97,7 +90,6 @@ function renderEvent(event) {
     <article class="event-row reveal">
       <div class="event-date">
         <span class="event-date__day">${escapeHTML(dateText)}</span>
-        <span class="event-date__weekday">${escapeHTML(weekday)}</span>
       </div>
       <div class="event-main">
         <div class="event-meta">${division}${category}</div>
@@ -281,12 +273,97 @@ async function loadMonthlyBirthdays() {
 }
 
 /* -----------------------------
+   ACHIEVEMENTS
+   Firestore: achievements collection
+   One document = one achievement record
+----------------------------- */
+
+const ACHIEVEMENT_CATEGORY_ORDER = [
+  "大会出場",
+  "VLRT PREMIER",
+  "大会運営実績"
+];
+
+function renderAchievementYear(year, records) {
+  const categories = ACHIEVEMENT_CATEGORY_ORDER.map((category) => {
+    const categoryRecords = records
+      .filter((record) => record.category === category)
+      .sort((a, b) => Number(a.displayOrder || 0) - Number(b.displayOrder || 0));
+
+    const visibleRecords = categoryRecords.filter((record) => !record.isPlaceholder);
+    const items = visibleRecords.length
+      ? visibleRecords.map((record) => `<li>${escapeHTML(record.title || "")}</li>`).join("")
+      : "<li>Coming Soon</li>";
+
+    return `
+      <div class="achievement-category">
+        <h3>${escapeHTML(category)} - ${visibleRecords.length}件</h3>
+        <ul>${items}</ul>
+      </div>
+    `;
+  }).filter((markup, index) => records.some((record) => record.category === ACHIEVEMENT_CATEGORY_ORDER[index]) || index < 3);
+
+  return `
+    <div class="achievement-item">
+      <button class="achievement-header" type="button" aria-expanded="false">
+        <span class="achievement-year">${escapeHTML(year)}</span>
+        <span class="achievement-header__label">ACTIVITY RECORD</span>
+        <i class="ri-add-line" aria-hidden="true"></i>
+      </button>
+      <div class="achievement-content">${categories.join("")}</div>
+    </div>
+  `;
+}
+
+async function loadAchievements() {
+  const list = $("achievement-list");
+  const status = $("achievements-status");
+  const empty = $("achievements-empty");
+  if (!list || !status || !empty) return;
+
+  status.hidden = false;
+  empty.hidden = true;
+
+  try {
+    const recordsQuery = query(
+      collection(db, "achievements"),
+      where("status", "==", "published")
+    );
+    const snapshot = await getDocs(recordsQuery);
+    const records = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+
+    const years = [...new Set(records
+      .map((record) => Number(record.year))
+      .filter((year) => Number.isInteger(year) && year > 1900))]
+      .sort((a, b) => b - a);
+
+    status.remove();
+
+    if (!years.length) {
+      empty.hidden = false;
+      return;
+    }
+
+    list.insertAdjacentHTML("beforeend", years.map((year) =>
+      renderAchievementYear(year, records.filter((record) => Number(record.year) === year))
+    ).join(""));
+  } catch (error) {
+    console.error("活動実績の取得に失敗しました:", error);
+    status.hidden = false;
+    status.innerHTML = "<p>活動実績を取得できませんでした。時間をおいて再度アクセスしてください。</p>";
+    const loader = status.querySelector(".achievements-loader");
+    if (loader) loader.remove();
+  }
+}
+
+/* -----------------------------
    INIT + MONTH CHANGE REFRESH
 ----------------------------- */
 
 document.addEventListener("DOMContentLoaded", () => {
   loadUpcomingEvents();
   loadMonthlyBirthdays();
+  loadAchievements();
 
   let monthKey = "";
   const refreshMonth = () => {

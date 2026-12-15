@@ -64,35 +64,29 @@ function initScrollReveal() {
 ===================================================== */
 
 function initAchievements() {
-  const items = document.querySelectorAll(
-    ".about-page .achievement-item"
-  );
+  const list = document.querySelector(".about-page .achievement-list");
+  if (!list || list.dataset.bound === "true") return;
+  list.dataset.bound = "true";
 
-  items.forEach(item => {
-    const button = item.querySelector(".achievement-header");
+  // Firestoreから後から追加される項目にも対応するイベント委譲
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest(".achievement-header");
+    if (!button || !list.contains(button)) return;
 
-    if (!button) return;
+    const item = button.closest(".achievement-item");
+    if (!item) return;
+    const wasOpen = item.classList.contains("active");
 
-    button.addEventListener("click", () => {
-      const wasOpen = item.classList.contains("active");
-
-      items.forEach(otherItem => {
-        otherItem.classList.remove("active");
-
-        const otherButton = otherItem.querySelector(
-          ".achievement-header"
-        );
-
-        if (otherButton) {
-          otherButton.setAttribute("aria-expanded", "false");
-        }
-      });
-
-      if (!wasOpen) {
-        item.classList.add("active");
-        button.setAttribute("aria-expanded", "true");
-      }
+    list.querySelectorAll(".achievement-item").forEach((otherItem) => {
+      otherItem.classList.remove("active");
+      const otherButton = otherItem.querySelector(".achievement-header");
+      if (otherButton) otherButton.setAttribute("aria-expanded", "false");
     });
+
+    if (!wasOpen) {
+      item.classList.add("active");
+      button.setAttribute("aria-expanded", "true");
+    }
   });
 }
 
