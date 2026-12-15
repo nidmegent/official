@@ -1328,3 +1328,51 @@ COMMON HEADER & FOOTER
     transform: none !important;
     cursor: pointer;
 }
+
+
+/* =====================================================
+   UPCOMING EVENTS
+===================================================== */
+.about-page .events-section {
+  background: #f4f4f4;
+  background-image: linear-gradient(rgba(0,0,0,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.about-page .events-list { border-top: 1px solid rgba(0,0,0,.14); }
+.about-page .event-row {
+  display: grid; grid-template-columns: 150px minmax(0,1fr) auto; align-items: center;
+  gap: 28px; padding: 27px 8px; border-bottom: 1px solid rgba(0,0,0,.14);
+  transition: background-color .25s ease, padding .25s ease;
+}
+.about-page .event-row:hover { padding-right: 18px; padding-left: 18px; background: rgba(255,255,255,.78); }
+.about-page .event-date { display: flex; flex-direction: column; gap: 4px; color: var(--about-red); font-weight: 900; }
+.about-page .event-date__day { font-size: 1.55rem; letter-spacing: -.04em; line-height: 1.1; }
+.about-page .event-date__weekday { color: #777; font-size: .72rem; font-weight: 700; letter-spacing: .08em; }
+.about-page .event-main { min-width: 0; }
+.about-page .event-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.about-page .event-tag { display: inline-flex; align-items: center; min-height: 23px; padding: 4px 8px; background: #171717; color: #fff; font-size: .65rem; font-weight: 800; letter-spacing: .06em; }
+.about-page .event-tag--category { background: #e9e9e9; color: #444; }
+.about-page .event-title { margin: 0; font-size: clamp(1rem,2vw,1.25rem); font-weight: 850; line-height: 1.55; overflow-wrap: anywhere; }
+.about-page .event-description { margin: 7px 0 0; color: #6d6d6d; font-size: .82rem; line-height: 1.8; overflow-wrap: anywhere; }
+.about-page .event-link { display: inline-grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgba(230,0,47,.35); border-radius: 50%; color: var(--about-red); font-size: 1.25rem; text-decoration: none; transition: color .2s ease, background .2s ease; }
+.about-page .event-link:hover { background: var(--about-red); color: #fff; }
+.about-page .events-status { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 110px; color: #777; font-size: .85rem; }
+.about-page .events-status p { margin: 0; }
+.about-page .events-loader { width: 19px; height: 19px; border: 2px solid #ddd; border-top-color: var(--about-red); border-radius: 50%; animation: eventsSpin .8s linear infinite; }
+@keyframes eventsSpin { to { transform: rotate(360deg); } }
+.about-page .events-empty { padding: 45px 20px; text-align: center; background: rgba(255,255,255,.7); border: 1px dashed rgba(0,0,0,.18); }
+.about-page .events-empty > i { color: var(--about-red); font-size: 2rem; }
+.about-page .events-empty h3 { margin: 12px 0 7px; font-size: 1.2rem; }
+.about-page .events-empty p { margin: 0; color: #777; font-size: .85rem; }
+.about-page .events-empty[hidden], .about-page .events-status[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .about-page .event-row { grid-template-columns: 105px minmax(0,1fr) 32px; gap: 14px; padding: 22px 3px; }
+  .about-page .event-date__day { font-size: 1.25rem; }
+  .about-page .event-link { width: 32px; height: 32px; font-size: 1rem; }
+}
+@media (max-width: 480px) {
+  .about-page .event-row { grid-template-columns: 1fr 32px; gap: 8px 12px; }
+  .about-page .event-date { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 9px; }
+  .about-page .event-main { grid-column: 1; }
+  .about-page .event-link { grid-column: 2; grid-row: 2; }
+}

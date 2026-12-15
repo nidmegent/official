@@ -79,9 +79,33 @@ COMMON HEADER
 </div></div></div>
 </section>
 
+<!-- UPCOMING EVENTS -->
+<section class="events-section about-section" id="upcoming-events">
+  <div class="container">
+    <div class="about-section-heading reveal">
+      <div>
+        <span class="about-section-number">03 / UPCOMING EVENTS</span>
+        <h2 class="about-section-title">Upcoming Events<span>.</span></h2>
+      </div>
+      <p class="about-section-description">各部門の近日開催予定のイベント・大会。</p>
+    </div>
+    <div class="events-list" id="events-list" aria-live="polite">
+      <div class="events-status" id="events-status" role="status">
+        <span class="events-loader" aria-hidden="true"></span>
+        <p>イベント情報を読み込んでいます...</p>
+      </div>
+    </div>
+    <div class="events-empty" id="events-empty" hidden>
+      <i class="ri-calendar-event-line" aria-hidden="true"></i>
+      <h3>Coming Soon</h3>
+      <p>現在、予定されているイベント・大会はありません。</p>
+    </div>
+  </div>
+</section>
+
 <!-- BIRTHDAYS -->
 <section class="birthdays-section about-section" id="birthdays">
-<div class="container"><div class="about-section-heading reveal"><div><span class="about-section-number">03 / BIRTHDAYS</span><h2 class="about-section-title">Birthdays<span>.</span></h2></div><p class="about-section-description">メンバーの誕生日。</p></div>
+<div class="container"><div class="about-section-heading reveal"><div><span class="about-section-number">04 / BIRTHDAYS</span><h2 class="about-section-title">Birthdays<span>.</span></h2></div><p class="about-section-description">メンバーの誕生日。</p></div>
 <div class="birthdays-intro reveal"><div><span class="birthdays-label">CELEBRATE OUR MEMBERS</span><h3>Every member matters.</h3><p>Nidmegent Esportsのメンバーの誕生日をご紹介します。</p></div><div class="birthdays-icon"><i class="ri-cake-3-line"></i></div></div>
 <div class="birthdays-feature" id="birthday-feature" hidden><div class="birthdays-feature__icon"><i class="ri-gift-line"></i></div><div><span class="birthdays-feature__label">HAPPY BIRTHDAY</span><h3 id="birthday-feature-name">Happy Birthday!</h3><p id="birthday-feature-text"></p></div></div><div class="birthdays-status" id="birthdays-status" role="status"><span class="birthdays-loader"></span><p>メンバー情報を読み込んでいます...</p></div>
 <div class="birthdays-grid" id="birthdays-grid"></div><div class="birthdays-empty" id="birthdays-empty" hidden><i class="ri-calendar-event-line"></i><h3>Coming Soon</h3><p>メンバーの誕生日情報を準備しています。</p></div></div>
@@ -89,7 +113,7 @@ COMMON HEADER
 
 <!-- ACHIEVEMENTS -->
 <section class="achievements about-section" id="achievements">
-<div class="container"><div class="about-section-heading reveal"><div><span class="about-section-number">04 / ACHIEVEMENTS</span><h2 class="about-section-title">Achievements<span>.</span></h2></div>
+<div class="container"><div class="about-section-heading reveal"><div><span class="about-section-number">05 / ACHIEVEMENTS</span><h2 class="about-section-title">Achievements<span>.</span></h2></div>
 <p class="about-section-description">これまでの活動実績。</p></div>
 <div class="achievement-list">
 
@@ -177,7 +201,7 @@ COMMON HEADER
 <!-- NUMBERS -->
 <section class="numbers about-section" id="numbers">
 <div class="container">
-<div class="about-section-heading reveal"><div><span class="about-section-number">05 / IN NUMBERS</span><h2 class="about-section-title">In Numbers<span>.</span></h2></div></div><div class="numbers-grid">
+<div class="about-section-heading reveal"><div><span class="about-section-number">06 / IN NUMBERS</span><h2 class="about-section-title">In Numbers<span>.</span></h2></div></div><div class="numbers-grid">
 <article class="number-card reveal"><h3 data-count="13150">13150</h3><span>Total X Followers</span></article>
 <article class="number-card reveal"><h3 data-count="2300">2300+</h3><span>Total Streaming Time</span></article>
 <article class="number-card reveal"><h3 data-count="17">17</h3><span>Number of Members</span></article>
@@ -201,6 +225,6 @@ SCRIPT
 ==================================================-->
 <script src="common.js"></script>
 <script src="about.js"></script>
-<script src="about-birthdays.js"></script>
+<script type="module" src="about-firebase.js"></script>
 </body>
 </html>
