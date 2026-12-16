@@ -124,24 +124,3 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 });
-
-
-/* Dynamic Firestore news cards */
-document.addEventListener("managed-news-loaded", () => {
-  const buttons = document.querySelectorAll(".news-filter__btn");
-  const cards = document.querySelectorAll(".news-card");
-  cards.forEach(card => card.classList.add("is-visible"));
-  buttons.forEach(button => {
-    if (button.dataset.dynamicBound) return;
-    button.dataset.dynamicBound = "1";
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
-      document.querySelectorAll(".news-filter__btn").forEach(b => b.classList.toggle("active", b === button));
-      document.querySelectorAll(".news-card").forEach(card => {
-        const show = filter === "all" || card.dataset.category === filter;
-        card.classList.toggle("is-hidden", !show);
-        card.classList.toggle("is-visible", show);
-      });
-    });
-  });
-});
