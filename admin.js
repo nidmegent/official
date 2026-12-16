@@ -27,6 +27,14 @@ let records = [];
 let activeAchievementCategory = "all";
 let activeAchievementYear = "all";
 let currentUser = null;
+let activeNewsCategory = "all";
+let activeResultPlayer = "all";
+let newsCategoryOptions = [
+  { value: "announcement", label: "ANNOUNCEMENT" },
+  { value: "event", label: "EVENTS" },
+  { value: "valorant", label: "VALORANT" }
+];
+const PLAYER_LABELS = { m1yun:"M1yuN", hati:"hati", yuiri:"Minato Yuiri", kanzaki:"Kanzaki Ayaka", nade:"Nade", denden:"Denden", hakuanoru:"HakuaNoru", keto:"keto", hanannnnt:"Hanannnnt", yamakazenagi:"Yamakaze Nagi", muraneko:"muraneko", liesan:"Liesan", rainaq:"Rainaq", ruru:"ru²", yuugetu:"YorunoYuugetu" };
 
 function setMessage(id, message, type = "") {
   const element = $(id);
@@ -72,6 +80,8 @@ function showTab(tab) {
   $("form-title").textContent = `${formNames[tab]}を登録`;
   $("records-title").textContent = LABELS[tab];
   $("achievement-category-filters").hidden = tab !== "achievements";
+  $("news-record-filters").hidden = tab !== "news";
+  $("player-record-filters").hidden = tab !== "playerResults";
   if (tab === "achievements") {
     activeAchievementCategory = "all";
     activeAchievementYear = "all";
@@ -87,6 +97,12 @@ function resetForm() {
   $("record-status").value = "published";
   $("birthday-active").checked = true;
   $("birthday-order").value = "1";
+  if ($("news-image-x")) $("news-image-x").value = "center";
+  if ($("news-image-y")) $("news-image-y").value = "center";
+  if ($("news-text-position")) $("news-text-position").value = "left";
+  if ($("news-body-position")) $("news-body-position").value = "left";
+  if ($("news-new-category")) $("news-new-category").value = "";
+  updateNewsPreview();
   $("achievement-order").value = "1";
   $("cancel-edit").hidden = true;
   $("save-label").textContent = "登録する";
@@ -108,7 +124,7 @@ function formatRecord(record) {
     };
   }
   if (activeTab === "news") {
-    return { title: record.title || "タイトル未設定", meta: [record.date, record.category, record.lead].filter(Boolean) };
+    return { title: record.title || "タイトル未設定", meta: [record.date, record.categoryLabel || record.category, record.lead].filter(Boolean) };
   }
   if (activeTab === "playerResults") {
     const playerLabels = { m1yun:"M1yuN", hati:"hati", yuiri:"Minato Yuiri", kanzaki:"Kanzaki Ayaka", nade:"Nade", denden:"Denden", hakuanoru:"HakuaNoru", keto:"keto", hanannnnt:"Hanannnnt", yamakazenagi:"Yamakaze Nagi", muraneko:"muraneko", liesan:"Liesan", rainaq:"Rainaq", ruru:"ru²", yuugetu:"YorunoYuugetu" };
@@ -143,9 +159,79 @@ function updateAchievementFilters() {
   }
 }
 
+
+function slugifyCategory(label) {
+  const slug = label.trim().toLowerCase()
+    .replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9faf]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return slug || `category-${Date.now()}`;
+}
+function ensureNewsCategory(value, label) {
+  if (!newsCategoryOptions.some((item) => item.value === value)) {
+    newsCategoryOptions.push({ value, label });
+  }
+  const select = $("news-category");
+  if (select && ![...select.options].some((option) => option.value === value)) {
+    select.add(new Option(label, value));
+  }
+}
+function updateNewsCategoryFilters() {
+  records.forEach((record) => ensureNewsCategory(record.category || "announcement", record.categoryLabel || record.category || "ANNOUNCEMENT"));
+  const editorSelect = $("news-category");
+  const current = editorSelect.value;
+  editorSelect.innerHTML = newsCategoryOptions.map((item) => `<option value="${escapeHTML(item.value)}">${escapeHTML(item.label)}</option>`).join("");
+  if (newsCategoryOptions.some((item) => item.value === current)) editorSelect.value = current;
+  const filter = $("news-record-category");
+  const selected = activeNewsCategory;
+  filter.innerHTML = '<option value="all">すべてのカテゴリー</option>' +
+    newsCategoryOptions.map((item) => `<option value="${escapeHTML(item.value)}">${escapeHTML(item.label)}</option>`).join("");
+  filter.value = newsCategoryOptions.some((item) => item.value === selected) ? selected : "all";
+  activeNewsCategory = filter.value;
+}
+function updatePlayerFilters() {
+  const select = $("player-record-member");
+  const selected = activeResultPlayer;
+  const ids = [...new Set(records.map((record) => record.playerId).filter(Boolean))];
+  select.innerHTML = '<option value="all">すべてのメンバー</option>' +
+    ids.map((id) => `<option value="${escapeHTML(id)}">${escapeHTML(PLAYER_LABELS[id] || id)}</option>`).join("");
+  select.value = ids.includes(selected) ? selected : "all";
+  activeResultPlayer = select.value;
+}
+function addNewsCategory() {
+  const label = $("news-new-category").value.trim();
+  if (!label) return setMessage("form-message", "カテゴリー名を入力してください。", "error");
+  const value = slugifyCategory(label);
+  ensureNewsCategory(value, label);
+  $("news-category").value = value;
+  $("news-new-category").value = "";
+  setMessage("form-message", `カテゴリー「${label}」を追加しました。記事を保存すると利用できます。`, "success");
+}
+function updateNewsPreview() {
+  if (!$("news-preview-title")) return;
+  const title = $("news-title").value.trim() || "記事タイトル";
+  const lead = $("news-lead").value.trim() || "リード文がここに表示されます。";
+  const body = $("news-body").value.trim() || "記事本文のプレビュー";
+  const image = $("news-image").value.trim();
+  const category = newsCategoryOptions.find((item) => item.value === $("news-category").value)?.label || $("news-category").value;
+  $("news-preview-title").textContent = title;
+  $("news-preview-lead").textContent = lead;
+  $("news-preview-body").textContent = body;
+  $("news-preview-category").textContent = category;
+  $("news-preview-copy").style.textAlign = $("news-text-position").value;
+  $("news-preview-body").style.textAlign = $("news-body-position").value;
+  $("news-preview-image").style.backgroundImage = image ? `url("${image.replace(/["\\\\]/g, "")}")` : "none";
+  $("news-preview-image").style.backgroundPosition = `${$("news-image-x").value} ${$("news-image-y").value}`;
+  $("news-preview-image").classList.toggle("has-image", !!image);
+}
 function renderRecords() {
   const list = $("records-list");
   let visibleRecords = records;
+  if (activeTab === "news" && activeNewsCategory !== "all") {
+    visibleRecords = visibleRecords.filter((record) => record.category === activeNewsCategory);
+  }
+  if (activeTab === "playerResults" && activeResultPlayer !== "all") {
+    visibleRecords = visibleRecords.filter((record) => record.playerId === activeResultPlayer);
+  }
   if (activeTab === "achievements") {
     if (activeAchievementCategory !== "all") {
       visibleRecords = visibleRecords.filter((record) => record.category === activeAchievementCategory);
@@ -195,6 +281,8 @@ async function loadRecords() {
     const snapshot = await getDocs(collection(db, COLLECTIONS[activeTab]));
     records = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
     if (activeTab === "achievements") updateAchievementFilters();
+    if (activeTab === "news") updateNewsCategoryFilters();
+    if (activeTab === "playerResults") updatePlayerFilters();
     records.sort((a, b) => {
       if (activeTab === "achievements") return Number(b.year || 0) - Number(a.year || 0) || Number(a.displayOrder || 0) - Number(b.displayOrder || 0);
       if (activeTab === "events") {
@@ -239,6 +327,13 @@ function editRecord(id) {
     $("news-image").value = record.image || "";
     $("news-lead").value = record.lead || "";
     $("news-body").value = record.body || "";
+    ensureNewsCategory(record.category || "announcement", record.categoryLabel || record.category || "ANNOUNCEMENT");
+    $("news-category").value = record.category || "announcement";
+    $("news-image-x").value = record.imagePositionX || "center";
+    $("news-image-y").value = record.imagePositionY || "center";
+    $("news-text-position").value = record.textPosition || "left";
+    $("news-body-position").value = record.bodyPosition || "left";
+    updateNewsPreview();
   } else if (activeTab === "playerResults") {
     $("result-player").value = record.playerId || "";
     $("result-type").value = record.type || "";
@@ -314,7 +409,18 @@ function buildPayload() {
     const date = $("news-date").value;
     const body = $("news-body").value.trim();
     if (!title || !date || !body) throw new Error("記事タイトル・公開日・記事本文を入力してください。");
-    return { title, category: $("news-category").value, date, image: $("news-image").value.trim(), lead: $("news-lead").value.trim(), body, status, updatedAt: serverTimestamp() };
+    const category = $("news-category").value;
+    const categoryLabel = newsCategoryOptions.find((item) => item.value === category)?.label || category.toUpperCase();
+    return {
+      title, category, categoryLabel, date,
+      image: $("news-image").value.trim(),
+      imagePositionX: $("news-image-x").value,
+      imagePositionY: $("news-image-y").value,
+      textPosition: $("news-text-position").value,
+      bodyPosition: $("news-body-position").value,
+      lead: $("news-lead").value.trim(), body, status,
+      updatedAt: serverTimestamp()
+    };
   }
   if (activeTab === "playerResults") {
     const playerId = $("result-player").value;
@@ -362,6 +468,19 @@ document.querySelectorAll("[data-category-filter]").forEach((button) =>
 $("achievement-year-filter").addEventListener("change", (event) => {
   activeAchievementYear = event.target.value;
   renderRecords();
+});
+$("news-record-category").addEventListener("change", (event) => {
+  activeNewsCategory = event.target.value;
+  renderRecords();
+});
+$("player-record-member").addEventListener("change", (event) => {
+  activeResultPlayer = event.target.value;
+  renderRecords();
+});
+$("add-news-category").addEventListener("click", addNewsCategory);
+["news-title","news-lead","news-body","news-image","news-category","news-image-x","news-image-y","news-text-position","news-body-position"].forEach((id) => {
+  $(id).addEventListener("input", updateNewsPreview);
+  $(id).addEventListener("change", updateNewsPreview);
 });
 
 $("content-form").addEventListener("submit", async (event) => {

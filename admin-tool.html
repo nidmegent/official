@@ -40,7 +40,6 @@
       <section id="manager-panel" hidden>
         <div class="page-heading">
           <div><p class="eyebrow">MANAGEMENT SYSTEM</p><h1>Content Manager<span>.</span></h1><p class="muted">Nidmegent Esports公式サイトのコンテンツを管理します。</p></div>
-          <a class="button button-ghost" href="news.html" target="_blank" rel="noopener"><i class="ri-external-link-line"></i> NEWSを確認</a>
         </div>
 
         <nav class="tabs" aria-label="管理カテゴリー">
@@ -90,14 +89,41 @@
               </div>
 
               <div id="news-fields" class="field-group" hidden>
-                <label>記事タイトル<input id="news-title" maxlength="160" placeholder="記事タイトル"></label>
-                <div class="field-grid">
-                  <label>カテゴリー<select id="news-category"><option value="announcement">ANNOUNCEMENT</option><option value="event">EVENTS</option><option value="valorant">VALORANT</option></select></label>
-                  <label>公開日<input id="news-date" type="date"></label>
+                <div class="news-editor-layout">
+                  <div class="news-editor-controls">
+                    <p class="editor-section-label">ARTICLE CONTENT</p>
+                    <label>記事タイトル<input id="news-title" maxlength="160" placeholder="記事タイトル"></label>
+                    <div class="field-grid">
+                      <label>カテゴリー<select id="news-category"><option value="announcement">ANNOUNCEMENT</option><option value="event">EVENTS</option><option value="valorant">VALORANT</option></select></label>
+                      <label>公開日<input id="news-date" type="date"></label>
+                    </div>
+                    <div class="category-create-row">
+                      <label>新しいカテゴリー<input id="news-new-category" maxlength="40" placeholder="例：TEAM / UPDATE"></label>
+                      <button class="button button-ghost" id="add-news-category" type="button"><i class="ri-add-line"></i> 追加</button>
+                    </div>
+                    <label>サムネイル・記事画像URL<input id="news-image" type="text" placeholder="images/news01.png または https://..."></label>
+                    <div class="field-grid">
+                      <label>画像の横位置<select id="news-image-x"><option value="left">左</option><option value="center" selected>中央</option><option value="right">右</option></select></label>
+                      <label>画像の縦位置<select id="news-image-y"><option value="top">上</option><option value="center" selected>中央</option><option value="bottom">下</option></select></label>
+                    </div>
+                    <label>リード文<textarea id="news-lead" rows="3" maxlength="300" placeholder="一覧・記事上部に表示する紹介文"></textarea></label>
+                    <div class="field-grid">
+                      <label>タイトル・リードの配置<select id="news-text-position"><option value="left">左寄せ</option><option value="center">中央</option><option value="right">右寄せ</option></select></label>
+                      <label>本文の配置<select id="news-body-position"><option value="left">左寄せ</option><option value="center">中央</option><option value="right">右寄せ</option></select></label>
+                    </div>
+                    <label>記事本文<textarea id="news-body" rows="10" placeholder="記事本文。改行はそのまま段落として表示されます。"></textarea></label>
+                  </div>
+                  <aside class="news-live-preview">
+                    <p class="editor-section-label">LIVE PREVIEW</p>
+                    <div class="preview-image" id="news-preview-image"><span>IMAGE PREVIEW</span></div>
+                    <div class="preview-copy" id="news-preview-copy">
+                      <small id="news-preview-category">ANNOUNCEMENT</small>
+                      <h3 id="news-preview-title">記事タイトル</h3>
+                      <p id="news-preview-lead">リード文がここに表示されます。</p>
+                      <div class="preview-body" id="news-preview-body">記事本文のプレビュー</div>
+                    </div>
+                  </aside>
                 </div>
-                <label>サムネイル画像URL<input id="news-image" type="text" placeholder="images/news01.png または https://..."></label>
-                <label>リード文<textarea id="news-lead" rows="2" maxlength="300" placeholder="一覧・記事上部に表示する紹介文"></textarea></label>
-                <label>記事本文<textarea id="news-body" rows="9" placeholder="記事本文。改行はそのまま段落として表示されます。"></textarea></label>
               </div>
 
               <div id="playerResults-fields" class="field-group" hidden>
@@ -143,6 +169,12 @@
                   <option value="all">すべての年度</option>
                 </select>
               </label>
+            </div>
+            <div id="news-record-filters" class="record-filter-row" hidden>
+              <label>カテゴリーで絞り込み<select id="news-record-category"><option value="all">すべてのカテゴリー</option></select></label>
+            </div>
+            <div id="player-record-filters" class="record-filter-row" hidden>
+              <label>メンバーで絞り込み<select id="player-record-member"><option value="all">すべてのメンバー</option></select></label>
             </div>
             <div id="records-list" class="records-list"><p class="muted">データを読み込んでいます...</p></div>
           </section>
