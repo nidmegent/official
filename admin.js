@@ -21,6 +21,7 @@ const LABELS = {
 let activeTab = "events";
 let records = [];
 let activeAchievementCategory = "all";
+let activeAchievementYear = "all";
 let currentUser = null;
 
 function setMessage(id, message, type = "") {
@@ -47,14 +48,28 @@ function showTab(tab) {
   document.querySelectorAll(".tab").forEach((button) =>
     button.classList.toggle("active", button.dataset.tab === tab)
   );
-  $("event-fields").hidden = tab !== "events";
-  $("birthday-fields").hidden = tab !== "birthdays";
-  $("achievement-fields").hidden = tab !== "achievements";
+  const fieldGroups = {
+    events: $("event-fields"),
+    birthdays: $("birthday-fields"),
+    achievements: $("achievement-fields")
+  };
+  Object.entries(fieldGroups).forEach(([key, group]) => {
+    const isActive = key === tab;
+    group.hidden = !isActive;
+    // 非表示タブの必須項目がフォーム送信を妨げないよう無効化する
+    group.querySelectorAll("input, select, textarea, button").forEach((control) => {
+      control.disabled = !isActive;
+    });
+  });
   $("form-eyebrow").textContent = `${tab.toUpperCase()} MANAGEMENT`;
   $("form-title").textContent = `${tab === "events" ? "イベント" : tab === "birthdays" ? "誕生日" : "活動実績"}を登録`;
   $("records-title").textContent = LABELS[tab];
   $("achievement-category-filters").hidden = tab !== "achievements";
-  if (tab === "achievements") setAchievementCategory("all");
+  if (tab === "achievements") {
+    activeAchievementCategory = "all";
+    activeAchievementYear = "all";
+    updateAchievementFilters();
+  }
   resetForm();
   loadRecords();
 }
@@ -99,11 +114,32 @@ function setAchievementCategory(category) {
   renderRecords();
 }
 
+function updateAchievementFilters() {
+  const select = $("achievement-year-filter");
+  if (!select) return;
+  const years = [...new Set(records.map((record) => Number(record.year)).filter((year) => Number.isInteger(year) && year > 0))]
+    .sort((a, b) => b - a);
+  select.innerHTML = '<option value="all">すべての年度</option>' +
+    years.map((year) => `<option value="${year}">${year}年度</option>`).join("");
+  if (activeAchievementYear !== "all" && years.includes(Number(activeAchievementYear))) {
+    select.value = String(activeAchievementYear);
+  } else {
+    activeAchievementYear = "all";
+    select.value = "all";
+  }
+}
+
 function renderRecords() {
   const list = $("records-list");
-  const visibleRecords = activeTab === "achievements" && activeAchievementCategory !== "all"
-    ? records.filter((record) => record.category === activeAchievementCategory)
-    : records;
+  let visibleRecords = records;
+  if (activeTab === "achievements") {
+    if (activeAchievementCategory !== "all") {
+      visibleRecords = visibleRecords.filter((record) => record.category === activeAchievementCategory);
+    }
+    if (activeAchievementYear !== "all") {
+      visibleRecords = visibleRecords.filter((record) => Number(record.year) === Number(activeAchievementYear));
+    }
+  }
 
   if (!visibleRecords.length) {
     const message = records.length
@@ -144,6 +180,7 @@ async function loadRecords() {
   try {
     const snapshot = await getDocs(collection(db, COLLECTIONS[activeTab]));
     records = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+    if (activeTab === "achievements") updateAchievementFilters();
     records.sort((a, b) => {
       if (activeTab === "achievements") return Number(b.year || 0) - Number(a.year || 0) || Number(a.displayOrder || 0) - Number(b.displayOrder || 0);
       if (activeTab === "events") {
@@ -281,6 +318,10 @@ document.querySelectorAll(".tab").forEach((button) =>
 document.querySelectorAll("[data-category-filter]").forEach((button) =>
   button.addEventListener("click", () => setAchievementCategory(button.dataset.categoryFilter))
 );
+$("achievement-year-filter").addEventListener("change", (event) => {
+  activeAchievementYear = event.target.value;
+  renderRecords();
+});
 
 $("content-form").addEventListener("submit", async (event) => {
   event.preventDefault();
