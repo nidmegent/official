@@ -41,20 +41,41 @@ function dateToInput(value) {
   return local.toISOString().slice(0, 16);
 }
 
+
 function showTab(tab) {
   activeTab = tab;
+
   document.querySelectorAll(".tab").forEach((button) =>
     button.classList.toggle("active", button.dataset.tab === tab)
   );
-  $("event-fields").hidden = tab !== "events";
-  $("birthday-fields").hidden = tab !== "birthdays";
-  $("achievement-fields").hidden = tab !== "achievements";
+
+  const fieldGroups = {
+    events: $("event-fields"),
+    birthdays: $("birthday-fields"),
+    achievements: $("achievement-fields")
+  };
+
+  Object.entries(fieldGroups).forEach(([key, group]) => {
+    const isActive = key === tab;
+
+    group.hidden = !isActive;
+
+    // 非表示のフォーム項目は無効化する
+    group.querySelectorAll("input, select, textarea").forEach((input) => {
+      input.disabled = !isActive;
+    });
+  });
+
   $("form-eyebrow").textContent = `${tab.toUpperCase()} MANAGEMENT`;
-  $("form-title").textContent = `${tab === "events" ? "イベント" : tab === "birthdays" ? "誕生日" : "活動実績"}を登録`;
+  $("form-title").textContent =
+    `${tab === "events" ? "イベント" : tab === "birthdays" ? "誕生日" : "活動実績"}を登録`;
+
   $("records-title").textContent = LABELS[tab];
+
   resetForm();
   loadRecords();
 }
+
 
 function resetForm() {
   $("content-form").reset();
