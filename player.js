@@ -59,8 +59,7 @@ youtube: "https://www.youtube.com/@yuiriminato",
 twitch: "https://www.twitch.tv/yuiri00",
 description: "かわいいものに囲まれていたいかわいい大好きゲーマー",
 results: [
-{date: "大会出場：",title: "桜珂杯",rank: "2位"},
-{date: "大会出場：",title: "第7回ちびちゃん杯",rank: ""}
+{date: "大会出場：",title: "桜珂杯",rank: "2位"}
 ]},
 
 kanzaki: {
@@ -291,14 +290,7 @@ const playerId = params.get("id");
 /*==================================================
 PLAYER
 ==================================================*/
-const player =
-    playerId &&
-    Object.prototype.hasOwnProperty.call(
-        players,
-        playerId
-    )
-        ? players[playerId]
-        : null;
+const player = players[playerId];
 /*==================================================
 ERROR
 ==================================================*/
@@ -351,22 +343,38 @@ if (!player) {
     const results =
         document.getElementById("playerResults");
     results.innerHTML = "";
-    if (player.results && player.results.length > 0) {
-        player.results.forEach(result => {
-            const item =
-                document.createElement("div");
-            item.className =
-                "result-item";
-            item.innerHTML = `
-                <span class="result-date">
-                    ${result.date}
-                </span>
-                <span class="result-title">
-                    ${result.title}
-                    ${result.rank}
-                </span>
-            `;
+    const renderResults = (items) => {
+        results.innerHTML = "";
+        (items || []).forEach(result => {
+            const item = document.createElement("div");
+            item.className = "result-item";
+            const type = result.type ?? result.date ?? "";
+            const title = document.createElement("span");
+            title.className = "result-date";
+            title.textContent = type;
+            const detail = document.createElement("span");
+            detail.className = "result-title";
+            detail.textContent = `${result.title || ""}${result.rank ? ` ${result.rank}` : ""}`;
+            item.append(title, detail);
             results.appendChild(item);
         });
-    }
+    };
+    renderResults(player.results || []);
+
+    // Firestoreで管理されているResultがあれば、既存のローカル表示を置き換える
+    import("./nidmegent-admin/firebase-config.js").then(async ({ db }) => {
+        const { collection, getDocs, query, where, orderBy } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
+        const resultQuery = query(
+            collection(db, "playerResults"),
+            where("playerId", "==", playerId),
+            where("status", "==", "published"),
+            orderBy("displayOrder", "asc")
+        );
+        const snapshot = await getDocs(resultQuery);
+        if (!snapshot.empty) {
+            // 既存のplayer.js内データは残し、管理画面で追加したResultを後ろに追加
+            const managedResults = snapshot.docs.map(item => item.data());
+            renderResults([...(player.results || []), ...managedResults]);
+        }
+    }).catch(error => console.error("Player Result Firestore load failed:", error));
 }

@@ -11,12 +11,16 @@ const $ = (id) => document.getElementById(id);
 const COLLECTIONS = {
   events: "events",
   birthdays: "birthdays",
-  achievements: "achievements"
+  achievements: "achievements",
+  news: "news",
+  playerResults: "playerResults"
 };
 const LABELS = {
   events: "イベント一覧",
   birthdays: "誕生日一覧",
-  achievements: "活動実績一覧"
+  achievements: "活動実績一覧",
+  news: "ニュース記事一覧",
+  playerResults: "メンバーResult一覧"
 };
 let activeTab = "events";
 let records = [];
@@ -51,7 +55,9 @@ function showTab(tab) {
   const fieldGroups = {
     events: $("event-fields"),
     birthdays: $("birthday-fields"),
-    achievements: $("achievement-fields")
+    achievements: $("achievement-fields"),
+    news: $("news-fields"),
+    playerResults: $("playerResults-fields")
   };
   Object.entries(fieldGroups).forEach(([key, group]) => {
     const isActive = key === tab;
@@ -62,7 +68,8 @@ function showTab(tab) {
     });
   });
   $("form-eyebrow").textContent = `${tab.toUpperCase()} MANAGEMENT`;
-  $("form-title").textContent = `${tab === "events" ? "イベント" : tab === "birthdays" ? "誕生日" : "活動実績"}を登録`;
+  const formNames = { events: "イベント", birthdays: "誕生日", achievements: "活動実績", news: "ニュース記事", playerResults: "メンバーResult" };
+  $("form-title").textContent = `${formNames[tab]}を登録`;
   $("records-title").textContent = LABELS[tab];
   $("achievement-category-filters").hidden = tab !== "achievements";
   if (tab === "achievements") {
@@ -99,6 +106,13 @@ function formatRecord(record) {
       title: record.name || "名前未設定",
       meta: [record.birthday, record.division, record.role].filter(Boolean)
     };
+  }
+  if (activeTab === "news") {
+    return { title: record.title || "タイトル未設定", meta: [record.date, record.category, record.lead].filter(Boolean) };
+  }
+  if (activeTab === "playerResults") {
+    const playerLabels = { m1yun:"M1yuN", hati:"hati", yuiri:"Minato Yuiri", kanzaki:"Kanzaki Ayaka", nade:"Nade", denden:"Denden", hakuanoru:"HakuaNoru", keto:"keto", hanannnnt:"Hanannnnt", yamakazenagi:"Yamakaze Nagi", muraneko:"muraneko", liesan:"Liesan", rainaq:"Rainaq", ruru:"ru²", yuugetu:"YorunoYuugetu" };
+    return { title: record.title || "Result未設定", meta: [playerLabels[record.playerId] || record.playerId, record.type, record.rank, `表示順 ${record.displayOrder ?? 0}`].filter(Boolean) };
   }
   return {
     title: record.title || (record.isPlaceholder ? "Coming Soon" : "名称未設定"),
@@ -188,6 +202,7 @@ async function loadRecords() {
         const db = b.date?.toDate ? b.date.toDate().getTime() : 0;
         return da - db;
       }
+      if (activeTab === "news") return String(b.date || "").localeCompare(String(a.date || ""));
       return Number(a.displayOrder || 0) - Number(b.displayOrder || 0);
     });
     renderRecords();
@@ -217,6 +232,19 @@ function editRecord(id) {
     $("birthday-role").value = record.role || "";
     $("birthday-active").checked = record.active !== false;
     $("birthday-order").value = Number(record.displayOrder ?? 1);
+  } else if (activeTab === "news") {
+    $("news-title").value = record.title || "";
+    $("news-category").value = record.category || "announcement";
+    $("news-date").value = record.date || "";
+    $("news-image").value = record.image || "";
+    $("news-lead").value = record.lead || "";
+    $("news-body").value = record.body || "";
+  } else if (activeTab === "playerResults") {
+    $("result-player").value = record.playerId || "";
+    $("result-type").value = record.type || "";
+    $("result-title").value = record.title || "";
+    $("result-rank").value = record.rank || "";
+    $("result-order").value = Number(record.displayOrder ?? 1);
   } else {
     $("achievement-year").value = Number(record.year || new Date().getFullYear());
     $("achievement-category").value = record.category || "大会出場";
@@ -280,6 +308,19 @@ function buildPayload() {
       status,
       updatedAt: serverTimestamp()
     };
+  }
+  if (activeTab === "news") {
+    const title = $("news-title").value.trim();
+    const date = $("news-date").value;
+    const body = $("news-body").value.trim();
+    if (!title || !date || !body) throw new Error("記事タイトル・公開日・記事本文を入力してください。");
+    return { title, category: $("news-category").value, date, image: $("news-image").value.trim(), lead: $("news-lead").value.trim(), body, status, updatedAt: serverTimestamp() };
+  }
+  if (activeTab === "playerResults") {
+    const playerId = $("result-player").value;
+    const title = $("result-title").value.trim();
+    if (!playerId || !title) throw new Error("メンバーと大会・実績名を入力してください。");
+    return { playerId, type: $("result-type").value.trim(), title, rank: $("result-rank").value.trim(), displayOrder: Number($("result-order").value || 1), status, updatedAt: serverTimestamp() };
   }
   const year = Number($("achievement-year").value);
   const category = $("achievement-category").value;

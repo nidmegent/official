@@ -51,3 +51,9 @@ textarea{resize:vertical}
 footer{display:flex;justify-content:space-between;padding:22px 0;border-top:1px solid var(--line);color:#888;font-size:10px}footer span{letter-spacing:.15em}
 @media(max-width:900px){.manager-layout{grid-template-columns:1fr}.page-heading{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.admin-shell{padding:0 16px}.topbar{height:70px}.user-email{display:none}main{padding:30px 0 55px}.login-panel{margin:5vh auto;padding:25px}.editor-panel,.records-panel{padding:19px}.tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.tab{justify-content:center;padding:11px 5px;font-size:10px}.field-grid{grid-template-columns:1fr}.page-heading h1{font-size:36px}footer{gap:12px;flex-direction:column}}
+
+
+/* Extended management tabs and helper text */
+.tabs{flex-wrap:wrap}
+.small-note{font-size:.78rem;line-height:1.6;margin:0}
+@media(max-width:700px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs .tab{justify-content:center}}
