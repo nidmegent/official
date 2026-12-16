@@ -266,14 +266,30 @@ function collectImageItems() {
   })).filter(item => item.url);
 }
 function updateNewsPreview() {
-  if (!$("news-preview-title")) return;
-  const title = $("news-title").value.trim() || "記事タイトル";
-  const category = newsCategoryOptions.find((item) => item.value === $("news-category").value)?.label || $("news-category").value;
-  $("news-preview-title").textContent = title;
-  $("news-preview-category").textContent = category;
-  $("news-preview-copy").style.textAlign = $("news-text-position").value;
+  // HTML/JSの更新タイミングがずれていても管理画面全体が停止しないよう、
+  // プレビュー要素は個別に存在確認してから更新する。
+  const previewTitle = $("news-preview-title");
+  const previewCategory = $("news-preview-category");
+  const previewCopy = $("news-preview-copy");
+  const previewLeads = $("news-preview-leads");
+  const previewArticle = $("news-preview-article");
+
+  const titleInput = $("news-title");
+  const categoryInput = $("news-category");
+  const textPositionInput = $("news-text-position");
+  if (!titleInput || !categoryInput) return;
+
+  const title = titleInput.value.trim() || "記事タイトル";
+  const category = newsCategoryOptions.find((item) => item.value === categoryInput.value)?.label || categoryInput.value;
+  if (previewTitle) previewTitle.textContent = title;
+  if (previewCategory) previewCategory.textContent = category;
+  if (previewCopy && textPositionInput) previewCopy.style.textAlign = textPositionInput.value;
+
   const leads = collectLeadItems();
-  $("news-preview-leads").innerHTML = leads.map(text => `<p>${escapeHTML(text).replaceAll("\\n","<br>")}</p>`).join("");
+  if (previewLeads) {
+    previewLeads.innerHTML = leads.map(text => `<p>${escapeHTML(text).replaceAll("\\n","<br>")}</p>`).join("");
+  }
+
   const sections = collectSectionItems();
   const images = collectImageItems();
   let html = "";
@@ -282,10 +298,15 @@ function updateNewsPreview() {
     if (images[i]) html += `<figure class="preview-figure"><img src="${escapeHTML(images[i].url)}" style="object-position:${escapeHTML(images[i].positionX)} ${escapeHTML(images[i].positionY)}"><figcaption>${escapeHTML(images[i].caption)}</figcaption></figure>`;
     if (sections[i]) html += `${sections[i].heading ? `<h4>${escapeHTML(sections[i].heading)}</h4>` : ""}${sections[i].body ? `<p>${escapeHTML(sections[i].body).replaceAll("\\n","<br>")}</p>` : ""}`;
   }
-  $("news-preview-article").innerHTML = html || '<p class="muted">本文のプレビューがここに表示されます。</p>';
+  if (previewArticle) {
+    previewArticle.innerHTML = html || '<p class="muted">本文のプレビューがここに表示されます。</p>';
+  }
+
   document.querySelectorAll(".image-editor-card").forEach(card => {
-    const url = card.querySelector(".news-image-url").value.trim();
+    const urlInput = card.querySelector(".news-image-url");
     const mini = card.querySelector(".image-mini-preview");
+    if (!urlInput || !mini) return;
+    const url = urlInput.value.trim();
     mini.style.backgroundImage = url ? `url("${url.replace(/["\\\\]/g, "")}")` : "none";
     mini.textContent = url ? "" : "IMAGE PREVIEW";
   });
