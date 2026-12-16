@@ -1,5 +1,5 @@
 import { db } from "./firebase-config.js";
-import { collection, getDocs, query, where, orderBy } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const categoryLabels = { announcement:"ANNOUNCEMENT", event:"EVENTS", valorant:"VALORANT" };
@@ -8,9 +8,10 @@ const grid = document.querySelector(".news-grid");
 async function loadManagedNews(){
   if(!grid) return;
   try{
-    const q = query(collection(db,"news"), where("status","==","published"), orderBy("date","desc"));
+    const q = query(collection(db,"news"), where("status","==","published"));
     const snap = await getDocs(q);
     const cards = snap.docs.map(d=>({id:d.id,...d.data()}));
+    cards.sort((a,b) => String(b.date || "").localeCompare(String(a.date || "")));
     const managed = cards.map(item=>{
       const image = item.image ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}" loading="lazy">` : `<div class="news-card__placeholder"><span>NIDMEGENT</span><strong>NEWS</strong></div>`;
       const date = String(item.date || "");
