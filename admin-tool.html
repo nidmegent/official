@@ -101,17 +101,22 @@
                       <label>新しいカテゴリー<input id="news-new-category" maxlength="40" placeholder="例：TEAM / UPDATE"></label>
                       <button class="button button-ghost" id="add-news-category" type="button"><i class="ri-add-line"></i> 追加</button>
                     </div>
-                    <label>サムネイル・記事画像URL<input id="news-image" type="text" placeholder="images/news01.png または https://..."></label>
-                    <div class="field-grid">
-                      <label>画像の横位置<select id="news-image-x"><option value="left">左</option><option value="center" selected>中央</option><option value="right">右</option></select></label>
-                      <label>画像の縦位置<select id="news-image-y"><option value="top">上</option><option value="center" selected>中央</option><option value="bottom">下</option></select></label>
-                    </div>
-                    <label>リード文<textarea id="news-lead" rows="3" maxlength="300" placeholder="一覧・記事上部に表示する紹介文"></textarea></label>
+                    <section class="repeatable-editor">
+                      <div class="repeatable-heading"><div><strong>LEAD TEXT</strong><small>記事上部に表示するリード文を複数追加できます。</small></div><button class="button button-ghost" id="add-news-lead" type="button"><i class="ri-add-line"></i> リード文を追加</button></div>
+                      <div id="news-leads-list" class="repeatable-list"></div>
+                    </section>
                     <div class="field-grid">
                       <label>タイトル・リードの配置<select id="news-text-position"><option value="left">左寄せ</option><option value="center">中央</option><option value="right">右寄せ</option></select></label>
                       <label>本文の配置<select id="news-body-position"><option value="left">左寄せ</option><option value="center">中央</option><option value="right">右寄せ</option></select></label>
                     </div>
-                    <label>記事本文<textarea id="news-body" rows="10" placeholder="記事本文。改行はそのまま段落として表示されます。"></textarea></label>
+                    <section class="repeatable-editor">
+                      <div class="repeatable-heading"><div><strong>ARTICLE SECTIONS</strong><small>見出し＋本文のセットを必要な数だけ追加できます。</small></div><button class="button button-ghost" id="add-news-section" type="button"><i class="ri-add-line"></i> セクションを追加</button></div>
+                      <div id="news-sections-list" class="repeatable-list"></div>
+                    </section>
+                    <section class="repeatable-editor">
+                      <div class="repeatable-heading"><div><strong>ARTICLE IMAGES</strong><small>記事内に表示する画像を複数追加できます。</small></div><button class="button button-ghost" id="add-news-image" type="button"><i class="ri-add-line"></i> 画像を追加</button></div>
+                      <div id="news-images-list" class="repeatable-list"></div>
+                    </section>
                   </div>
                   <aside class="news-live-preview">
                     <p class="editor-section-label">LIVE PREVIEW</p>

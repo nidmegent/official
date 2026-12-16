@@ -102,7 +102,14 @@ function resetForm() {
   if ($("news-text-position")) $("news-text-position").value = "left";
   if ($("news-body-position")) $("news-body-position").value = "left";
   if ($("news-new-category")) $("news-new-category").value = "";
-  updateNewsPreview();
+  if ($("news-leads-list")) {
+    $("news-leads-list").replaceChildren();
+    $("news-sections-list").replaceChildren();
+    $("news-images-list").replaceChildren();
+    addLeadEditor("");
+    addSectionEditor("", "");
+    updateNewsPreview();
+  }
   $("achievement-order").value = "1";
   $("cancel-edit").hidden = true;
   $("save-label").textContent = "登録する";
@@ -206,22 +213,82 @@ function addNewsCategory() {
   $("news-new-category").value = "";
   setMessage("form-message", `カテゴリー「${label}」を追加しました。記事を保存すると利用できます。`, "success");
 }
+
+function addLeadEditor(value = "") {
+  const wrap = document.createElement("div");
+  wrap.className = "repeatable-card";
+  wrap.innerHTML = `<div class="repeatable-card-head"><strong>リード文</strong><button type="button" class="remove-repeatable" aria-label="削除"><i class="ri-close-line"></i></button></div><textarea rows="3" class="news-lead-item" maxlength="500" placeholder="リード文を入力してください"></textarea>`;
+  wrap.querySelector("textarea").value = value;
+  wrap.querySelector("textarea").addEventListener("input", updateNewsPreview);
+  wrap.querySelector("button").addEventListener("click", () => { wrap.remove(); updateNewsPreview(); });
+  $("news-leads-list").append(wrap);
+  updateNewsPreview();
+}
+function addSectionEditor(heading = "", body = "") {
+  const wrap = document.createElement("div");
+  wrap.className = "repeatable-card article-section-editor";
+  wrap.innerHTML = `<div class="repeatable-card-head"><strong>記事セクション</strong><button type="button" class="remove-repeatable" aria-label="削除"><i class="ri-close-line"></i></button></div><label>見出し<input class="news-section-heading" maxlength="180" placeholder="例：V26 Act4 Result"></label><label>本文<textarea class="news-section-body" rows="6" placeholder="このセクションの本文を入力"></textarea></label>`;
+  wrap.querySelector(".news-section-heading").value = heading;
+  wrap.querySelector(".news-section-body").value = body;
+  wrap.querySelectorAll("input,textarea").forEach(el => el.addEventListener("input", updateNewsPreview));
+  wrap.querySelector("button").addEventListener("click", () => { wrap.remove(); updateNewsPreview(); });
+  $("news-sections-list").append(wrap);
+  updateNewsPreview();
+}
+function addImageEditor(image = "", caption = "", x = "center", y = "center") {
+  const wrap = document.createElement("div");
+  wrap.className = "repeatable-card image-editor-card";
+  wrap.innerHTML = `<div class="repeatable-card-head"><strong>記事画像</strong><button type="button" class="remove-repeatable" aria-label="削除"><i class="ri-close-line"></i></button></div><label>画像URL<input class="news-image-url" placeholder="images/news01.png または https://..."></label><label>キャプション（任意）<input class="news-image-caption" maxlength="200" placeholder="画像の説明"></label><div class="field-grid"><label>横位置<select class="news-image-x"><option value="left">左</option><option value="center">中央</option><option value="right">右</option></select></label><label>縦位置<select class="news-image-y"><option value="top">上</option><option value="center">中央</option><option value="bottom">下</option></select></label></div><div class="image-mini-preview"></div>`;
+  wrap.querySelector(".news-image-url").value = image;
+  wrap.querySelector(".news-image-caption").value = caption;
+  wrap.querySelector(".news-image-x").value = x;
+  wrap.querySelector(".news-image-y").value = y;
+  wrap.querySelectorAll("input,select").forEach(el => el.addEventListener("input", updateNewsPreview));
+  wrap.querySelector("button").addEventListener("click", () => { wrap.remove(); updateNewsPreview(); });
+  $("news-images-list").append(wrap);
+  updateNewsPreview();
+}
+function collectLeadItems() {
+  return [...document.querySelectorAll(".news-lead-item")].map(el => el.value.trim()).filter(Boolean);
+}
+function collectSectionItems() {
+  return [...document.querySelectorAll(".article-section-editor")].map(card => ({
+    heading: card.querySelector(".news-section-heading").value.trim(),
+    body: card.querySelector(".news-section-body").value.trim()
+  })).filter(item => item.heading || item.body);
+}
+function collectImageItems() {
+  return [...document.querySelectorAll(".image-editor-card")].map(card => ({
+    url: card.querySelector(".news-image-url").value.trim(),
+    caption: card.querySelector(".news-image-caption").value.trim(),
+    positionX: card.querySelector(".news-image-x").value,
+    positionY: card.querySelector(".news-image-y").value
+  })).filter(item => item.url);
+}
 function updateNewsPreview() {
   if (!$("news-preview-title")) return;
   const title = $("news-title").value.trim() || "記事タイトル";
-  const lead = $("news-lead").value.trim() || "リード文がここに表示されます。";
-  const body = $("news-body").value.trim() || "記事本文のプレビュー";
-  const image = $("news-image").value.trim();
   const category = newsCategoryOptions.find((item) => item.value === $("news-category").value)?.label || $("news-category").value;
   $("news-preview-title").textContent = title;
-  $("news-preview-lead").textContent = lead;
-  $("news-preview-body").textContent = body;
   $("news-preview-category").textContent = category;
   $("news-preview-copy").style.textAlign = $("news-text-position").value;
-  $("news-preview-body").style.textAlign = $("news-body-position").value;
-  $("news-preview-image").style.backgroundImage = image ? `url("${image.replace(/["\\\\]/g, "")}")` : "none";
-  $("news-preview-image").style.backgroundPosition = `${$("news-image-x").value} ${$("news-image-y").value}`;
-  $("news-preview-image").classList.toggle("has-image", !!image);
+  const leads = collectLeadItems();
+  $("news-preview-leads").innerHTML = leads.map(text => `<p>${escapeHTML(text).replaceAll("\\n","<br>")}</p>`).join("");
+  const sections = collectSectionItems();
+  const images = collectImageItems();
+  let html = "";
+  const max = Math.max(sections.length, images.length);
+  for (let i = 0; i < max; i++) {
+    if (images[i]) html += `<figure class="preview-figure"><img src="${escapeHTML(images[i].url)}" style="object-position:${escapeHTML(images[i].positionX)} ${escapeHTML(images[i].positionY)}"><figcaption>${escapeHTML(images[i].caption)}</figcaption></figure>`;
+    if (sections[i]) html += `${sections[i].heading ? `<h4>${escapeHTML(sections[i].heading)}</h4>` : ""}${sections[i].body ? `<p>${escapeHTML(sections[i].body).replaceAll("\\n","<br>")}</p>` : ""}`;
+  }
+  $("news-preview-article").innerHTML = html || '<p class="muted">本文のプレビューがここに表示されます。</p>';
+  document.querySelectorAll(".image-editor-card").forEach(card => {
+    const url = card.querySelector(".news-image-url").value.trim();
+    const mini = card.querySelector(".image-mini-preview");
+    mini.style.backgroundImage = url ? `url("${url.replace(/["\\\\]/g, "")}")` : "none";
+    mini.textContent = url ? "" : "IMAGE PREVIEW";
+  });
 }
 function renderRecords() {
   const list = $("records-list");
@@ -324,13 +391,16 @@ function editRecord(id) {
     $("news-title").value = record.title || "";
     $("news-category").value = record.category || "announcement";
     $("news-date").value = record.date || "";
-    $("news-image").value = record.image || "";
-    $("news-lead").value = record.lead || "";
-    $("news-body").value = record.body || "";
+    $("news-leads-list").replaceChildren();
+    $("news-sections-list").replaceChildren();
+    $("news-images-list").replaceChildren();
+    (Array.isArray(record.leads) ? record.leads : (record.lead ? [record.lead] : [])).forEach(item => addLeadEditor(item));
+    (Array.isArray(record.sections) ? record.sections : (record.body ? [{heading:"", body:record.body}] : [])).forEach(item => addSectionEditor(item.heading || "", item.body || ""));
+    (Array.isArray(record.images) ? record.images : (record.image ? [{url:record.image, caption:"", positionX:record.imagePositionX || "center", positionY:record.imagePositionY || "center"}] : [])).forEach(item => addImageEditor(item.url || "", item.caption || "", item.positionX || "center", item.positionY || "center"));
+    if (!$("news-leads-list").children.length) addLeadEditor("");
+    if (!$("news-sections-list").children.length) addSectionEditor("", "");
     ensureNewsCategory(record.category || "announcement", record.categoryLabel || record.category || "ANNOUNCEMENT");
     $("news-category").value = record.category || "announcement";
-    $("news-image-x").value = record.imagePositionX || "center";
-    $("news-image-y").value = record.imagePositionY || "center";
     $("news-text-position").value = record.textPosition || "left";
     $("news-body-position").value = record.bodyPosition || "left";
     updateNewsPreview();
@@ -407,19 +477,26 @@ function buildPayload() {
   if (activeTab === "news") {
     const title = $("news-title").value.trim();
     const date = $("news-date").value;
-    const body = $("news-body").value.trim();
-    if (!title || !date || !body) throw new Error("記事タイトル・公開日・記事本文を入力してください。");
+    const leads = collectLeadItems();
+    const sections = collectSectionItems();
+    const images = collectImageItems();
+    if (!title || !date || (!leads.length && !sections.length)) {
+      throw new Error("記事タイトル・公開日と、リード文または記事本文を1つ以上入力してください。");
+    }
     const category = $("news-category").value;
     const categoryLabel = newsCategoryOptions.find((item) => item.value === category)?.label || category.toUpperCase();
     return {
       title, category, categoryLabel, date,
-      image: $("news-image").value.trim(),
-      imagePositionX: $("news-image-x").value,
-      imagePositionY: $("news-image-y").value,
+      leads, sections, images,
+      // 旧形式の互換性も維持
+      lead: leads[0] || "",
+      body: sections.map(item => [item.heading, item.body].filter(Boolean).join("\\n")).join("\\n\\n"),
+      image: images[0]?.url || "",
+      imagePositionX: images[0]?.positionX || "center",
+      imagePositionY: images[0]?.positionY || "center",
       textPosition: $("news-text-position").value,
       bodyPosition: $("news-body-position").value,
-      lead: $("news-lead").value.trim(), body, status,
-      updatedAt: serverTimestamp()
+      status, updatedAt: serverTimestamp()
     };
   }
   if (activeTab === "playerResults") {
@@ -478,7 +555,10 @@ $("player-record-member").addEventListener("change", (event) => {
   renderRecords();
 });
 $("add-news-category").addEventListener("click", addNewsCategory);
-["news-title","news-lead","news-body","news-image","news-category","news-image-x","news-image-y","news-text-position","news-body-position"].forEach((id) => {
+$("add-news-lead").addEventListener("click", () => addLeadEditor(""));
+$("add-news-section").addEventListener("click", () => addSectionEditor("", ""));
+$("add-news-image").addEventListener("click", () => addImageEditor());
+["news-title","news-category","news-text-position","news-body-position"].forEach((id) => {
   $(id).addEventListener("input", updateNewsPreview);
   $(id).addEventListener("change", updateNewsPreview);
 });
