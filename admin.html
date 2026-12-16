@@ -100,6 +100,12 @@
 
           <section class="records-panel">
             <div class="records-heading"><div><p class="eyebrow">REGISTERED DATA</p><h2 id="records-title">イベント一覧</h2></div><button id="refresh-button" class="icon-button" type="button" aria-label="再読み込み"><i class="ri-refresh-line"></i></button></div>
+            <div id="achievement-category-filters" class="category-filters" hidden aria-label="活動実績カテゴリーで絞り込み">
+              <button class="category-filter active" type="button" data-category-filter="all">すべて</button>
+              <button class="category-filter" type="button" data-category-filter="大会出場">大会出場</button>
+              <button class="category-filter" type="button" data-category-filter="VLRT PREMIER">VLRT PREMIER</button>
+              <button class="category-filter" type="button" data-category-filter="大会運営実績">大会運営実績</button>
+            </div>
             <div id="records-list" class="records-list"><p class="muted">データを読み込んでいます...</p></div>
           </section>
         </div>

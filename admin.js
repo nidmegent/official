@@ -20,6 +20,7 @@ const LABELS = {
 };
 let activeTab = "events";
 let records = [];
+let activeAchievementCategory = "all";
 let currentUser = null;
 
 function setMessage(id, message, type = "") {
@@ -41,41 +42,22 @@ function dateToInput(value) {
   return local.toISOString().slice(0, 16);
 }
 
-
 function showTab(tab) {
   activeTab = tab;
-
   document.querySelectorAll(".tab").forEach((button) =>
     button.classList.toggle("active", button.dataset.tab === tab)
   );
-
-  const fieldGroups = {
-    events: $("event-fields"),
-    birthdays: $("birthday-fields"),
-    achievements: $("achievement-fields")
-  };
-
-  Object.entries(fieldGroups).forEach(([key, group]) => {
-    const isActive = key === tab;
-
-    group.hidden = !isActive;
-
-    // 非表示のフォーム項目は無効化する
-    group.querySelectorAll("input, select, textarea").forEach((input) => {
-      input.disabled = !isActive;
-    });
-  });
-
+  $("event-fields").hidden = tab !== "events";
+  $("birthday-fields").hidden = tab !== "birthdays";
+  $("achievement-fields").hidden = tab !== "achievements";
   $("form-eyebrow").textContent = `${tab.toUpperCase()} MANAGEMENT`;
-  $("form-title").textContent =
-    `${tab === "events" ? "イベント" : tab === "birthdays" ? "誕生日" : "活動実績"}を登録`;
-
+  $("form-title").textContent = `${tab === "events" ? "イベント" : tab === "birthdays" ? "誕生日" : "活動実績"}を登録`;
   $("records-title").textContent = LABELS[tab];
-
+  $("achievement-category-filters").hidden = tab !== "achievements";
+  if (tab === "achievements") setAchievementCategory("all");
   resetForm();
   loadRecords();
 }
-
 
 function resetForm() {
   $("content-form").reset();
@@ -109,13 +91,28 @@ function formatRecord(record) {
   };
 }
 
+function setAchievementCategory(category) {
+  activeAchievementCategory = category;
+  document.querySelectorAll("[data-category-filter]").forEach((button) => {
+    button.classList.toggle("active", button.dataset.categoryFilter === category);
+  });
+  renderRecords();
+}
+
 function renderRecords() {
   const list = $("records-list");
-  if (!records.length) {
-    list.innerHTML = '<div class="empty-state">登録データはありません。</div>';
+  const visibleRecords = activeTab === "achievements" && activeAchievementCategory !== "all"
+    ? records.filter((record) => record.category === activeAchievementCategory)
+    : records;
+
+  if (!visibleRecords.length) {
+    const message = records.length
+      ? "このカテゴリーの活動実績はありません。"
+      : "登録データはありません。";
+    list.innerHTML = `<div class="empty-state">${message}</div>`;
     return;
   }
-  list.innerHTML = records.map((record) => {
+  list.innerHTML = visibleRecords.map((record) => {
     const view = formatRecord(record);
     const status = record.status === "published"
       ? '<span class="pill red">公開</span>'
@@ -280,6 +277,9 @@ $("cancel-edit").addEventListener("click", resetForm);
 $("refresh-button").addEventListener("click", loadRecords);
 document.querySelectorAll(".tab").forEach((button) =>
   button.addEventListener("click", () => showTab(button.dataset.tab))
+);
+document.querySelectorAll("[data-category-filter]").forEach((button) =>
+  button.addEventListener("click", () => setAchievementCategory(button.dataset.categoryFilter))
 );
 
 $("content-form").addEventListener("submit", async (event) => {
