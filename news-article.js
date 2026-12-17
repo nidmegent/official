@@ -12,14 +12,14 @@ async function init() {
     if (!snap.exists() || snap.data().status !== "published") throw new Error("not found");
     const n = snap.data();
     document.title = `${n.title} | Nidmegent Esports`;
-    const category = n.categoryLabel || labels[n.category] || "NIDMEGENT NEWS";
+    const category = "NIDMEGENT NEWS";
     $("articleCategory").textContent = category;
     $("articleTitle").textContent = n.title || "NEWS";
     $("sidebarCategory").textContent = category;
     $("sidebarDate").textContent = String(n.date || "").replaceAll("-", ".");
     $("articleTitle").style.textAlign = n.textPosition || "left";
-    const leads = Array.isArray(n.leads) ? n.leads : (n.lead ? [n.lead] : []);
-    $("articleLeads").innerHTML = leads.map(text => paragraph(text)).join("");
+    const fixedLead = "Nidmegent Esportsに関する最新のお知らせをお届けします。";
+    $("articleLeads").innerHTML = paragraph(fixedLead);
     $("articleLeads").style.textAlign = n.textPosition || "left";
     const sections = Array.isArray(n.sections) ? n.sections : (n.body ? [{heading:"",body:n.body}] : []);
     const images = Array.isArray(n.images) ? n.images : (n.image ? [{url:n.image,positionX:n.imagePositionX,positionY:n.imagePositionY}] : []);
