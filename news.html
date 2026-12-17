@@ -17,9 +17,26 @@
 </head>
 <body class="kyoto-page kyoto-news">
 <!--==================================================
-COMMON HEADER
+HEADER
 ==================================================-->
-<div id="site-header"></div>
+<header class="nd-header">
+  <div class="nd-container nd-header__inner">
+    <a href="index.html" class="nd-logo" aria-label="Nidmegent Esports ホーム">
+      <img src="logo/logo-back.png" alt="Nidmegent Esports">
+    </a>
+    <nav class="nd-nav" id="site-nav" aria-label="メインナビゲーション">
+      <a href="about.html">ABOUT</a>
+      <a href="players.html">PLAYERS</a>
+      <a href="news.html" class="is-current" aria-current="page">NEWS</a>
+      <a href="sponsor.html">SPONSORS</a>
+      <a href="recruit.html">RECRUIT</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+    <button class="nd-menu" type="button" aria-label="メニューを開く" aria-controls="site-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
 <main>
 <!--==================================================
 NEWS HERO
@@ -298,10 +315,10 @@ NEWS LIST
 </div>
 </div>
 </section>
-<!--==================================================
-COMMON FOOTER
-==================================================-->
 </main>
+<!--==================================================
+FOOTER
+==================================================-->
 <div id="site-footer"></div>
 <!--==================================================
 LIBRARIES
@@ -313,6 +330,7 @@ LIBRARIES
 <!--==================================================
 NEWS SCRIPT
 ==================================================-->
+<script src="common.js"></script>
 <script src="news.js"></script>
 <script type="module" src="news-firebase.js"></script>
 
@@ -332,21 +350,6 @@ NEWS SCRIPT
       nav.classList.remove("is-open");
       menu.setAttribute("aria-expanded", "false");
     }));
-  }
-  const footer = document.querySelector(".nd-footer");
-  if (footer) {
-    footer.classList.add("is-animated");
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          footer.classList.add("is-visible");
-          observer.disconnect();
-        }
-      }, { threshold: 0.08 });
-      observer.observe(footer);
-    } else {
-      footer.classList.add("is-visible");
-    }
   }
 })();
 </script>
