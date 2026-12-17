@@ -362,7 +362,7 @@ if (!player) {
     renderResults(player.results || []);
 
     // Firestoreで管理されているResultがあれば、既存のローカル表示を置き換える
-    import("./nidmegent-admin/firebase-config.js").then(async ({ db }) => {
+    import("./firebase-config.js").then(async ({ db }) => {
         const { collection, getDocs, query, where, orderBy } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
         const resultQuery = query(
             collection(db, "playerResults"),
