@@ -1,33 +1,66 @@
 import { db } from "./firebase-config.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { collection, doc, getDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const labels = {announcement:"ANNOUNCEMENT",event:"EVENTS",valorant:"VALORANT"};
-const paragraph = text => String(text || "").split(/\n{2,}/).map(p => `<p>${esc(p).replaceAll("\n","<br>")}</p>`).join("");
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// URLを安全な外部リンクに変換。HTMLは先にエスケープしている。
+function linkifyEscaped(text) {
+  return text.replace(/(https?:\/\/[^\s<]+|www\.[^\s<]+)/gi, raw => {
+    let url = raw;
+    let trailing = "";
+    while (/[),.!?、。）」』】]$/.test(url)) {
+      trailing = url.slice(-1) + trailing;
+      url = url.slice(0, -1);
+    }
+    const href = url.startsWith("www.") ? `https://${url}` : url;
+    return `<a href="${href}" target="_blank" rel="noopener noreferrer">${url}</a>${trailing}`;
+  });
+}
+function paragraph(text) {
+  return String(text || "").split(/\n{2,}/).map(part => `<p>${linkifyEscaped(esc(part)).replaceAll("\n", "<br>")}</p>`).join("");
+}
+function dateValue(value) {
+  if (value?.toDate) return value.toDate().toISOString().slice(0,10);
+  return String(value || "");
+}
+function setNavigation(items, currentId) {
+  const index = items.findIndex(item => item.id === currentId);
+  const previous = index >= 0 ? items[index + 1] : null;
+  const next = index > 0 ? items[index - 1] : null;
+  if (previous) {
+    const el = $("previousArticle");
+    el.href = `news-article.html?id=${encodeURIComponent(previous.id)}`;
+    el.hidden = false;
+  }
+  if (next) {
+    const el = $("nextArticle");
+    el.href = `news-article.html?id=${encodeURIComponent(next.id)}`;
+    el.hidden = false;
+  }
+}
 async function init() {
   const id = new URLSearchParams(location.search).get("id");
-  if (!id) { $("articleTitle").textContent = "ARTICLE NOT FOUND"; return; }
+  if (!id) { $("articleTitle").textContent = "ARTICLE"; return; }
   try {
-    const snap = await getDoc(doc(db, "news", id));
-    if (!snap.exists() || snap.data().status !== "published") throw new Error("not found");
+    const [snap, allSnap] = await Promise.all([
+      getDoc(doc(db, "news", id)),
+      getDocs(collection(db, "news"))
+    ]);
+    if (!snap.exists() || snap.data().status !== "published") throw new Error("記事が見つからないか、公開されていません。");
     const n = snap.data();
-    document.title = `${n.title} | Nidmegent Esports`;
-    const category = "NIDMEGENT NEWS";
-    $("articleCategory").textContent = category;
-    $("articleTitle").textContent = n.title || "NEWS";
-    $("sidebarCategory").textContent = category;
-    $("sidebarDate").textContent = String(n.date || "").replaceAll("-", ".");
-    $("articleTitle").style.textAlign = n.textPosition || "left";
-    const fixedLead = "Nidmegent Esportsに関する最新のお知らせをお届けします。";
-    $("articleLeads").innerHTML = paragraph(fixedLead);
-    $("articleLeads").style.textAlign = n.textPosition || "left";
-    const sections = Array.isArray(n.sections) ? n.sections : (n.body ? [{heading:"",body:n.body}] : []);
-    const images = Array.isArray(n.images) ? n.images : (n.image ? [{url:n.image,positionX:n.imagePositionX,positionY:n.imagePositionY}] : []);
+    document.title = `ARTICLE | Nidmegent Esports`;
+    $("articleTitle").textContent = "ARTICLE";
+    $("articleLeads").textContent = "Nidmegent Esportsに関する最新のお知らせをお届けします。";
+    $("sidebarCategory").textContent = "NIDMEGENT NEWS";
+    $("sidebarDate").textContent = dateValue(n.date).replaceAll("-", ".");
+
+    const sections = Array.isArray(n.sections) ? n.sections : (n.body ? [{heading:"", body:n.body}] : []);
+    const images = Array.isArray(n.images) ? n.images : (n.image ? [{url:n.image, positionX:n.imagePositionX, positionY:n.imagePositionY}] : []);
     let content = "";
     const count = Math.max(sections.length, images.length);
     for (let i = 0; i < count; i++) {
       if (images[i]?.url) {
-        content += `<figure class="managed-image"><img src="${esc(images[i].url)}" alt="${esc(images[i].caption || n.title || "")}" style="object-position:${esc(images[i].positionX || "center")} ${esc(images[i].positionY || "center")}">${images[i].caption ? `<figcaption>${esc(images[i].caption)}</figcaption>` : ""}</figure>`;
+        content += `<figure class="managed-image"><img src="${esc(images[i].url)}" alt="${esc(images[i].caption || "Nidmegent Esports NEWS")}" style="object-position:${esc(images[i].positionX || "center")} ${esc(images[i].positionY || "center")}">${images[i].caption ? `<figcaption>${esc(images[i].caption)}</figcaption>` : ""}</figure>`;
       }
       if (sections[i]) {
         const section = sections[i];
@@ -36,14 +69,19 @@ async function init() {
     }
     $("articleBody").innerHTML = content;
     $("articleBody").style.textAlign = n.bodyPosition || "left";
-    $("shareX").href = `https://x.com/intent/post?text=${encodeURIComponent(n.title || "Nidmegent Esports NEWS")}&url=${encodeURIComponent(location.href)}`;
+    $("shareX").href = `https://x.com/intent/post?text=${encodeURIComponent("Nidmegent Esports NEWS")}&url=${encodeURIComponent(location.href)}`;
+
+    const published = allSnap.docs.map(d => ({id:d.id, ...d.data()}))
+      .filter(item => item.status === "published")
+      .sort((a,b) => dateValue(b.date).localeCompare(dateValue(a.date)));
+    setNavigation(published, id);
   } catch (error) {
     console.error(error);
-    $("articleTitle").textContent = "ARTICLE NOT FOUND";
-    $("articleLeads").textContent = "記事が見つからないか、公開されていません。";
+    $("articleTitle").textContent = "ARTICLE";
+    $("articleBody").innerHTML = '<p>記事が見つからないか、公開されていません。</p>';
   }
 }
-$("copyArticle").addEventListener("click", async () => {
+$("copyArticle")?.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(location.href); $("copyArticle").innerHTML = '<i class="ri-check-line"></i>'; }
   catch { alert("リンクをコピーできませんでした。"); }
 });

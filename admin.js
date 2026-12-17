@@ -131,7 +131,7 @@ function formatRecord(record) {
     };
   }
   if (activeTab === "news") {
-    return { title: record.title || "タイトル未設定", meta: [record.date, record.categoryLabel || record.category, record.lead].filter(Boolean) };
+    return { title: record.title || "ARTICLE", meta: [record.date, record.categoryLabel || record.category].filter(Boolean) };
   }
   if (activeTab === "playerResults") {
     const playerLabels = { m1yun:"M1yuN", hati:"hati", yuiri:"Minato Yuiri", kanzaki:"Kanzaki Ayaka", nade:"Nade", denden:"Denden", hakuanoru:"HakuaNoru", keto:"keto", hanannnnt:"Hanannnnt", yamakazenagi:"Yamakaze Nagi", muraneko:"muraneko", liesan:"Liesan", rainaq:"Rainaq", ruru:"ru²", yuugetu:"YorunoYuugetu" };
@@ -265,6 +265,16 @@ function collectImageItems() {
     positionY: card.querySelector(".news-image-y").value
   })).filter(item => item.url);
 }
+function previewLinkify(text) {
+  const safe = escapeHTML(text);
+  return safe.replace(/(https?:\/\/[^\s<]+|www\.[^\s<]+)/gi, raw => {
+    let url = raw, tail = "";
+    while (/[),.!?、。）」』】]$/.test(url)) { tail = url.slice(-1) + tail; url = url.slice(0, -1); }
+    const href = url.startsWith("www.") ? `https://${url}` : url;
+    return `<a href="${href}" target="_blank" rel="noopener noreferrer">${url}</a>${tail}`;
+  });
+}
+
 function updateNewsPreview() {
   // HTML/JSの更新タイミングがずれていても管理画面全体が停止しないよう、
   // プレビュー要素は個別に存在確認してから更新する。
@@ -299,7 +309,7 @@ function updateNewsPreview() {
     if (sections[i]) html += `${sections[i].heading ? `<h4>${escapeHTML(sections[i].heading)}</h4>` : ""}${sections[i].body ? `<p>${escapeHTML(sections[i].body).replaceAll("\\n","<br>")}</p>` : ""}`;
   }
   if (previewArticle) {
-    previewArticle.innerHTML = html || '<p class="muted">本文のプレビューがここに表示されます。</p>';
+    previewArticle.innerHTML = html;
   }
 
   document.querySelectorAll(".image-editor-card").forEach(card => {
@@ -341,10 +351,15 @@ function renderRecords() {
     const status = record.status === "published"
       ? '<span class="pill red">公開</span>'
       : '<span class="pill draft">下書き</span>';
+    const newsImage = activeTab === "news"
+      ? (record.images?.find(image => image?.url)?.url || record.image || "")
+      : "";
     return `
-      <article class="record-item">
+      <article class="record-item ${activeTab === "news" ? "record-item--news" : ""}">
         <div class="record-main">
-          <h3 class="record-title">${escapeHTML(view.title)}</h3>
+          ${activeTab === "news"
+            ? (newsImage ? `<img class="news-record-thumb" src="${escapeHTML(newsImage)}" alt="ニュース記事画像">` : `<div class="news-record-thumb news-record-thumb--empty">NO IMAGE</div>`)
+            : `<h3 class="record-title">${escapeHTML(view.title)}</h3>`}
           <div class="record-meta">${view.meta.map((value) => `<span>${escapeHTML(value)}</span>`).join(" ・ ")}</div>
           <div style="margin-top:8px">${status}</div>
         </div>
@@ -496,14 +511,14 @@ function buildPayload() {
     };
   }
   if (activeTab === "news") {
-    const title = $("news-title").value.trim();
     const date = $("news-date").value;
-    const leads = collectLeadItems();
+    const leads = [];
     const sections = collectSectionItems();
     const images = collectImageItems();
-    if (!title || !date || (!leads.length && !sections.length)) {
-      throw new Error("記事タイトル・公開日と、リード文または記事本文を1つ以上入力してください。");
+    if (!date || (!sections.length && !images.length)) {
+      throw new Error("公開日と記事本文または画像を1つ以上入力してください。");
     }
+    const title = sections.find(item => item.heading)?.heading || "ARTICLE";
     const category = $("news-category").value;
     const categoryLabel = newsCategoryOptions.find((item) => item.value === category)?.label || category.toUpperCase();
     return {
@@ -576,7 +591,7 @@ $("player-record-member").addEventListener("change", (event) => {
   renderRecords();
 });
 $("add-news-category").addEventListener("click", addNewsCategory);
-$("add-news-lead").addEventListener("click", () => addLeadEditor(""));
+
 $("add-news-section").addEventListener("click", () => addSectionEditor("", ""));
 $("add-news-image").addEventListener("click", () => addImageEditor());
 ["news-title","news-category","news-text-position","news-body-position"].forEach((id) => {
