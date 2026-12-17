@@ -354,6 +354,9 @@ function renderRecords() {
     const newsImage = activeTab === "news"
       ? (record.images?.find(image => image?.url)?.url || record.image || "")
       : "";
+    const firstNewsHeading = activeTab === "news"
+      ? (record.sections?.find(section => section?.heading?.trim())?.heading || "")
+      : "";
     return `
       <article class="record-item ${activeTab === "news" ? "record-item--news" : ""}">
         <div class="record-main">
@@ -361,6 +364,9 @@ function renderRecords() {
             ? (newsImage ? `<img class="news-record-thumb" src="${escapeHTML(newsImage)}" alt="ニュース記事画像">` : `<div class="news-record-thumb news-record-thumb--empty">NO IMAGE</div>`)
             : `<h3 class="record-title">${escapeHTML(view.title)}</h3>`}
           <div class="record-meta">${view.meta.map((value) => `<span>${escapeHTML(value)}</span>`).join(" ・ ")}</div>
+          ${activeTab === "news"
+            ? `<div class="news-record-heading">${firstNewsHeading ? escapeHTML(firstNewsHeading) : "見出し未設定"}</div>`
+            : ""}
           <div style="margin-top:8px">${status}</div>
         </div>
         <div class="record-actions">
