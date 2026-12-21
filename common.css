@@ -1153,3 +1153,68 @@ PC FOOTER LOGO SIZE
     }
 
 }
+
+
+/*==================================================
+MOBILE LAYOUT FIX
+- Prevent footer navigation from being nested in a
+  three-column grid and collapsing to one-third width.
+==================================================*/
+
+.nd-footer,
+.nd-footer .nd-container,
+.nd-footer .nd-footer__top,
+.nd-footer .nd-footer__brand,
+.nd-footer .nd-footer__menu,
+.nd-footer .nd-os,
+.nd-footer .nd-os__desktop {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.nd-footer .nd-footer__menu {
+    display: block;
+    width: 100%;
+}
+
+.nd-footer .nd-os__desktop {
+    width: 100%;
+}
+
+@media (max-width: 900px) {
+    .nd-footer .nd-footer__top {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+    }
+
+    .nd-footer .nd-footer__menu,
+    .nd-footer .nd-os {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .nd-footer .nd-container {
+        width: min(100% - 32px, 100%);
+        margin-inline: auto;
+    }
+
+    .nd-footer .nd-footer__top {
+        grid-template-columns: minmax(0, 1fr);
+        padding-inline: 0;
+    }
+
+    .nd-footer .nd-os__desktop {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "menu"
+            "company"
+            "social";
+        width: 100%;
+    }
+
+    .nd-footer .nd-os__window {
+        width: 100%;
+        min-width: 0;
+    }
+}

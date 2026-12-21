@@ -271,8 +271,6 @@ COMMON COMPONENTS
 
                         <div class="nd-footer__menu nd-os">
 
-<div class="nd-footer__menu nd-os">
-
     <!-- OS DESKTOP -->
 
     <div class="nd-os__desktop">
@@ -340,8 +338,6 @@ COMMON COMPONENTS
         </div>
 
     </div>
-
-</div>
 
                     </div>
 
