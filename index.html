@@ -48,100 +48,65 @@
 <link rel="stylesheet" href="common.css">
 
 
-    <!--==================================================
-    INDEX ONLY: MOBILE FOOTER VISIBILITY FIX
-    Other pages (about.html etc.) remain unaffected.
-    ==================================================-->
-    <style>
-    @media screen and (max-width: 900px) {
-        body.home-page #site-footer .nd-footer,
-        body.home-page #site-footer .nd-footer__top,
-        body.home-page #site-footer .nd-footer__brand,
-        body.home-page #site-footer .nd-footer__menu,
-        body.home-page #site-footer .nd-os__desktop,
-        body.home-page #site-footer .nd-os__window,
-        body.home-page #site-footer .nd-os__window h4,
-        body.home-page #site-footer .nd-os__links,
-        body.home-page #site-footer .nd-os__links a {
-            display: block !important;
-            visibility: visible !important;
-            opacity: 1 !important;
-            transform: none !important;
-            filter: none !important;
-            animation: none !important;
-            animation-delay: 0s !important;
-            animation-duration: 0s !important;
-            transition: none !important;
-            transition-delay: 0s !important;
-            content-visibility: visible !important;
-        }
-
-        body.home-page #site-footer .nd-footer__top {
-            display: grid !important;
-            grid-template-columns: minmax(0, 1fr) !important;
-            gap: 24px !important;
-            width: 100% !important;
-            min-width: 0 !important;
-        }
-
-        body.home-page #site-footer .nd-footer__menu {
-            width: 100% !important;
-            min-width: 0 !important;
-            background: #101010 !important;
-            border: 1px solid #444 !important;
-        }
-
-        body.home-page #site-footer .nd-os__desktop {
-            display: grid !important;
-            grid-template-columns: minmax(0, 1fr) !important;
-            grid-template-areas:
-                "menu"
-                "company"
-                "social" !important;
-            gap: 12px !important;
-            width: 100% !important;
-            padding: 10px !important;
-        }
-
-        body.home-page #site-footer .nd-os__window {
-            position: relative !important;
-            width: 100% !important;
-            height: auto !important;
-            max-height: none !important;
-            min-width: 0 !important;
-            overflow: visible !important;
-            background: #191919 !important;
-            border: 1px solid #555 !important;
-        }
-
-        body.home-page #site-footer .nd-os__window h4 {
-            display: flex !important;
-            align-items: center !important;
-            justify-content: space-between !important;
-            min-height: 42px !important;
-            margin: 0 !important;
-            padding: 9px 12px !important;
-            background: #c90029 !important;
-            color: #fff !important;
-        }
-
-        body.home-page #site-footer .nd-os__links {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 2px !important;
-            padding: 8px !important;
-        }
-
-        body.home-page #site-footer .nd-os__links a {
-            display: flex !important;
-            align-items: center !important;
-            min-height: 44px !important;
-            width: 100% !important;
-            color: #eee !important;
-        }
-    }
-    </style>
-
+<style id="index-footer-hard-fix">
+@media (max-width: 900px) {
+  body.home-page #site-footer .nd-footer__top {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  body.home-page #site-footer .nd-footer__menu.nd-os {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  body.home-page #site-footer .nd-os__desktop {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: "menu" "company" "social" !important;
+    gap: 12px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    padding: 10px !important;
+  }
+  body.home-page #site-footer .nd-os__window,
+  body.home-page #site-footer .nd-os__window--menu,
+  body.home-page #site-footer .nd-os__window--company,
+  body.home-page #site-footer .nd-os__window--social {
+    display: block !important;
+    position: relative !important;
+    grid-area: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  body.home-page #site-footer .nd-os__window h4,
+  body.home-page #site-footer .nd-os__links,
+  body.home-page #site-footer .nd-os__links a {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  body.home-page #site-footer .nd-os__links {
+    flex-direction: column !important;
+  }
+}
+</style>
 
 </head>
 
@@ -232,6 +197,105 @@ SCRIPT
 <script src="common.js"></script>
 
 <script src="script.js"></script>
+
+
+<script>
+(() => {
+  if (!window.matchMedia("(max-width: 900px)").matches) return;
+
+  const forceHomeFooterVisible = () => {
+    const root = document.querySelector("#site-footer");
+    const footer = root && root.querySelector(".nd-footer");
+    if (!footer) return false;
+
+    footer.classList.remove("is-animated");
+    footer.classList.add("is-visible");
+
+    const set = (selector, styles) => {
+      root.querySelectorAll(selector).forEach((el) => {
+        Object.entries(styles).forEach(([key, value]) => {
+          el.style.setProperty(key, value, "important");
+        });
+      });
+    };
+
+    set(".nd-footer__top", {
+      display: "grid",
+      "grid-template-columns": "minmax(0, 1fr)",
+      opacity: "1",
+      visibility: "visible",
+      transform: "none",
+      transition: "none"
+    });
+
+    set(".nd-footer__menu.nd-os, .nd-os__desktop", {
+      display: "grid",
+      width: "100%",
+      "max-width": "100%",
+      opacity: "1",
+      visibility: "visible",
+      animation: "none",
+      transition: "none"
+    });
+
+    set(".nd-os__desktop", {
+      "grid-template-columns": "minmax(0, 1fr)",
+      "grid-template-areas": '"menu" "company" "social"',
+      gap: "12px"
+    });
+
+    set(".nd-os__window, .nd-os__window--menu, .nd-os__window--company, .nd-os__window--social", {
+      display: "block",
+      position: "relative",
+      "grid-area": "auto",
+      width: "100%",
+      height: "auto",
+      "max-height": "none",
+      overflow: "visible",
+      opacity: "1",
+      visibility: "visible",
+      transform: "none",
+      animation: "none",
+      transition: "none"
+    });
+
+    set(".nd-os__window h4", {
+      display: "flex",
+      opacity: "1",
+      visibility: "visible",
+      animation: "none",
+      transition: "none"
+    });
+
+    set(".nd-os__links, .nd-os__links a", {
+      display: "flex",
+      opacity: "1",
+      visibility: "visible",
+      animation: "none",
+      transition: "none"
+    });
+
+    set(".nd-os__links", { "flex-direction": "column" });
+    return true;
+  };
+
+  const start = () => {
+    if (forceHomeFooterVisible()) return;
+    const target = document.getElementById("site-footer");
+    if (!target) return;
+    const observer = new MutationObserver(() => {
+      if (forceHomeFooterVisible()) observer.disconnect();
+    });
+    observer.observe(target, { childList: true, subtree: true });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();
+</script>
 
 </body>
 
