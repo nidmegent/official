@@ -37,22 +37,34 @@ COMMON COMPONENTS
             { name: "PLAYERS", href: "players.html" },
             { name: "NEWS", href: "news.html" },
             { name: "SPONSORS", href: "sponsor.html" },
-            
             { name: "RECRUIT", href: "recruit.html" },
             { name: "CONTACT", href: "contact.html" }
-            ],
+        ],
 
         company: [
-            { name: "Mellena Studio", href: "https://mellenastudio.github.io/official/"}
-            ],
+            {
+                name: "Mellena Studio",
+                href: "https://mellenastudio.github.io/official/"
+            }
+        ],
 
         social: [
-            { name: "X", href: "https://x.com/Nidmegent"},
-            { name: "YouTube", href: "https://www.youtube.com/@Nidmegent"},
-            { name: "Online Store", href: "https://nidmegent.github.io/official.store/"},
-            { name: "Blog", href: "blog.html"}
-            ]
+            {
+                name: "X",
+                href: "https://x.com/Nidmegent"
+            },
+            {
+                name: "YouTube",
+                href: "https://www.youtube.com/@Nidmegent"
+            },
+            {
+                name: "Blog",
+                href: "blog.html"
+            }
+        ]
+
     };
+
 
     /*==================================================
     CURRENT PAGE

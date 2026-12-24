@@ -1156,52 +1156,83 @@ PC FOOTER LOGO SIZE
 
 
 /*==================================================
-MOBILE LAYOUT FIX
-- Prevent footer navigation from being nested in a
-  three-column grid and collapsing to one-third width.
+MOBILE FOOTER WIDTH FIX (V2)
+The OS footer must occupy the full second column of
+.nd-footer__top, not become a nested 1/3-width grid.
 ==================================================*/
 
 .nd-footer,
-.nd-footer .nd-container,
-.nd-footer .nd-footer__top,
-.nd-footer .nd-footer__brand,
-.nd-footer .nd-footer__menu,
-.nd-footer .nd-os,
-.nd-footer .nd-os__desktop {
+.nd-footer *,
+.nd-footer *::before,
+.nd-footer *::after {
+    box-sizing: border-box;
+}
+
+.nd-footer {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.nd-footer > .nd-container {
+    width: min(var(--nd-container), 92%);
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+.nd-footer .nd-footer__top {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr);
+}
+
+.nd-footer .nd-footer__menu.nd-os {
+    display: block;
+    width: 100%;
     min-width: 0;
     max-width: 100%;
 }
 
-.nd-footer .nd-footer__menu {
-    display: block;
-    width: 100%;
-}
-
 .nd-footer .nd-os__desktop {
+    display: grid;
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
 }
 
-@media (max-width: 900px) {
+.nd-footer .nd-os__window {
+    min-width: 0;
+    max-width: 100%;
+}
+
+@media (max-width: 1100px) {
     .nd-footer .nd-footer__top {
         grid-template-columns: minmax(0, 1fr);
-        width: 100%;
-    }
-
-    .nd-footer .nd-footer__menu,
-    .nd-footer .nd-os {
-        width: 100%;
     }
 }
 
 @media (max-width: 600px) {
-    .nd-footer .nd-container {
-        width: min(100% - 32px, 100%);
-        margin-inline: auto;
+    .nd-footer,
+    .nd-footer > .nd-container,
+    .nd-footer .nd-footer__top,
+    .nd-footer .nd-footer__brand,
+    .nd-footer .nd-footer__menu.nd-os,
+    .nd-footer .nd-os__desktop {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .nd-footer > .nd-container {
+        width: calc(100% - 32px);
     }
 
     .nd-footer .nd-footer__top {
+        display: grid;
         grid-template-columns: minmax(0, 1fr);
-        padding-inline: 0;
+        gap: 24px;
+        padding-block: 30px;
     }
 
     .nd-footer .nd-os__desktop {
@@ -1210,11 +1241,17 @@ MOBILE LAYOUT FIX
             "menu"
             "company"
             "social";
-        width: 100%;
+        padding: 10px;
+        gap: 12px;
     }
 
     .nd-footer .nd-os__window {
         width: 100%;
-        min-width: 0;
+    }
+
+    .nd-footer .nd-footer__bottom {
+        width: 100%;
+        overflow-wrap: anywhere;
+        text-align: center;
     }
 }
