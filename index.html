@@ -45,11 +45,107 @@
 
 <link rel="stylesheet" href="style.css">
 
-<link rel="stylesheet" href="common.css?v=footerfix20261224">
+<link rel="stylesheet" href="common.css">
+
+
+    <!--==================================================
+    INDEX ONLY: MOBILE FOOTER VISIBILITY FIX
+    Other pages (about.html etc.) remain unaffected.
+    ==================================================-->
+    <style>
+    @media screen and (max-width: 900px) {
+        body.home-page #site-footer .nd-footer,
+        body.home-page #site-footer .nd-footer__top,
+        body.home-page #site-footer .nd-footer__brand,
+        body.home-page #site-footer .nd-footer__menu,
+        body.home-page #site-footer .nd-os__desktop,
+        body.home-page #site-footer .nd-os__window,
+        body.home-page #site-footer .nd-os__window h4,
+        body.home-page #site-footer .nd-os__links,
+        body.home-page #site-footer .nd-os__links a {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            transform: none !important;
+            filter: none !important;
+            animation: none !important;
+            animation-delay: 0s !important;
+            animation-duration: 0s !important;
+            transition: none !important;
+            transition-delay: 0s !important;
+            content-visibility: visible !important;
+        }
+
+        body.home-page #site-footer .nd-footer__top {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 24px !important;
+            width: 100% !important;
+            min-width: 0 !important;
+        }
+
+        body.home-page #site-footer .nd-footer__menu {
+            width: 100% !important;
+            min-width: 0 !important;
+            background: #101010 !important;
+            border: 1px solid #444 !important;
+        }
+
+        body.home-page #site-footer .nd-os__desktop {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) !important;
+            grid-template-areas:
+                "menu"
+                "company"
+                "social" !important;
+            gap: 12px !important;
+            width: 100% !important;
+            padding: 10px !important;
+        }
+
+        body.home-page #site-footer .nd-os__window {
+            position: relative !important;
+            width: 100% !important;
+            height: auto !important;
+            max-height: none !important;
+            min-width: 0 !important;
+            overflow: visible !important;
+            background: #191919 !important;
+            border: 1px solid #555 !important;
+        }
+
+        body.home-page #site-footer .nd-os__window h4 {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            min-height: 42px !important;
+            margin: 0 !important;
+            padding: 9px 12px !important;
+            background: #c90029 !important;
+            color: #fff !important;
+        }
+
+        body.home-page #site-footer .nd-os__links {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 2px !important;
+            padding: 8px !important;
+        }
+
+        body.home-page #site-footer .nd-os__links a {
+            display: flex !important;
+            align-items: center !important;
+            min-height: 44px !important;
+            width: 100% !important;
+            color: #eee !important;
+        }
+    }
+    </style>
+
 
 </head>
 
-<body>
+<body class="home-page">
 
     <!--==================================================
     LOADER
@@ -133,7 +229,7 @@ LIBRARIES
 SCRIPT
 ==================================================-->
 
-<script src="common.js?v=footerfix20261224"></script>
+<script src="common.js"></script>
 
 <script src="script.js"></script>
 
