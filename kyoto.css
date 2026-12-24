@@ -2187,3 +2187,19 @@ END OF NEWS ARTICLE
 KYOTO CINEMATIC — WHITE EDITION
 
 ==================================================*/
+
+
+/*==================================================
+12. EVENTS — VERMILION / SEIGAIHA
+==================================================*/
+.kyoto-events {
+    --kyoto-accent: #e6002f;
+    --kyoto-glow: rgba(230, 0, 47, 0.18);
+    --kyoto-line: rgba(230, 0, 47, 0.10);
+    --kyoto-pattern-size: 56px 28px;
+    --kyoto-pattern:
+        radial-gradient(circle at 50% 100%, transparent 0 13px, var(--kyoto-line) 13.5px 14.5px, transparent 15px 27px);
+}
+.kyoto-events main {
+    color: #f5f5f5;
+}
