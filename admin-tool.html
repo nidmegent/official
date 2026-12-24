@@ -43,7 +43,8 @@
         </div>
 
         <nav class="tabs" aria-label="管理カテゴリー">
-          <button class="tab active" data-tab="events" type="button"><i class="ri-calendar-event-line"></i> Events</button>
+          <button class="tab" data-tab="events" type="button"><i class="ri-calendar-line"></i> Participating Events</button>
+          <button class="tab active" data-tab="hostedEvents" type="button"><i class="ri-calendar-event-line"></i> Hosted Events</button>
           <button class="tab" data-tab="birthdays" type="button"><i class="ri-cake-2-line"></i> Birthdays</button>
           <button class="tab" data-tab="achievements" type="button"><i class="ri-trophy-line"></i> Achievements</button>
           <button class="tab" data-tab="news" type="button"><i class="ri-newspaper-line"></i> News Articles</button>
@@ -56,15 +57,27 @@
 
             <form id="content-form" class="form-stack">
               <input id="record-id" type="hidden">
+              <div id="hostedEvent-fields" class="field-group">
+                <p class="muted small-note">Nidmegent Esportsが主催・運営する大会やイベントを登録します。参加・出場する外部イベントとは別に管理されます。</p>
+                <label>イベント名<input id="hostedEvent-title" maxlength="120" required placeholder="例：NCS VALORANT CUP"></label>
+                <div class="field-grid">
+                  <label>ゲーム・部門<input id="hostedEvent-division" placeholder="例：VALORANT"></label>
+                  <label>イベント種別<input id="hostedEvent-category" placeholder="例：主催大会 / オンラインイベント"></label>
+                </div>
+                <label>開催日時<input id="hostedEvent-date" type="datetime-local" required></label>
+                <label>イベント概要<textarea id="hostedEvent-description" rows="3" placeholder="大会ルール、参加条件、開催内容など"></textarea></label>
+                <label>イベント特設ページURL<input id="hostedEvent-url" type="url" placeholder="https://..."></label>
+              </div>
+
               <div id="event-fields" class="field-group">
                 <label>イベント名<input id="event-title" maxlength="120" required placeholder="例：NTS VALORANT CUP"></label>
                 <div class="field-grid">
                   <label>部門<input id="event-division" placeholder="例：VALORANT"></label>
-                  <label>イベント種別<input id="event-category" placeholder="例：主催大会 / コミュニティイベント"></label>
+                  <label>種別<input id="event-category" placeholder="例：大会出場"></label>
                 </div>
                 <label>開催日時<input id="event-date" type="datetime-local" required></label>
                 <label>説明<textarea id="event-description" rows="3" placeholder="イベントの説明（任意）"></textarea></label>
-                <label>イベント特設ページURL<input id="event-url" type="url" placeholder="https://..."></label>
+                <label>関連URL<input id="event-url" type="url" placeholder="https://..."></label>
               </div>
 
               <div id="birthday-fields" class="field-group" hidden>

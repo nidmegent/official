@@ -357,7 +357,7 @@ function renderEvents(events) {
 async function loadEvents() {
   try {
     // Read the collection once and sort/filter client-side to avoid requiring a composite index.
-    const snapshot = await getDocs(collection(db, "events"));
+    const snapshot = await getDocs(collection(db, "hostedEvents"));
     const events = snapshot.docs
       .map(doc => ({ id: doc.id, ...doc.data() }))
       .filter(event => event.status === "published")

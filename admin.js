@@ -10,19 +10,21 @@ import {
 const $ = (id) => document.getElementById(id);
 const COLLECTIONS = {
   events: "events",
+  hostedEvents: "hostedEvents",
   birthdays: "birthdays",
   achievements: "achievements",
   news: "news",
   playerResults: "playerResults"
 };
 const LABELS = {
-  events: "イベント一覧",
+  events: "参加・出場イベント一覧",
+  hostedEvents: "Nidmegent主催イベント一覧",
   birthdays: "誕生日一覧",
   achievements: "活動実績一覧",
   news: "ニュース記事一覧",
   playerResults: "メンバーResult一覧"
 };
-let activeTab = "events";
+let activeTab = "hostedEvents";
 let records = [];
 let activeAchievementCategory = "all";
 let activeAchievementYear = "all";
@@ -62,6 +64,7 @@ function showTab(tab) {
   );
   const fieldGroups = {
     events: $("event-fields"),
+    hostedEvents: $("hostedEvent-fields"),
     birthdays: $("birthday-fields"),
     achievements: $("achievement-fields"),
     news: $("news-fields"),
@@ -76,7 +79,7 @@ function showTab(tab) {
     });
   });
   $("form-eyebrow").textContent = `${tab.toUpperCase()} MANAGEMENT`;
-  const formNames = { events: "イベント", birthdays: "誕生日", achievements: "活動実績", news: "ニュース記事", playerResults: "メンバーResult" };
+  const formNames = { events: "参加・出場イベント", hostedEvents: "主催イベント", birthdays: "誕生日", achievements: "活動実績", news: "ニュース記事", playerResults: "メンバーResult" };
   $("form-title").textContent = `${formNames[tab]}を登録`;
   $("records-title").textContent = LABELS[tab];
   $("achievement-category-filters").hidden = tab !== "achievements";
@@ -117,7 +120,7 @@ function resetForm() {
 }
 
 function formatRecord(record) {
-  if (activeTab === "events") {
+  if (activeTab === "events" || activeTab === "hostedEvents") {
     const date = record.date?.toDate ? record.date.toDate() : null;
     return {
       title: record.title || "名称未設定",
@@ -394,7 +397,7 @@ async function loadRecords() {
     if (activeTab === "playerResults") updatePlayerFilters();
     records.sort((a, b) => {
       if (activeTab === "achievements") return Number(b.year || 0) - Number(a.year || 0) || Number(a.displayOrder || 0) - Number(b.displayOrder || 0);
-      if (activeTab === "events") {
+      if (activeTab === "events" || activeTab === "hostedEvents") {
         const da = a.date?.toDate ? a.date.toDate().getTime() : 0;
         const db = b.date?.toDate ? b.date.toDate().getTime() : 0;
         return da - db;
@@ -415,13 +418,14 @@ function editRecord(id) {
   $("record-id").value = id;
   $("record-status").value = record.status || "published";
 
-  if (activeTab === "events") {
-    $("event-title").value = record.title || "";
-    $("event-division").value = record.division || "";
-    $("event-category").value = record.category || "";
-    $("event-date").value = dateToInput(record.date);
-    $("event-description").value = record.description || "";
-    $("event-url").value = record.url || "";
+  if (activeTab === "events" || activeTab === "hostedEvents") {
+    const prefix = activeTab === "hostedEvents" ? "hostedEvent" : "event";
+    $(`${prefix}-title`).value = record.title || "";
+    $(`${prefix}-division`).value = record.division || "";
+    $(`${prefix}-category`).value = record.category || "";
+    $(`${prefix}-date`).value = dateToInput(record.date);
+    $(`${prefix}-description`).value = record.description || "";
+    $(`${prefix}-url`).value = record.url || "";
   } else if (activeTab === "birthdays") {
     $("birthday-name").value = record.name || "";
     $("birthday-date").value = record.birthday || "";
@@ -482,20 +486,21 @@ async function removeRecord(id) {
 
 function buildPayload() {
   const status = $("record-status").value;
-  if (activeTab === "events") {
-    const title = $("event-title").value.trim();
-    const dateValue = $("event-date").value;
+  if (activeTab === "events" || activeTab === "hostedEvents") {
+    const prefix = activeTab === "hostedEvents" ? "hostedEvent" : "event";
+    const title = $(`${prefix}-title`).value.trim();
+    const dateValue = $(`${prefix}-date`).value;
     if (!title || !dateValue) throw new Error("イベント名と開催日時を入力してください。");
     const date = new Date(dateValue);
     if (Number.isNaN(date.getTime())) throw new Error("開催日時が正しくありません。");
-    const url = $("event-url").value.trim();
+    const url = $(`${prefix}-url`).value.trim();
     if (url && !/^https?:\/\//i.test(url)) throw new Error("URLは https:// または http:// から入力してください。");
     return {
       title,
-      division: $("event-division").value.trim(),
-      category: $("event-category").value.trim(),
+      division: $(`${prefix}-division`).value.trim(),
+      category: $(`${prefix}-category`).value.trim(),
       date: Timestamp.fromDate(date),
-      description: $("event-description").value.trim(),
+      description: $(`${prefix}-description`).value.trim(),
       url,
       status,
       updatedAt: serverTimestamp()
@@ -633,6 +638,6 @@ onAuthStateChanged(auth, async (user) => {
   $("logout-button").hidden = !user;
   $("user-email").textContent = user?.email || "";
   if (user) {
-    showTab("events");
+    showTab("hostedEvents");
   }
 });
