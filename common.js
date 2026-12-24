@@ -248,7 +248,7 @@ COMMON COMPONENTS
 
         target.innerHTML = `
 
-            <footer class="nd-footer">
+            <footer class="nd-footer${window.matchMedia("(max-width: 900px)").matches ? " is-visible" : ""}">
 
                 <div class="nd-container">
 
@@ -449,23 +449,24 @@ COMMON COMPONENTS
 
         if (!footer) return;
 
+        // Mobile: the footer is created with is-visible already applied.
+        // Skip IntersectionObserver and all entrance-animation setup.
+        if (window.matchMedia("(max-width: 900px)").matches) {
+            footer.classList.add("is-visible");
+            return;
+        }
+
         if (
             !("IntersectionObserver" in window) ||
             window.matchMedia(
                 "(prefers-reduced-motion: reduce)"
             ).matches
         ) {
+            footer.classList.add("is-visible");
             return;
         }
 
         footer.classList.add("is-animated");
-
-        // On mobile, show the footer windows immediately.
-        // Do not wait for scroll observation or staggered boot effects.
-        if (window.matchMedia("(max-width: 900px)").matches) {
-            footer.classList.add("is-visible");
-            return;
-        }
 
         const observer = new IntersectionObserver(
 

@@ -1351,3 +1351,34 @@ FOOTER WINDOWS - FASTER APPEARANCE (V4)
         transform: none !important;
     }
 }
+
+
+/*==================================================
+MOBILE FOOTER INSTANT RENDER (V5)
+No stagger, no boot animation, and no delayed reveal.
+==================================================*/
+@media (max-width: 900px) {
+    .nd-footer.is-animated .nd-footer__top,
+    .nd-footer .nd-footer__top {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .nd-footer.is-visible .nd-os__window--menu,
+    .nd-footer.is-visible .nd-os__window--company,
+    .nd-footer.is-visible .nd-os__window--social,
+    .nd-footer .nd-os__window,
+    .nd-footer .nd-os__window--menu,
+    .nd-footer .nd-os__window--company,
+    .nd-footer .nd-os__window--social {
+        animation: none !important;
+        animation-delay: 0s !important;
+        animation-duration: 0s !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
