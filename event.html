@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f7f3eb">
-<meta name="description" content="Nidmegent Esportsのイベント・大会情報一覧。">
+<meta name="description" content="Nidmegent Esportsが主催・運営する大会およびイベントの公式情報。">
 <title>EVENTS | Nidmegent Esports</title>
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -208,16 +208,16 @@
   <section class="event-hero">
     <div class="event-hero__inner">
       <span class="event-kicker">NIDMEGENT ESPORTS / KYOTO</span>
-      <h1>EVENTS<span>イベント・大会情報</span></h1>
-      <p>競技の舞台からコミュニティイベントまで。<br>これから開催されるイベントや、これまでの取り組みをご紹介します。</p>
-      <span class="event-hero__index">01 — EVENT ARCHIVE</span>
+      <h1>EVENTS<span>主催イベント・大会情報</span></h1>
+      <p>Nidmegent Esportsが企画・主催する大会やイベントの情報を掲載しています。<br>開催概要や競技内容、各イベントの特設ページはこちらからご確認ください。</p>
+      <span class="event-hero__index">01 — OFFICIAL EVENTS</span>
     </div>
   </section>
 
   <section class="event-list-section">
     <div class="event-container">
       <div class="event-section-head">
-        <div><small>EVENT ARCHIVE</small><h2>イベント一覧</h2></div>
+        <div><small>HOSTED BY NIDMEGENT ESPORTS</small><h2>主催イベント一覧</h2></div>
         <div class="event-count"><strong id="eventCount">—</strong> EVENTS</div>
       </div>
       <div class="event-grid" id="eventGrid" aria-live="polite">
@@ -235,7 +235,7 @@
     <div class="event-modal__meta" id="eventModalMeta"></div>
     <p class="event-modal__description" id="eventModalDescription"></p>
     <a class="event-modal__link" id="eventModalLink" href="#" target="_blank" rel="noopener noreferrer">
-      大会特設ページを見る <i class="ri-arrow-right-up-line"></i>
+      イベント特設ページを見る <i class="ri-arrow-right-up-line"></i>
     </a>
     <p class="event-modal__no-link" id="eventModalNoLink" hidden>特設ページは現在準備中です。</p>
   </div>
@@ -320,7 +320,7 @@ document.addEventListener("keydown", event => {
 function renderEvents(events) {
   count.textContent = String(events.length).padStart(2, "0");
   if (!events.length) {
-    grid.innerHTML = `<div class="event-empty"><i class="ri-calendar-event-line"></i><strong>現在、掲載中のイベントはありません。</strong><p>新しいイベント情報をお待ちください。</p></div>`;
+    grid.innerHTML = `<div class="event-empty"><i class="ri-calendar-event-line"></i><strong>現在、公開中の主催イベントはありません。</strong><p>新しい大会・イベント情報は、決まり次第こちらでお知らせします。</p></div>`;
     return;
   }
 
