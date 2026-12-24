@@ -1255,3 +1255,70 @@ The OS footer must occupy the full second column of
         text-align: center;
     }
 }
+
+
+/*==================================================
+MOBILE OS WINDOWS VISIBILITY FIX (V3)
+Force the three footer windows to render on small
+screens even if the footer reveal animation has not
+been triggered by the observer.
+==================================================*/
+
+@media (max-width: 900px) {
+    .nd-footer .nd-os__desktop {
+        display: grid !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        overflow: visible !important;
+    }
+
+    .nd-footer .nd-os__window,
+    .nd-footer .nd-os__window--menu,
+    .nd-footer .nd-os__window--company,
+    .nd-footer .nd-os__window--social {
+        display: block !important;
+        position: relative !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        animation: none !important;
+    }
+
+    .nd-footer .nd-os__window h4 {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .nd-footer .nd-os__links,
+    .nd-footer .nd-os__links a {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .nd-footer .nd-os__links {
+        flex-direction: column !important;
+    }
+
+    .nd-footer .nd-os__links a {
+        min-height: 44px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .nd-footer .nd-os__desktop {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-areas:
+            "menu"
+            "company"
+            "social" !important;
+        gap: 12px !important;
+        padding: 10px !important;
+    }
+}
