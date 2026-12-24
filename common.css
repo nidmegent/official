@@ -1322,3 +1322,32 @@ been triggered by the observer.
         padding: 10px !important;
     }
 }
+
+
+/*==================================================
+FOOTER WINDOWS - FASTER APPEARANCE (V4)
+==================================================*/
+
+/* Shorten the desktop boot animation and remove the
+   stagger so all three panels appear together. */
+.nd-footer.is-visible .nd-os__window--menu,
+.nd-footer.is-visible .nd-os__window--company,
+.nd-footer.is-visible .nd-os__window--social {
+    animation-duration: .18s !important;
+    animation-delay: 0s !important;
+}
+
+/* Mobile: render immediately without waiting for
+   scroll observer or animation. */
+@media (max-width: 900px) {
+    .nd-footer .nd-os__window,
+    .nd-footer .nd-os__window--menu,
+    .nd-footer .nd-os__window--company,
+    .nd-footer .nd-os__window--social {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+    }
+}

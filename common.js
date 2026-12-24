@@ -460,6 +460,13 @@ COMMON COMPONENTS
 
         footer.classList.add("is-animated");
 
+        // On mobile, show the footer windows immediately.
+        // Do not wait for scroll observation or staggered boot effects.
+        if (window.matchMedia("(max-width: 900px)").matches) {
+            footer.classList.add("is-visible");
+            return;
+        }
+
         const observer = new IntersectionObserver(
 
             entries => {
