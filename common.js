@@ -449,10 +449,11 @@ COMMON COMPONENTS
 
         if (!footer) return;
 
-        // Mobile: the footer is created with is-visible already applied.
-        // Skip IntersectionObserver and all entrance-animation setup.
+        // Mobile: render all footer panels immediately.
+        // Skip all entrance animation and observer setup.
         if (window.matchMedia("(max-width: 900px)").matches) {
-            footer.classList.add("is-visible");
+            footer.classList.remove("is-animated");
+            footer.classList.add("is-visible", "is-mobile-ready");
             return;
         }
 

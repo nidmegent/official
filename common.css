@@ -1382,3 +1382,45 @@ No stagger, no boot animation, and no delayed reveal.
         transition: none !important;
     }
 }
+
+
+/*==================================================
+MOBILE FOOTER: IMMEDIATE DISPLAY + CACHE-BUSTED FIX
+==================================================*/
+@media screen and (max-width: 900px) {
+    .nd-footer.is-mobile-ready .nd-footer__top,
+    .nd-footer.is-mobile-ready .nd-os__desktop,
+    .nd-footer.is-mobile-ready .nd-os__window,
+    .nd-footer.is-mobile-ready .nd-os__window--menu,
+    .nd-footer.is-mobile-ready .nd-os__window--company,
+    .nd-footer.is-mobile-ready .nd-os__window--social,
+    .nd-footer.is-mobile-ready .nd-os__window h4,
+    .nd-footer.is-mobile-ready .nd-os__links,
+    .nd-footer.is-mobile-ready .nd-os__links a {
+        animation: none !important;
+        animation-delay: 0s !important;
+        animation-duration: 0s !important;
+        transition: none !important;
+        transition-delay: 0s !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        filter: none !important;
+    }
+
+    .nd-footer.is-mobile-ready .nd-os__desktop {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-areas: "menu" "company" "social" !important;
+        gap: 12px !important;
+    }
+
+    .nd-footer.is-mobile-ready .nd-os__window {
+        display: block !important;
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+}
