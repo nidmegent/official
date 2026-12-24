@@ -9,7 +9,7 @@ NIDMEGENT EVENTS PAGE — MATCHED WITH NEWS / SPONSORS
   --event-light:#f7f7f7;
   --event-border:#e8e8e8;
 }
-.event-page{background:#fff;color:var(--event-text);}
+.event-page{background:#0b0b0b;color:#f5f5f5;}
 .event-hero{position:relative;min-height:72vh;display:flex;align-items:flex-end;padding:220px 0 110px;overflow:hidden;background:#fafafa;}
 .event-hero::before{content:"EVENTS";position:absolute;right:-100px;top:40px;font-size:18vw;font-weight:900;line-height:.8;letter-spacing:-.09em;color:#f1f1f1;pointer-events:none;user-select:none;}
 .event-hero::after{content:"";position:absolute;top:-200px;right:-150px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(230,0,47,.09),transparent 70%);pointer-events:none;}
@@ -29,20 +29,20 @@ NIDMEGENT EVENTS PAGE — MATCHED WITH NEWS / SPONSORS
 .event-count{font-size:11px;font-weight:800;letter-spacing:.14em;color:#777;}
 .event-count strong{margin-right:5px;color:var(--event-accent);font-size:25px;}
 .event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
-.event-card{position:relative;display:flex;flex-direction:column;min-height:310px;padding:30px 28px 25px;border:1px solid var(--event-border);background:#fff;color:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s,border-color .3s;}
+.event-card{position:relative;display:flex;flex-direction:column;min-height:310px;padding:30px 28px 25px;border:1px solid #303030;background:#171717;color:#f5f5f5;text-align:left;cursor:pointer;overflow:hidden;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s,border-color .3s;}
 .event-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:var(--event-accent);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
 .event-card:hover{transform:translateY(-7px);border-color:#ddd;box-shadow:0 22px 55px rgba(0,0,0,.08);}
 .event-card:hover::before{transform:scaleX(1);}
 .event-card__top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--event-border);}
 .event-card__date{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--event-accent);}
-.event-card__tag{padding:7px 10px;background:#f7f7f7;color:#555;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;}
+.event-card__tag{padding:7px 10px;background:#292929;color:#ddd;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;}
 .event-card h3{margin:28px 0 12px;font-size:23px;font-weight:800;line-height:1.45;letter-spacing:-.035em;overflow-wrap:anywhere;}
-.event-card__description{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;color:#777;font-size:12px;line-height:1.9;}
-.event-card__bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:28px;color:#999;font-size:10px;font-weight:700;letter-spacing:.1em;}
+.event-card__description{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;color:#b5b5b5;font-size:12px;line-height:1.9;}
+.event-card__bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:28px;color:#aaa;font-size:10px;font-weight:700;letter-spacing:.1em;}
 .event-card__open{color:var(--event-accent);font-size:11px;font-weight:900;letter-spacing:.12em;}
 .event-empty{grid-column:1/-1;padding:85px 24px;border:1px solid var(--event-border);background:#fafafa;text-align:center;color:#777;}
 .event-empty i{display:block;margin-bottom:16px;color:var(--event-accent);font-size:34px;}
-.event-empty strong{display:block;color:#222;font-size:16px;}
+.event-empty strong{display:block;color:#fff;font-size:16px;}
 .event-empty p{margin:12px 0 0;font-size:13px;line-height:1.8;}
 .event-loading{grid-column:1/-1;padding:70px 20px;text-align:center;color:#777;}
 .event-loading i{font-size:25px;color:var(--event-accent);}
@@ -73,3 +73,27 @@ NIDMEGENT EVENTS PAGE — MATCHED WITH NEWS / SPONSORS
 .event-modal__logo[hidden]{display:none;}
 .event-modal__title-row:has(.event-modal__logo[hidden]){display:block;}
 @media(max-width:600px){.event-card__logo-wrap{height:86px;}.event-card__logo{max-height:80px;}.event-modal__logo{width:58px;height:58px;}.event-modal__title-row{gap:12px;}}
+
+
+/* MODAL: WHITE PANEL / BLACK TEXT */
+.event-modal__panel{
+  background:#fff !important;
+  color:#111 !important;
+}
+.event-modal__panel h2,
+.event-modal__panel p,
+.event-modal__panel span,
+.event-modal__panel .event-modal__meta,
+.event-modal__panel .event-modal__description,
+.event-modal__panel .event-modal__no-link{
+  color:#111;
+}
+.event-modal__panel .event-modal__eyebrow{color:var(--event-accent);}
+.event-modal__panel .event-modal__link{color:#fff;}
+.event-modal__panel .event-modal__close{
+  color:#111;background:#fff;border-color:#e5e5e5;
+}
+.event-modal__meta{
+  border-top-color:#e5e5e5;
+  border-bottom-color:#e5e5e5;
+}
