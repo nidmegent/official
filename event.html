@@ -103,7 +103,7 @@ function toDate(value) {
 
 function formatDate(value) {
   const date = toDate(value);
-  if (!date) return "開催日時未設定";
+  if (!date) return "";
   return new Intl.DateTimeFormat("ja-JP", {
     year: "numeric", month: "2-digit", day: "2-digit",
     weekday: "short", hour: "2-digit", minute: "2-digit"
@@ -127,8 +127,13 @@ function openModal(event) {
     modalLogo.hidden = true;
   }
   modalDescription.textContent = event.description || "イベントの詳細情報はありません。";
-  const metaItems = [formatDate(event.date), event.division, event.category].filter(Boolean);
+  const metaItems = [
+    event.date ? formatDate(event.date) : "",
+    event.division || "",
+    event.category || ""
+  ].filter(item => String(item).trim() !== "");
   modalMeta.innerHTML = metaItems.map(item => `<span>${escapeHTML(item)}</span>`).join("");
+  modalMeta.hidden = metaItems.length === 0;
 
   const url = String(event.url || "").trim();
   const validURL = /^https?:\/\/[^\s]+$/i.test(url);

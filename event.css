@@ -93,3 +93,101 @@ body.event-page .event-modal__panel .event-modal__meta { color:#111; }
 body.event-page .event-modal__panel .event-modal__eyebrow { color:var(--event-accent); }
 body.event-page .event-modal__panel .event-modal__link { color:#fff; }
 body.event-page .event-modal__panel .event-modal__close { color:#111; background:#fff; }
+
+
+/*==================================================
+EVENT MODAL — DARK THEME + INLINE EVENT TITLE
+==================================================*/
+body.event-page .event-modal__panel{
+  background:#111 !important;
+  color:#f5f5f5 !important;
+  border:1px solid #333;
+}
+body.event-page .event-modal__title-row{
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  gap:18px !important;
+  margin:22px 42px 24px 0 !important;
+}
+body.event-page .event-modal__title-row h2{
+  margin:0 !important;
+  color:#fff !important;
+  flex:1 1 auto;
+  min-width:0;
+}
+body.event-page .event-modal__logo{
+  display:block;
+  flex:0 0 76px;
+  width:76px;
+  height:76px;
+  object-fit:contain;
+}
+body.event-page .event-modal__logo[hidden]{display:none !important;}
+body.event-page .event-modal__title-row:has(.event-modal__logo[hidden]){
+  display:block !important;
+}
+body.event-page .event-modal__panel p,
+body.event-page .event-modal__panel span,
+body.event-page .event-modal__panel .event-modal__meta,
+body.event-page .event-modal__panel .event-modal__description,
+body.event-page .event-modal__panel .event-modal__no-link{
+  color:#ddd !important;
+}
+body.event-page .event-modal__panel .event-modal__eyebrow{
+  color:var(--event-accent) !important;
+}
+body.event-page .event-modal__panel .event-modal__close{
+  background:#181818 !important;
+  color:#fff !important;
+  border-color:#444 !important;
+}
+body.event-page .event-modal__panel .event-modal__meta{
+  border-top-color:#383838 !important;
+  border-bottom-color:#383838 !important;
+}
+body.event-page .event-modal__panel .event-modal__link{
+  color:#fff !important;
+}
+@media(max-width:600px){
+  body.event-page .event-modal__title-row{gap:12px !important;}
+  body.event-page .event-modal__logo{flex-basis:58px;width:58px;height:58px;}
+}
+
+
+/*==================================================
+EVENT MODAL — DARK THEME (FINAL OVERRIDE)
+==================================================*/
+body.event-page .event-modal__panel {
+  background: #111 !important;
+  color: #f5f5f5 !important;
+  border: 1px solid #303030;
+}
+body.event-page .event-modal__panel h2,
+body.event-page .event-modal__panel p,
+body.event-page .event-modal__panel span,
+body.event-page .event-modal__panel .event-modal__meta {
+  color: #f1f1f1;
+}
+body.event-page .event-modal__panel .event-modal__eyebrow {
+  color: var(--event-accent);
+}
+body.event-page .event-modal__panel .event-modal__description,
+body.event-page .event-modal__panel .event-modal__no-link {
+  color: #c7c7c7;
+}
+body.event-page .event-modal__panel .event-modal__close {
+  color: #fff;
+  background: #171717;
+  border-color: #444;
+}
+body.event-page .event-modal__panel .event-modal__link {
+  color: #fff;
+}
+body.event-page .event-modal__meta {
+  border-top-color: #383838;
+  border-bottom-color: #383838;
+}
+body.event-page .event-modal__meta[hidden] {
+  display: none !important;
+}
