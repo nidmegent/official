@@ -3,247 +3,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f3eb">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Nidmegent Esportsが主催・運営する大会およびイベントの公式情報。">
 <title>EVENTS | Nidmegent Esports</title>
-<link rel="icon" href="favicon.ico">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Serif+JP:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="common.css">
-
-<style>
-/* =====================================================
-   NIDMEGENT EVENTS — KYOTO INSPIRED
-   Scoped to .event-page to keep other pages untouched.
-===================================================== */
-.event-page {
-  --event-ink: #211d1a;
-  --event-muted: #77716a;
-  --event-paper: #f7f3eb;
-  --event-paper-deep: #eee6d8;
-  --event-red: #c9283e;
-  --event-red-dark: #982035;
-  --event-line: rgba(58, 45, 35, .15);
-  background: var(--event-paper);
-  color: var(--event-ink);
-  font-family: "Inter", "Noto Serif JP", sans-serif;
-}
-.event-page * { box-sizing: border-box; }
-.event-page main { overflow: hidden; }
-.event-page .event-hero {
-  position: relative;
-  min-height: 390px;
-  display: flex;
-  align-items: center;
-  background:
-    linear-gradient(90deg, rgba(247,243,235,.98) 0%, rgba(247,243,235,.88) 58%, rgba(247,243,235,.42) 100%),
-    repeating-linear-gradient(0deg, transparent 0 39px, rgba(115,91,66,.075) 40px),
-    repeating-linear-gradient(90deg, transparent 0 39px, rgba(115,91,66,.075) 40px),
-    var(--event-paper);
-  border-bottom: 1px solid var(--event-line);
-}
-.event-page .event-hero::after {
-  content: "京";
-  position: absolute;
-  right: max(5vw, calc((100vw - 1200px)/2));
-  top: 50%;
-  transform: translateY(-50%) rotate(-8deg);
-  width: clamp(170px, 24vw, 310px);
-  height: clamp(170px, 24vw, 310px);
-  border: 2px solid rgba(201,40,62,.18);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: rgba(201,40,62,.14);
-  font-family: "Noto Serif JP", serif;
-  font-size: clamp(100px, 16vw, 210px);
-  font-weight: 900;
-  pointer-events: none;
-}
-.event-page .event-hero__inner,
-.event-page .event-container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
-.event-page .event-hero__inner { position: relative; z-index: 1; padding: 82px 0 76px; }
-.event-page .event-kicker {
-  display: inline-flex; align-items: center; gap: 10px;
-  color: var(--event-red); font-size: 11px; font-weight: 900;
-  letter-spacing: .22em; text-transform: uppercase;
-}
-.event-page .event-kicker::before { content: ""; width: 28px; height: 2px; background: currentColor; }
-.event-page .event-hero h1 {
-  margin: 20px 0 12px; font-size: clamp(54px, 9vw, 112px);
-  line-height: .92; letter-spacing: -.075em; font-weight: 900;
-}
-.event-page .event-hero h1 span {
-  display: block; margin-top: 17px; color: var(--event-red);
-  font-family: "Noto Serif JP", serif; font-size: clamp(14px, 2vw, 20px);
-  letter-spacing: .28em; font-weight: 600;
-}
-.event-page .event-hero p { margin: 26px 0 0; color: var(--event-muted); font-size: 14px; line-height: 1.9; }
-.event-page .event-hero__index {
-  position: absolute; right: 0; bottom: 42px; color: rgba(33,29,26,.32);
-  font-size: 11px; font-weight: 800; letter-spacing: .2em;
-}
-.event-page .event-list-section { padding: 82px 0 110px; }
-.event-page .event-section-head {
-  display: flex; align-items: end; justify-content: space-between; gap: 24px;
-  margin-bottom: 34px; padding-bottom: 22px; border-bottom: 1px solid var(--event-line);
-}
-.event-page .event-section-head small {
-  display: block; color: var(--event-red); font-size: 10px; font-weight: 900;
-  letter-spacing: .2em; margin-bottom: 9px;
-}
-.event-page .event-section-head h2 {
-  margin: 0; font-family: "Noto Serif JP", serif; font-size: clamp(25px, 4vw, 38px);
-  letter-spacing: .06em;
-}
-.event-page .event-count { color: var(--event-muted); font-size: 12px; letter-spacing: .12em; white-space: nowrap; }
-.event-page .event-count strong { color: var(--event-red); font-size: 26px; margin-right: 5px; }
-.event-page .event-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.event-page .event-card {
-  position: relative; display: flex; flex-direction: column; min-height: 250px;
-  padding: 25px 25px 22px; border: 1px solid var(--event-line);
-  background: rgba(255,255,255,.72); text-align: left; color: inherit;
-  cursor: pointer; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-}
-.event-page .event-card::before {
-  content: ""; position: absolute; inset: 0 auto 0 0; width: 4px;
-  background: var(--event-red); transform: scaleY(0); transform-origin: bottom; transition: transform .25s ease;
-}
-.event-page .event-card:hover { transform: translateY(-5px); border-color: rgba(201,40,62,.42); box-shadow: 0 16px 36px rgba(58,45,35,.09); }
-.event-page .event-card:hover::before { transform: scaleY(1); }
-.event-page .event-card__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.event-page .event-card__date { color: var(--event-red); font-size: 12px; font-weight: 800; letter-spacing: .08em; }
-.event-page .event-card__tag {
-  padding: 6px 9px; background: var(--event-paper-deep); color: #6d5148;
-  font-size: 9px; font-weight: 800; letter-spacing: .1em;
-}
-.event-page .event-card h3 {
-  margin: 30px 0 12px; font-family: "Noto Serif JP", serif; font-size: 21px;
-  line-height: 1.55; font-weight: 700; overflow-wrap: anywhere;
-}
-.event-page .event-card__description {
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
-  overflow: hidden; margin: 0; color: var(--event-muted); font-size: 12px; line-height: 1.9;
-}
-.event-page .event-card__bottom {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  margin-top: auto; padding-top: 25px; color: var(--event-muted); font-size: 10px; letter-spacing: .08em;
-}
-.event-page .event-card__open { color: var(--event-red); font-size: 11px; font-weight: 900; letter-spacing: .12em; }
-.event-page .event-empty {
-  grid-column: 1/-1; padding: 70px 24px; border: 1px dashed var(--event-line);
-  text-align: center; color: var(--event-muted); background: rgba(255,255,255,.45);
-}
-.event-page .event-empty i { display: block; margin-bottom: 14px; color: var(--event-red); font-size: 30px; }
-.event-page .event-loading { grid-column: 1/-1; padding: 50px 20px; text-align: center; color: var(--event-muted); }
-.event-page .event-error { color: var(--event-red-dark); }
-
-.event-page .event-modal {
-  position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center;
-  padding: 22px; background: rgba(22,19,18,.72); backdrop-filter: blur(7px);
-}
-.event-page .event-modal.is-open { display: flex; }
-.event-page .event-modal__panel {
-  position: relative; width: min(620px, 100%); max-height: min(82vh, 760px); overflow: auto;
-  padding: clamp(26px, 5vw, 48px); background: var(--event-paper);
-  border: 1px solid rgba(255,255,255,.55); box-shadow: 0 25px 90px rgba(0,0,0,.3);
-  animation: eventModalIn .22s ease both;
-}
-@keyframes eventModalIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
-.event-page .event-modal__close {
-  position: absolute; top: 15px; right: 15px; width: 40px; height: 40px;
-  display: grid; place-items: center; border: 1px solid var(--event-line); background: transparent;
-  color: var(--event-ink); cursor: pointer; font-size: 20px;
-}
-.event-page .event-modal__eyebrow { color: var(--event-red); font-size: 10px; font-weight: 900; letter-spacing: .22em; }
-.event-page .event-modal h2 {
-  margin: 16px 42px 20px 0; font-family: "Noto Serif JP", serif;
-  font-size: clamp(25px, 5vw, 36px); line-height: 1.5;
-}
-.event-page .event-modal__meta {
-  display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 14px 0;
-  border-top: 1px solid var(--event-line); border-bottom: 1px solid var(--event-line);
-  color: var(--event-muted); font-size: 12px;
-}
-.event-page .event-modal__description { margin: 23px 0 30px; white-space: pre-wrap; color: #514a43; font-size: 14px; line-height: 2.1; overflow-wrap: anywhere; }
-.event-page .event-modal__link {
-  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-  min-height: 52px; padding: 0 23px; background: var(--event-red); color: #fff;
-  text-decoration: none; font-size: 11px; font-weight: 900; letter-spacing: .12em;
-  transition: background .2s ease, transform .2s ease;
-}
-.event-page .event-modal__link:hover { background: var(--event-red-dark); transform: translateY(-2px); }
-.event-page .event-modal__link[hidden] { display: none; }
-.event-page .event-modal__no-link { color: var(--event-muted); font-size: 12px; }
-@media (max-width: 900px) {
-  .event-page .event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .event-page .event-hero { min-height: 340px; }
-}
-@media (max-width: 600px) {
-  .event-page .event-hero__inner, .event-page .event-container { width: calc(100% - 36px); }
-  .event-page .event-hero__inner { padding: 65px 0 58px; }
-  .event-page .event-hero::after { right: -42px; opacity: .75; }
-  .event-page .event-hero__index { bottom: 24px; }
-  .event-page .event-list-section { padding: 55px 0 75px; }
-  .event-page .event-section-head { align-items: start; }
-  .event-page .event-grid { grid-template-columns: 1fr; gap: 13px; }
-  .event-page .event-card { min-height: 205px; padding: 21px; }
-  .event-page .event-card h3 { margin-top: 23px; font-size: 19px; }
-  .event-page .event-modal { padding: 12px; align-items: end; }
-  .event-page .event-modal__panel { max-height: 88vh; padding: 28px 22px 25px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .event-page *, .event-page *::before, .event-page *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-}
-</style>
+<link rel="stylesheet" href="event.css">
 </head>
-
 <body class="event-page">
-<div id="site-header"></div>
-
-<main>
-  <section class="event-hero">
-    <div class="event-hero__inner">
-      <span class="event-kicker">NIDMEGENT ESPORTS / KYOTO</span>
-      <h1>EVENTS<span>主催イベント・大会情報</span></h1>
-      <p>Nidmegent Esportsが企画・主催する大会やイベントの情報を掲載しています。<br>開催概要や競技内容、各イベントの特設ページはこちらからご確認ください。</p>
-      <span class="event-hero__index">01 — OFFICIAL EVENTS</span>
-    </div>
-  </section>
-
-  <section class="event-list-section">
-    <div class="event-container">
-      <div class="event-section-head">
-        <div><small>HOSTED BY NIDMEGENT ESPORTS</small><h2>主催イベント一覧</h2></div>
-        <div class="event-count"><strong id="eventCount">—</strong> EVENTS</div>
-      </div>
-      <div class="event-grid" id="eventGrid" aria-live="polite">
-        <div class="event-loading"><i class="ri-loader-4-line"></i><p>イベントを読み込んでいます...</p></div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<div class="event-modal" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
-  <div class="event-modal__panel">
-    <button class="event-modal__close" id="eventModalClose" type="button" aria-label="閉じる"><i class="ri-close-line"></i></button>
-    <span class="event-modal__eyebrow">EVENT DETAILS</span>
-    <h2 id="eventModalTitle"></h2>
-    <div class="event-modal__meta" id="eventModalMeta"></div>
-    <p class="event-modal__description" id="eventModalDescription"></p>
-    <a class="event-modal__link" id="eventModalLink" href="#" target="_blank" rel="noopener noreferrer">
-      イベント特設ページを見る <i class="ri-arrow-right-up-line"></i>
-    </a>
-    <p class="event-modal__no-link" id="eventModalNoLink" hidden>特設ページは現在準備中です。</p>
-  </div>
+<!--==================================================
+HEADER
+==================================================-->
+<header class="header">
+<div class="container">
+<a href="index.html" class="logo"><img src="logo/logo-back.png" alt="Nidmegent Logo"></a>
+<nav class="nav">
+<ul class="nav__list">
+<li><a href="about.html">ABOUT</a></li>
+<li><a href="players.html">PLAYERS</a></li>
+<li><a href="news.html">NEWS</a></li>
+<li><a href="event.html" class="active">EVENTS</a></li>
+<li><a href="sponsor.html">SPONSORS</a></li>
+<li><a href="recruit.html">RECRUIT</a></li>
+<li><a href="contact.html">CONTACT</a></li>
+</ul>
+</nav>
 </div>
-
-<div id="site-footer"></div>
-
-<script src="common.js"></script>
+</header>
+<main>
+<!--==================================================
+EVENT HERO
+==================================================-->
+<section class="event-hero">
+<div class="container">
+<div class="event-hero__content">
+<span class="event-hero__eyebrow">NIDMEGENT ESPORTS / HOSTED EVENTS</span>
+<h1 class="event-hero__title">EVENTS</h1>
+<p class="event-hero__subtitle">Nidmegent Esportsが企画・主催する大会やイベントの情報をお届けします。</p>
+<div class="event-hero__line"></div>
+</div>
+</div>
+</section>
+<!--==================================================
+HOSTED EVENTS
+==================================================-->
+<section class="hosted-events section">
+<div class="container">
+<div class="section-header fade-up">
+<span class="section-number">01</span>
+<h2 class="section-title">HOSTED EVENTS</h2>
+</div>
+<div class="event-intro fade-up">
+<div class="event-intro__label">CREATE THE NEXT EXPERIENCE.</div>
+<p>大会・コミュニティイベントなど、Nidmegent Esportsが主催・運営するイベントをご紹介します。各イベントの詳細や参加方法は、イベント詳細からご確認ください。</p>
+</div>
+<div class="event-toolbar">
+<span class="event-toolbar__caption">OFFICIAL EVENT LIST</span>
+<span class="event-count"><strong id="eventCount">—</strong> EVENTS</span>
+</div>
+<div class="event-grid" id="eventGrid" aria-live="polite">
+<div class="event-loading"><i class="ri-loader-4-line"></i><p>イベントを読み込んでいます...</p></div>
+</div>
+</div>
+</section>
+</main>
+<!--==================================================
+EVENT MODAL
+==================================================-->
+<div class="event-modal" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+<div class="event-modal__panel">
+<button class="event-modal__close" id="eventModalClose" type="button" aria-label="閉じる"><i class="ri-close-line"></i></button>
+<span class="event-modal__eyebrow">EVENT DETAILS / NIDMEGENT ESPORTS</span>
+<h2 id="eventModalTitle"></h2>
+<div class="event-modal__meta" id="eventModalMeta"></div>
+<p class="event-modal__description" id="eventModalDescription"></p>
+<a class="event-modal__link" id="eventModalLink" href="#" target="_blank" rel="noopener noreferrer">イベント詳細を見る <i class="ri-arrow-right-up-line"></i></a>
+<p class="event-modal__no-link" id="eventModalNoLink" hidden>イベント詳細ページは現在準備中です。</p>
+</div>
+</div>
+<!--==================================================
+FOOTER
+==================================================-->
+<footer class="footer">
+<div class="container">
+<div class="footer__top">
+<div class="footer__brand">
+<img src="logo/logo-back.png" alt="Nidmegent Logo">
+<p>Keep Pushing Forward. Claim the Top.</p>
+</div>
+<div class="footer__menu">
+<div><h4>MENU</h4>
+<a href="about.html">ABOUT</a><a href="players.html">PLAYERS</a><a href="news.html">NEWS</a><a href="event.html">EVENTS</a><a href="sponsor.html">SPONSORS</a><a href="recruit.html">RECRUIT</a><a href="contact.html">CONTACT</a>
+</div>
+<div><h4>COMPANY</h4><a href="https://mellenastudio.github.io/official/" target="_blank" rel="noopener">Mellena Studio</a></div>
+<div><h4>SOCIAL</h4><a href="https://x.com/Nidmegent" target="_blank" rel="noopener">X</a><a href="https://www.youtube.com/@Nidmegent" target="_blank" rel="noopener">YouTube</a><a href="https://discord.com/invite/t7JfJrfwGf" target="_blank" rel="noopener">Discord</a></div>
+</div>
+</div>
+<div class="footer__bottom"><span>© 2026 Nidmegent Esports. All Rights Reserved.</span></div>
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="event.js"></script>
 <script type="module">
 import { db } from "./firebase-config.js";
 import { collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
