@@ -191,3 +191,58 @@ body.event-page .event-modal__meta {
 body.event-page .event-modal__meta[hidden] {
   display: none !important;
 }
+
+
+/*==================================================
+EVENT CARD — INLINE LOGO + TITLE / NO DATE TBA / NO SUMMARY
+==================================================*/
+body.event-page .event-card__identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  margin: 30px 0 22px;
+}
+body.event-page .event-card__identity .event-card__logo {
+  display: block;
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  max-width: 68px;
+  max-height: 68px;
+  margin: 0;
+  object-fit: contain;
+  object-position: center;
+}
+body.event-page .event-card__title {
+  display: block;
+  min-width: 0;
+  color: #fff;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+body.event-page .event-card__date--empty {
+  display: none;
+}
+body.event-page .event-card__top:has(.event-card__date--empty) {
+  justify-content: flex-end;
+}
+@media(max-width:600px) {
+  body.event-page .event-card__identity {
+    gap: 13px;
+    margin: 24px 0 18px;
+  }
+  body.event-page .event-card__identity .event-card__logo {
+    flex-basis: 58px;
+    width: 58px;
+    height: 58px;
+    max-width: 58px;
+    max-height: 58px;
+  }
+  body.event-page .event-card__title {
+    font-size: 20px;
+  }
+}

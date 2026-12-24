@@ -171,18 +171,18 @@ function renderEvents(events) {
     const date = toDate(event.date);
     const dateLabel = date
       ? new Intl.DateTimeFormat("ja-JP", { year: "numeric", month: "2-digit", day: "2-digit" }).format(date)
-      : "DATE TBA";
+      : "";
     const tag = event.category || event.division || "EVENT";
-    const description = event.description || "イベントの詳細はこちらからご確認ください。";
     return `
       <button class="event-card" type="button" data-event-index="${index}">
         <span class="event-card__top">
-          <span class="event-card__date">${escapeHTML(dateLabel)}</span>
+          ${dateLabel ? `<span class="event-card__date">${escapeHTML(dateLabel)}</span>` : `<span class="event-card__date event-card__date--empty" aria-hidden="true"></span>`}
           <span class="event-card__tag">${escapeHTML(tag)}</span>
         </span>
-        ${event.logoUrl ? `<div class="event-card__logo-wrap"><img class="event-card__logo" src="${escapeHTML(event.logoUrl)}" alt="${escapeHTML(event.title || "イベント")} ロゴ" loading="lazy"></div>` : ""}
-        <h3>${escapeHTML(event.title || "名称未設定")}</h3>
-        <p class="event-card__description">${escapeHTML(description)}</p>
+        <span class="event-card__identity">
+          ${event.logoUrl ? `<img class="event-card__logo" src="${escapeHTML(event.logoUrl)}" alt="" loading="lazy">` : ""}
+          <span class="event-card__title">${escapeHTML(event.title || "名称未設定")}</span>
+        </span>
         <span class="event-card__bottom">
           <span>${escapeHTML(event.division || "NIDMEGENT ESPORTS")}</span>
           <span class="event-card__open">DETAILS <i class="ri-arrow-right-up-line"></i></span>
