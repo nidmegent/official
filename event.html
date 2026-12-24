@@ -12,13 +12,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="common.css">
 <link rel="stylesheet" href="event.css">
-<link rel="stylesheet" href="kyoto.css">
 </head>
-<body class="event-page kyoto-page kyoto-events">
-<!-- COMMON HEADER -->
-<div id="site-header"></div>
+<body class="event-page">
+<!--==================================================
+HEADER
+==================================================-->
+<header class="header">
+<div class="container">
+<a href="index.html" class="logo"><img src="logo/logo-back.png" alt="Nidmegent Logo"></a>
+<nav class="nav">
+<ul class="nav__list">
+<li><a href="about.html">ABOUT</a></li>
+<li><a href="players.html">PLAYERS</a></li>
+<li><a href="news.html">NEWS</a></li>
+<li><a href="event.html" class="active">EVENTS</a></li>
+<li><a href="sponsor.html">SPONSORS</a></li>
+<li><a href="recruit.html">RECRUIT</a></li>
+<li><a href="contact.html">CONTACT</a></li>
+</ul>
+</nav>
+</div>
+</header>
 <main>
 <!--==================================================
 EVENT HERO
@@ -63,17 +78,35 @@ EVENT MODAL
 <div class="event-modal__panel">
 <button class="event-modal__close" id="eventModalClose" type="button" aria-label="閉じる"><i class="ri-close-line"></i></button>
 <span class="event-modal__eyebrow">EVENT DETAILS / NIDMEGENT ESPORTS</span>
-<h2 id="eventModalTitle"></h2>
+<div class="event-modal__title-row"><img id="eventModalLogo" class="event-modal__logo" alt="" hidden><h2 id="eventModalTitle"></h2></div>
 <div class="event-modal__meta" id="eventModalMeta"></div>
 <p class="event-modal__description" id="eventModalDescription"></p>
 <a class="event-modal__link" id="eventModalLink" href="#" target="_blank" rel="noopener noreferrer">イベント詳細を見る <i class="ri-arrow-right-up-line"></i></a>
 <p class="event-modal__no-link" id="eventModalNoLink" hidden>イベント詳細ページは現在準備中です。</p>
 </div>
 </div>
-<!-- COMMON FOOTER -->
-<div id="site-footer"></div>
+<!--==================================================
+FOOTER
+==================================================-->
+<footer class="footer">
+<div class="container">
+<div class="footer__top">
+<div class="footer__brand">
+<img src="logo/logo-back.png" alt="Nidmegent Logo">
+<p>Keep Pushing Forward. Claim the Top.</p>
+</div>
+<div class="footer__menu">
+<div><h4>MENU</h4>
+<a href="about.html">ABOUT</a><a href="players.html">PLAYERS</a><a href="news.html">NEWS</a><a href="event.html">EVENTS</a><a href="sponsor.html">SPONSORS</a><a href="recruit.html">RECRUIT</a><a href="contact.html">CONTACT</a>
+</div>
+<div><h4>COMPANY</h4><a href="https://mellenastudio.github.io/official/" target="_blank" rel="noopener">Mellena Studio</a></div>
+<div><h4>SOCIAL</h4><a href="https://x.com/Nidmegent" target="_blank" rel="noopener">X</a><a href="https://www.youtube.com/@Nidmegent" target="_blank" rel="noopener">YouTube</a><a href="https://discord.com/invite/t7JfJrfwGf" target="_blank" rel="noopener">Discord</a></div>
+</div>
+</div>
+<div class="footer__bottom"><span>© 2026 Nidmegent Esports. All Rights Reserved.</span></div>
+</div>
+</footer>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-<script src="common.js"></script>
 <script src="event.js"></script>
 <script type="module">
 import { db } from "./firebase-config.js";
@@ -83,6 +116,7 @@ const grid = document.getElementById("eventGrid");
 const count = document.getElementById("eventCount");
 const modal = document.getElementById("eventModal");
 const modalTitle = document.getElementById("eventModalTitle");
+const modalLogo = document.getElementById("eventModalLogo");
 const modalMeta = document.getElementById("eventModalMeta");
 const modalDescription = document.getElementById("eventModalDescription");
 const modalLink = document.getElementById("eventModalLink");
@@ -119,6 +153,13 @@ function escapeHTML(value = "") {
 function openModal(event) {
   lastFocusedElement = document.activeElement;
   modalTitle.textContent = event.title || "名称未設定";
+  if (event.logoUrl) {
+    modalLogo.src = event.logoUrl;
+    modalLogo.hidden = false;
+  } else {
+    modalLogo.removeAttribute("src");
+    modalLogo.hidden = true;
+  }
   modalDescription.textContent = event.description || "イベントの詳細情報はありません。";
   const metaItems = [formatDate(event.date), event.division, event.category].filter(Boolean);
   modalMeta.innerHTML = metaItems.map(item => `<span>${escapeHTML(item)}</span>`).join("");
@@ -168,6 +209,7 @@ function renderEvents(events) {
           <span class="event-card__date">${escapeHTML(dateLabel)}</span>
           <span class="event-card__tag">${escapeHTML(tag)}</span>
         </span>
+        ${event.logoUrl ? `<div class="event-card__logo-wrap"><img class="event-card__logo" src="${escapeHTML(event.logoUrl)}" alt="${escapeHTML(event.title || "イベント")} ロゴ" loading="lazy"></div>` : ""}
         <h3>${escapeHTML(event.title || "名称未設定")}</h3>
         <p class="event-card__description">${escapeHTML(description)}</p>
         <span class="event-card__bottom">

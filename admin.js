@@ -1,4 +1,5 @@
-import { db, auth } from "./firebase-config.js";
+import { db, auth, app } from "./firebase-config.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
 import {
   onAuthStateChanged, signInWithEmailAndPassword, signOut
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
@@ -8,6 +9,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const $ = (id) => document.getElementById(id);
+const storage = getStorage(app);
 const COLLECTIONS = {
   events: "events",
   hostedEvents: "hostedEvents",
@@ -98,6 +100,10 @@ function resetForm() {
   $("content-form").reset();
   $("record-id").value = "";
   $("record-status").value = "published";
+  if ($("hostedEvent-logo-preview")) {
+    $("hostedEvent-logo-preview").hidden = true;
+    $("hostedEvent-logo-preview-image").removeAttribute("src");
+  }
   $("birthday-active").checked = true;
   $("birthday-order").value = "1";
   if ($("news-image-x")) $("news-image-x").value = "center";
@@ -424,6 +430,15 @@ function editRecord(id) {
     $(`${prefix}-division`).value = record.division || "";
     $(`${prefix}-category`).value = record.category || "";
     $(`${prefix}-date`).value = dateToInput(record.date);
+    if (activeTab === "hostedEvents") {
+      $("hostedEvent-logo").value = "";
+      if (record.logoUrl) {
+        $("hostedEvent-logo-preview-image").src = record.logoUrl;
+        $("hostedEvent-logo-preview").hidden = false;
+      } else {
+        $("hostedEvent-logo-preview").hidden = true;
+      }
+    }
     $(`${prefix}-description`).value = record.description || "";
     $(`${prefix}-url`).value = record.url || "";
   } else if (activeTab === "birthdays") {
@@ -484,24 +499,38 @@ async function removeRecord(id) {
   }
 }
 
-function buildPayload() {
+async function buildPayload() {
   const status = $("record-status").value;
   if (activeTab === "events" || activeTab === "hostedEvents") {
     const prefix = activeTab === "hostedEvents" ? "hostedEvent" : "event";
     const title = $(`${prefix}-title`).value.trim();
     const dateValue = $(`${prefix}-date`).value;
-    if (!title || !dateValue) throw new Error("イベント名と開催日時を入力してください。");
-    const date = new Date(dateValue);
-    if (Number.isNaN(date.getTime())) throw new Error("開催日時が正しくありません。");
+    if (!title) throw new Error("イベント名を入力してください。");
+    if (activeTab === "events" && !dateValue) throw new Error("開催日時を入力してください。");
+    const date = dateValue ? new Date(dateValue) : null;
+    if (dateValue && Number.isNaN(date.getTime())) throw new Error("開催日時が正しくありません。");
     const url = $(`${prefix}-url`).value.trim();
     if (url && !/^https?:\/\//i.test(url)) throw new Error("URLは https:// または http:// から入力してください。");
+    let logoUrl = activeTab === "hostedEvents" ? (records.find(item => item.id === $("record-id").value)?.logoUrl || "") : "";
+    if (activeTab === "hostedEvents") {
+      const logoFile = $("hostedEvent-logo").files?.[0];
+      if (logoFile) {
+        if (!logoFile.type.startsWith("image/")) throw new Error("画像ファイルを選択してください。");
+        if (logoFile.size > 5 * 1024 * 1024) throw new Error("ロゴ画像は5MB以下にしてください。");
+        const safeName = logoFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const logoRef = storageRef(storage, `hosted-event-logos/${currentUser.uid}/${Date.now()}_${safeName}`);
+        const uploaded = await uploadBytes(logoRef, logoFile, { contentType: logoFile.type });
+        logoUrl = await getDownloadURL(uploaded.ref);
+      }
+    }
     return {
       title,
       division: $(`${prefix}-division`).value.trim(),
       category: $(`${prefix}-category`).value.trim(),
-      date: Timestamp.fromDate(date),
+      date: date ? Timestamp.fromDate(date) : null,
       description: $(`${prefix}-description`).value.trim(),
       url,
+      ...(activeTab === "hostedEvents" ? { logoUrl } : {}),
       status,
       updatedAt: serverTimestamp()
     };
@@ -569,6 +598,20 @@ function buildPayload() {
   };
 }
 
+
+$("hostedEvent-logo")?.addEventListener("change", () => {
+  const file = $("hostedEvent-logo").files?.[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    setMessage("form-message", "画像ファイルを選択してください。", "error");
+    $("hostedEvent-logo").value = "";
+    return;
+  }
+  const previewUrl = URL.createObjectURL(file);
+  $("hostedEvent-logo-preview-image").src = previewUrl;
+  $("hostedEvent-logo-preview").hidden = false;
+});
+
 $("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   setMessage("login-message", "ログイン中...");
@@ -613,7 +656,7 @@ $("add-news-image").addEventListener("click", () => addImageEditor());
 $("content-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   try {
-    const payload = buildPayload();
+    const payload = await buildPayload();
     const id = $("record-id").value;
     if (id) {
       await updateDoc(doc(db, COLLECTIONS[activeTab], id), payload);
