@@ -36,7 +36,6 @@ COMMON COMPONENTS
             { name: "ABOUT", href: "about.html" },
             { name: "PLAYERS", href: "players.html" },
             { name: "NEWS", href: "news.html" },
-            { name: "EVENTS", href: "event.html" },
             { name: "SPONSORS", href: "sponsor.html" },
             { name: "RECRUIT", href: "recruit.html" },
             { name: "CONTACT", href: "contact.html" }

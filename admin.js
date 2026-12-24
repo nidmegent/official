@@ -1,5 +1,4 @@
-import { db, auth, app } from "./firebase-config.js";
-import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
+import { db, auth } from "./firebase-config.js";
 import {
   onAuthStateChanged, signInWithEmailAndPassword, signOut
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
@@ -9,7 +8,6 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const $ = (id) => document.getElementById(id);
-const storage = getStorage(app);
 const COLLECTIONS = {
   events: "events",
   hostedEvents: "hostedEvents",
@@ -103,6 +101,7 @@ function resetForm() {
   if ($("hostedEvent-logo-preview")) {
     $("hostedEvent-logo-preview").hidden = true;
     $("hostedEvent-logo-preview-image").removeAttribute("src");
+    $("hostedEvent-logo-url").value = "";
   }
   $("birthday-active").checked = true;
   $("birthday-order").value = "1";
@@ -431,13 +430,8 @@ function editRecord(id) {
     $(`${prefix}-category`).value = record.category || "";
     $(`${prefix}-date`).value = dateToInput(record.date);
     if (activeTab === "hostedEvents") {
-      $("hostedEvent-logo").value = "";
-      if (record.logoUrl) {
-        $("hostedEvent-logo-preview-image").src = record.logoUrl;
-        $("hostedEvent-logo-preview").hidden = false;
-      } else {
-        $("hostedEvent-logo-preview").hidden = true;
-      }
+      $("hostedEvent-logo-url").value = record.logoUrl || "";
+      updateHostedEventLogoPreview();
     }
     $(`${prefix}-description`).value = record.description || "";
     $(`${prefix}-url`).value = record.url || "";
@@ -511,17 +505,9 @@ async function buildPayload() {
     if (dateValue && Number.isNaN(date.getTime())) throw new Error("開催日時が正しくありません。");
     const url = $(`${prefix}-url`).value.trim();
     if (url && !/^https?:\/\//i.test(url)) throw new Error("URLは https:// または http:// から入力してください。");
-    let logoUrl = activeTab === "hostedEvents" ? (records.find(item => item.id === $("record-id").value)?.logoUrl || "") : "";
-    if (activeTab === "hostedEvents") {
-      const logoFile = $("hostedEvent-logo").files?.[0];
-      if (logoFile) {
-        if (!logoFile.type.startsWith("image/")) throw new Error("画像ファイルを選択してください。");
-        if (logoFile.size > 5 * 1024 * 1024) throw new Error("ロゴ画像は5MB以下にしてください。");
-        const safeName = logoFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-        const logoRef = storageRef(storage, `hosted-event-logos/${currentUser.uid}/${Date.now()}_${safeName}`);
-        const uploaded = await uploadBytes(logoRef, logoFile, { contentType: logoFile.type });
-        logoUrl = await getDownloadURL(uploaded.ref);
-      }
+    const logoUrl = activeTab === "hostedEvents" ? $("hostedEvent-logo-url").value.trim() : "";
+    if (logoUrl && !/^https?:\/\/[^\s]+$/i.test(logoUrl)) {
+      throw new Error("イベントロゴURLは https:// または http:// から入力してください。");
     }
     return {
       title,
@@ -599,18 +585,24 @@ async function buildPayload() {
 }
 
 
-$("hostedEvent-logo")?.addEventListener("change", () => {
-  const file = $("hostedEvent-logo").files?.[0];
-  if (!file) return;
-  if (!file.type.startsWith("image/")) {
-    setMessage("form-message", "画像ファイルを選択してください。", "error");
-    $("hostedEvent-logo").value = "";
+function updateHostedEventLogoPreview() {
+  const input = $("hostedEvent-logo-url");
+  const preview = $("hostedEvent-logo-preview");
+  const image = $("hostedEvent-logo-preview-image");
+  if (!input || !preview || !image) return;
+  const value = input.value.trim();
+  if (!value || !/^https?:\/\/[^\s]+$/i.test(value)) {
+    preview.hidden = true;
+    image.removeAttribute("src");
     return;
   }
-  const previewUrl = URL.createObjectURL(file);
-  $("hostedEvent-logo-preview-image").src = previewUrl;
-  $("hostedEvent-logo-preview").hidden = false;
-});
+  image.onerror = () => { preview.hidden = true; };
+  image.onload = () => { preview.hidden = false; };
+  image.src = value;
+}
+
+$("hostedEvent-logo-url")?.addEventListener("input", updateHostedEventLogoPreview);
+$("hostedEvent-logo-url")?.addEventListener("change", updateHostedEventLogoPreview);
 
 $("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
