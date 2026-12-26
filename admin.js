@@ -14,6 +14,7 @@ const COLLECTIONS = {
   birthdays: "birthdays",
   achievements: "achievements",
   news: "news",
+  blogs: "blogs",
   playerResults: "playerResults"
 };
 const LABELS = {
@@ -22,6 +23,7 @@ const LABELS = {
   birthdays: "誕生日一覧",
   achievements: "活動実績一覧",
   news: "ニュース記事一覧",
+  blogs: "BLOG記事一覧",
   playerResults: "メンバーResult一覧"
 };
 let activeTab = "hostedEvents";
@@ -68,6 +70,7 @@ function showTab(tab) {
     birthdays: $("birthday-fields"),
     achievements: $("achievement-fields"),
     news: $("news-fields"),
+    blogs: $("blogs-fields"),
     playerResults: $("playerResults-fields")
   };
   Object.entries(fieldGroups).forEach(([key, group]) => {
@@ -79,7 +82,7 @@ function showTab(tab) {
     });
   });
   $("form-eyebrow").textContent = `${tab.toUpperCase()} MANAGEMENT`;
-  const formNames = { events: "参加・出場イベント", hostedEvents: "主催イベント", birthdays: "誕生日", achievements: "活動実績", news: "ニュース記事", playerResults: "メンバーResult" };
+  const formNames = { events: "参加・出場イベント", hostedEvents: "主催イベント", birthdays: "誕生日", achievements: "活動実績", news: "ニュース記事", blogs: "BLOG記事", playerResults: "メンバーResult" };
   $("form-title").textContent = `${formNames[tab]}を登録`;
   $("records-title").textContent = LABELS[tab];
   $("achievement-category-filters").hidden = tab !== "achievements";
@@ -98,11 +101,6 @@ function resetForm() {
   $("content-form").reset();
   $("record-id").value = "";
   $("record-status").value = "published";
-  if ($("hostedEvent-logo-preview")) {
-    $("hostedEvent-logo-preview").hidden = true;
-    $("hostedEvent-logo-preview-image").removeAttribute("src");
-    $("hostedEvent-logo-url").value = "";
-  }
   $("birthday-active").checked = true;
   $("birthday-order").value = "1";
   if ($("news-image-x")) $("news-image-x").value = "center";
@@ -140,6 +138,9 @@ function formatRecord(record) {
   }
   if (activeTab === "news") {
     return { title: record.title || "ARTICLE", meta: [record.date, record.categoryLabel || record.category].filter(Boolean) };
+  }
+  if (activeTab === "blogs") {
+    return { title: record.title || "タイトル未設定", meta: [record.date, record.categoryLabel || record.category, record.summary].filter(Boolean) };
   }
   if (activeTab === "playerResults") {
     const playerLabels = { m1yun:"M1yuN", hati:"hati", yuiri:"Minato Yuiri", kanzaki:"Kanzaki Ayaka", nade:"Nade", denden:"Denden", hakuanoru:"HakuaNoru", keto:"keto", hanannnnt:"Hanannnnt", yamakazenagi:"Yamakaze Nagi", muraneko:"muraneko", liesan:"Liesan", rainaq:"Rainaq", ruru:"ru²", yuugetu:"YorunoYuugetu" };
@@ -362,19 +363,20 @@ function renderRecords() {
     const newsImage = activeTab === "news"
       ? (record.images?.find(image => image?.url)?.url || record.image || "")
       : "";
+    const blogImage = activeTab === "blogs" ? (record.image || "") : "";
     const firstNewsHeading = activeTab === "news"
       ? (record.sections?.find(section => section?.heading?.trim())?.heading || "")
       : "";
     return `
-      <article class="record-item ${activeTab === "news" ? "record-item--news" : ""}">
+      <article class="record-item ${activeTab === "news" || activeTab === "blogs" ? "record-item--news" : ""}">
         <div class="record-main">
-          ${activeTab === "news"
-            ? (newsImage ? `<img class="news-record-thumb" src="${escapeHTML(newsImage)}" alt="ニュース記事画像">` : `<div class="news-record-thumb news-record-thumb--empty">NO IMAGE</div>`)
+          ${activeTab === "news" || activeTab === "blogs"
+            ? ((newsImage || blogImage) ? `<img class="news-record-thumb" src="${escapeHTML(newsImage || blogImage)}" alt="記事画像">` : `<div class="news-record-thumb news-record-thumb--empty">NO IMAGE</div>`)
             : `<h3 class="record-title">${escapeHTML(view.title)}</h3>`}
           <div class="record-meta">${view.meta.map((value) => `<span>${escapeHTML(value)}</span>`).join(" ・ ")}</div>
           ${activeTab === "news"
             ? `<div class="news-record-heading">${firstNewsHeading ? escapeHTML(firstNewsHeading) : "見出し未設定"}</div>`
-            : ""}
+            : activeTab === "blogs" ? `<div class="news-record-heading">${escapeHTML(view.title)}</div>` : ""}
           <div style="margin-top:8px">${status}</div>
         </div>
         <div class="record-actions">
@@ -407,7 +409,7 @@ async function loadRecords() {
         const db = b.date?.toDate ? b.date.toDate().getTime() : 0;
         return da - db;
       }
-      if (activeTab === "news") return String(b.date || "").localeCompare(String(a.date || ""));
+      if (activeTab === "news" || activeTab === "blogs") return String(b.date || "").localeCompare(String(a.date || ""));
       return Number(a.displayOrder || 0) - Number(b.displayOrder || 0);
     });
     renderRecords();
@@ -429,10 +431,6 @@ function editRecord(id) {
     $(`${prefix}-division`).value = record.division || "";
     $(`${prefix}-category`).value = record.category || "";
     $(`${prefix}-date`).value = dateToInput(record.date);
-    if (activeTab === "hostedEvents") {
-      $("hostedEvent-logo-url").value = record.logoUrl || "";
-      updateHostedEventLogoPreview();
-    }
     $(`${prefix}-description`).value = record.description || "";
     $(`${prefix}-url`).value = record.url || "";
   } else if (activeTab === "birthdays") {
@@ -459,6 +457,13 @@ function editRecord(id) {
     $("news-text-position").value = record.textPosition || "left";
     $("news-body-position").value = record.bodyPosition || "left";
     updateNewsPreview();
+  } else if (activeTab === "blogs") {
+    $("blog-title").value = record.title || "";
+    $("blog-category").value = record.category || "team";
+    $("blog-date").value = record.date || "";
+    $("blog-image").value = record.image || "";
+    $("blog-summary").value = record.summary || "";
+    $("blog-body").value = record.body || "";
   } else if (activeTab === "playerResults") {
     $("result-player").value = record.playerId || "";
     $("result-type").value = record.type || "";
@@ -493,30 +498,24 @@ async function removeRecord(id) {
   }
 }
 
-async function buildPayload() {
+function buildPayload() {
   const status = $("record-status").value;
   if (activeTab === "events" || activeTab === "hostedEvents") {
     const prefix = activeTab === "hostedEvents" ? "hostedEvent" : "event";
     const title = $(`${prefix}-title`).value.trim();
     const dateValue = $(`${prefix}-date`).value;
-    if (!title) throw new Error("イベント名を入力してください。");
-    if (activeTab === "events" && !dateValue) throw new Error("開催日時を入力してください。");
-    const date = dateValue ? new Date(dateValue) : null;
-    if (dateValue && Number.isNaN(date.getTime())) throw new Error("開催日時が正しくありません。");
+    if (!title || !dateValue) throw new Error("イベント名と開催日時を入力してください。");
+    const date = new Date(dateValue);
+    if (Number.isNaN(date.getTime())) throw new Error("開催日時が正しくありません。");
     const url = $(`${prefix}-url`).value.trim();
     if (url && !/^https?:\/\//i.test(url)) throw new Error("URLは https:// または http:// から入力してください。");
-    const logoUrl = activeTab === "hostedEvents" ? $("hostedEvent-logo-url").value.trim() : "";
-    if (logoUrl && !/^https?:\/\/[^\s]+$/i.test(logoUrl)) {
-      throw new Error("イベントロゴURLは https:// または http:// から入力してください。");
-    }
     return {
       title,
       division: $(`${prefix}-division`).value.trim(),
       category: $(`${prefix}-category`).value.trim(),
-      date: date ? Timestamp.fromDate(date) : null,
+      date: Timestamp.fromDate(date),
       description: $(`${prefix}-description`).value.trim(),
       url,
-      ...(activeTab === "hostedEvents" ? { logoUrl } : {}),
       status,
       updatedAt: serverTimestamp()
     };
@@ -561,6 +560,21 @@ async function buildPayload() {
       status, updatedAt: serverTimestamp()
     };
   }
+  if (activeTab === "blogs") {
+    const title = $("blog-title").value.trim();
+    const date = $("blog-date").value;
+    const body = $("blog-body").value.trim();
+    const image = $("blog-image").value.trim();
+    if (!title || !date || !body) throw new Error("記事タイトル・公開日・本文を入力してください。");
+    if (image && !/^https?:\\/\\//i.test(image)) throw new Error("画像URLは https:// または http:// から入力してください。");
+    const category = $("blog-category").value;
+    const categoryLabels = { team: "TEAM", member: "MEMBER", event: "EVENT", activity: "ACTIVITY", update: "UPDATE" };
+    return {
+      title, category, categoryLabel: categoryLabels[category] || category.toUpperCase(),
+      date, image, summary: $("blog-summary").value.trim(), body,
+      status, updatedAt: serverTimestamp()
+    };
+  }
   if (activeTab === "playerResults") {
     const playerId = $("result-player").value;
     const title = $("result-title").value.trim();
@@ -583,26 +597,6 @@ async function buildPayload() {
     updatedAt: serverTimestamp()
   };
 }
-
-
-function updateHostedEventLogoPreview() {
-  const input = $("hostedEvent-logo-url");
-  const preview = $("hostedEvent-logo-preview");
-  const image = $("hostedEvent-logo-preview-image");
-  if (!input || !preview || !image) return;
-  const value = input.value.trim();
-  if (!value || !/^https?:\/\/[^\s]+$/i.test(value)) {
-    preview.hidden = true;
-    image.removeAttribute("src");
-    return;
-  }
-  image.onerror = () => { preview.hidden = true; };
-  image.onload = () => { preview.hidden = false; };
-  image.src = value;
-}
-
-$("hostedEvent-logo-url")?.addEventListener("input", updateHostedEventLogoPreview);
-$("hostedEvent-logo-url")?.addEventListener("change", updateHostedEventLogoPreview);
 
 $("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -648,7 +642,7 @@ $("add-news-image").addEventListener("click", () => addImageEditor());
 $("content-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   try {
-    const payload = await buildPayload();
+    const payload = buildPayload();
     const id = $("record-id").value;
     if (id) {
       await updateDoc(doc(db, COLLECTIONS[activeTab], id), payload);

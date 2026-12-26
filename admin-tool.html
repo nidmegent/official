@@ -48,6 +48,7 @@
           <button class="tab" data-tab="birthdays" type="button"><i class="ri-cake-2-line"></i> Birthdays</button>
           <button class="tab" data-tab="achievements" type="button"><i class="ri-trophy-line"></i> Achievements</button>
           <button class="tab" data-tab="news" type="button"><i class="ri-newspaper-line"></i> News Articles</button>
+          <button class="tab" data-tab="blogs" type="button"><i class="ri-book-open-line"></i> Blog Articles</button>
           <button class="tab" data-tab="playerResults" type="button"><i class="ri-medal-line"></i> Player Results</button>
         </nav>
 
@@ -64,9 +65,7 @@
                   <label>ゲーム・部門<input id="hostedEvent-division" placeholder="例：VALORANT"></label>
                   <label>イベント種別<input id="hostedEvent-category" placeholder="例：主催大会 / オンラインイベント"></label>
                 </div>
-                <label>イベントロゴURL<input id="hostedEvent-logo-url" type="url" inputmode="url" placeholder="https://example.com/event-logo.png"><small class="muted">画像の直接URLを入力してください。PNG / JPG / WEBP / SVGに対応。イベント一覧と詳細ポップアップに表示されます。</small></label>
-                <div id="hostedEvent-logo-preview" class="hosted-event-logo-preview" hidden><img id="hostedEvent-logo-preview-image" alt="イベントロゴプレビュー"><span>現在のロゴ</span></div>
-                <label>開催日時（任意）<input id="hostedEvent-date" type="datetime-local"></label>
+                <label>開催日時<input id="hostedEvent-date" type="datetime-local" required></label>
                 <label>イベント概要<textarea id="hostedEvent-description" rows="3" placeholder="大会ルール、参加条件、開催内容など"></textarea></label>
                 <label>イベント特設ページURL<input id="hostedEvent-url" type="url" placeholder="https://..."></label>
               </div>
@@ -137,6 +136,28 @@
                     </div>
                   </aside>
                 </div>
+              </div>
+
+
+              <div id="blogs-fields" class="field-group" hidden>
+                <p class="muted small-note">公式BLOGの記事を作成・編集します。公開した記事はBLOGページに自動で表示されます。</p>
+                <label>記事タイトル<input id="blog-title" maxlength="150" required placeholder="例：Nidmegentの新たな挑戦"></label>
+                <div class="field-grid">
+                  <label>カテゴリー
+                    <select id="blog-category">
+                      <option value="team">TEAM</option>
+                      <option value="member">MEMBER</option>
+                      <option value="event">EVENT</option>
+                      <option value="activity">ACTIVITY</option>
+                      <option value="update">UPDATE</option>
+                    </select>
+                  </label>
+                  <label>公開日<input id="blog-date" type="date" required></label>
+                </div>
+                <label>サムネイル画像URL<input id="blog-image" type="url" placeholder="https://..."></label>
+                <label>概要・リード文<textarea id="blog-summary" rows="3" maxlength="300" placeholder="一覧カードに表示する短い紹介文"></textarea></label>
+                <label>記事本文<textarea id="blog-body" rows="14" required placeholder="記事本文を入力してください。\n\n空行で段落を分けられます。"></textarea></label>
+                <p class="muted small-note">本文は空行ごとに段落として表示されます。URLはHTTPS画像URLを推奨します。</p>
               </div>
 
               <div id="playerResults-fields" class="field-group" hidden>

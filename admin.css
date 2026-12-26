@@ -124,4 +124,6 @@ footer{display:flex;justify-content:space-between;padding:22px 0;border-top:1px 
   overflow-wrap:anywhere;
 }
 
-.hosted-event-logo-preview{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;margin-top:-4px;color:var(--muted,#999);font-size:12px}.hosted-event-logo-preview img{width:88px;height:64px;object-fit:contain;background:#fff;border-radius:6px;padding:5px}.hosted-event-logo-preview[hidden]{display:none}.form-stack small{display:block;margin-top:6px;font-size:11px}
+/* BLOG CMS */
+#blogs-fields textarea { min-height: 110px; }
+#blogs-fields #blog-body { min-height: 320px; line-height: 1.8; }
