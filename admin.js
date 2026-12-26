@@ -566,7 +566,7 @@ function buildPayload() {
     const body = $("blog-body").value.trim();
     const image = $("blog-image").value.trim();
     if (!title || !date || !body) throw new Error("記事タイトル・公開日・本文を入力してください。");
-    if (image && !/^https?:\\/\\//i.test(image)) throw new Error("画像URLは https:// または http:// から入力してください。");
+    if (image && !/^https?:\/\//i.test(image)) throw new Error("画像URLは https:// または http:// から入力してください。");
     const category = $("blog-category").value;
     const categoryLabels = { team: "TEAM", member: "MEMBER", event: "EVENT", activity: "ACTIVITY", update: "UPDATE" };
     return {
