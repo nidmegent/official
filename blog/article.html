@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>BLOG | Nidmegent Esports</title>
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../blogarticle.css">
+<link rel="stylesheet" href="../common.css">
+<style>
+.blog-dynamic-article{padding:70px 0 100px;min-height:60vh}
+.blog-dynamic-article .container{max-width:1180px}
+.dynamic-hero{padding:55px 0 45px;border-bottom:1px solid #ddd}
+.dynamic-kicker{color:#e6002f;font-size:11px;font-weight:800;letter-spacing:.16em}
+.dynamic-title{font-size:clamp(32px,5vw,64px);line-height:1.2;font-weight:900;margin:22px 0}
+.dynamic-meta{display:flex;gap:18px;flex-wrap:wrap;color:#777;font-size:13px}
+.dynamic-cover{margin:42px 0 55px;max-height:560px;overflow:hidden;background:#f2f2f2}
+.dynamic-cover img{width:100%;max-height:560px;object-fit:cover}
+.dynamic-body{max-width:820px;margin:auto;font-size:16px;line-height:2.2;color:#222;white-space:normal;overflow-wrap:anywhere}
+.dynamic-body p{margin:0 0 1.7em}
+.dynamic-back{display:inline-flex;margin-top:55px;padding:17px 24px;background:#e6002f;color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em}
+.dynamic-state{padding:80px 0;text-align:center;color:#777}
+@media(max-width:600px){.blog-dynamic-article{padding:35px 0 65px}.dynamic-hero{padding:35px 0}.dynamic-cover{margin:28px 0 36px}}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="blog-dynamic-article">
+<div class="container" id="article-root"><div class="dynamic-state">記事を読み込んでいます...</div></div>
+</main>
+<div id="site-footer"></div>
+<script src="../common.js"></script>
+<script type="module">
+import { db } from "../firebase-config.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+const root = document.getElementById("article-root");
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id = new URLSearchParams(location.search).get("id");
+if (!id) root.innerHTML = '<div class="dynamic-state">記事が指定されていません。</div>';
+else {
+  try {
+    const snap = await getDoc(doc(db, "blogs", id));
+    if (!snap.exists() || snap.data().status !== "published") throw new Error("not-found");
+    const post = snap.data();
+    const paragraphs = String(post.body || "").split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
+    root.innerHTML = `
+      <header class="dynamic-hero">
+        <span class="dynamic-kicker">NIDMEGENT / OFFICIAL BLOG</span>
+        <h1 class="dynamic-title">${esc(post.title)}</h1>
+        <div class="dynamic-meta"><span>${esc(post.categoryLabel || post.category || "BLOG")}</span><time>${esc(post.date || "")}</time></div>
+      </header>
+      ${post.image ? `<figure class="dynamic-cover"><img src="${esc(post.image)}" alt="${esc(post.title)}"></figure>` : ""}
+      <article class="dynamic-body">${post.summary ? `<p><strong>${esc(post.summary)}</strong></p>` : ""}${paragraphs.map(p => `<p>${esc(p).replace(/\n/g,"<br>")}</p>`).join("")}</article>
+      <a class="dynamic-back" href="../blog.html"><i class="ri-arrow-left-line"></i> ALL BLOG</a>`;
+    document.title = `${post.title} | Nidmegent Esports`;
+  } catch (error) {
+    console.error(error);
+    root.innerHTML = '<div class="dynamic-state">記事が見つからないか、公開されていません。</div>';
+  }
+}
+</script>
+</body>
+</html>
