@@ -44,7 +44,7 @@ COMMON COMPONENTS
         company: [
             {
                 name: "Mellena Studio",
-                href: "https://mellenastudio.github.io/official/"
+                href: "#"
             }
         ],
 
