@@ -1,5 +1,5 @@
 import { db } from "./firebase-config.js";
-import { collection, doc, getDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { collection, doc, getDoc, getDocs, query, where, Timestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -42,12 +42,17 @@ async function init() {
   const id = new URLSearchParams(location.search).get("id");
   if (!id) { $("articleTitle").textContent = "ARTICLE"; return; }
   try {
-    const [snap, allSnap] = await Promise.all([
+    const now = Timestamp.now();
+    const [snap, publishedSnap, scheduledSnap] = await Promise.all([
       getDoc(doc(db, "news", id)),
-      getDocs(collection(db, "news"))
+      getDocs(query(collection(db, "news"), where("status", "==", "published"))),
+      getDocs(query(collection(db, "news"), where("status", "==", "scheduled"), where("publishAt", "<=", now)))
     ]);
-    if (!snap.exists() || snap.data().status !== "published") throw new Error("記事が見つからないか、公開されていません。");
+    if (!snap.exists()) throw new Error("記事が見つからないか、公開されていません。");
     const n = snap.data();
+    const isPublished = n.status === "published";
+    const isDueScheduled = n.status === "scheduled" && n.publishAt?.toDate && n.publishAt.toDate() <= new Date();
+    if (!isPublished && !isDueScheduled) throw new Error("記事が見つからないか、公開されていません。");
     document.title = `ARTICLE | Nidmegent Esports`;
     $("articleTitle").textContent = "ARTICLE";
     $("articleLeads").textContent = "Nidmegent Esportsに関する最新のお知らせをお届けします。";
@@ -71,8 +76,9 @@ async function init() {
     $("articleBody").style.textAlign = n.bodyPosition || "left";
     $("shareX").href = `https://x.com/intent/post?text=${encodeURIComponent("Nidmegent Esports NEWS")}&url=${encodeURIComponent(location.href)}`;
 
-    const published = allSnap.docs.map(d => ({id:d.id, ...d.data()}))
-      .filter(item => item.status === "published")
+    const published = [...publishedSnap.docs, ...scheduledSnap.docs]
+      .map(d => ({id:d.id, ...d.data()}))
+      .filter(item => item.status === "published" || (item.status === "scheduled" && item.publishAt?.toDate && item.publishAt.toDate() <= new Date()))
       .sort((a,b) => dateValue(b.date).localeCompare(dateValue(a.date)));
     setNavigation(published, id);
   } catch (error) {

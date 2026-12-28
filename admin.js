@@ -103,6 +103,7 @@ function resetForm() {
   $("record-status").value = "published";
   $("birthday-active").checked = true;
   $("birthday-order").value = "1";
+  if ($("news-publish-at")) $("news-publish-at").value = "";
   if ($("news-image-x")) $("news-image-x").value = "center";
   if ($("news-image-y")) $("news-image-y").value = "center";
   if ($("news-text-position")) $("news-text-position").value = "left";
@@ -137,7 +138,7 @@ function formatRecord(record) {
     };
   }
   if (activeTab === "news") {
-    return { title: record.title || "ARTICLE", meta: [record.date, record.categoryLabel || record.category].filter(Boolean) };
+    return { title: record.title || "ARTICLE", meta: [record.date, record.categoryLabel || record.category, record.status === "scheduled" && record.publishAt?.toDate ? `予約公開：${record.publishAt.toDate().toLocaleString("ja-JP")}` : record.status === "scheduled" ? "予約公開" : ""].filter(Boolean) };
   }
   if (activeTab === "blogs") {
     return { title: record.title || "タイトル未設定", meta: [record.date, record.categoryLabel || record.category, record.summary].filter(Boolean) };
@@ -444,6 +445,7 @@ function editRecord(id) {
     $("news-title").value = record.title || "";
     $("news-category").value = record.category || "announcement";
     $("news-date").value = record.date || "";
+    $("news-publish-at").value = record.publishAt?.toDate ? dateToInput(record.publishAt) : "";
     $("news-leads-list").replaceChildren();
     $("news-sections-list").replaceChildren();
     $("news-images-list").replaceChildren();
@@ -537,17 +539,31 @@ function buildPayload() {
   }
   if (activeTab === "news") {
     const date = $("news-date").value;
+    const publishAtInput = $("news-publish-at").value;
     const leads = [];
     const sections = collectSectionItems();
     const images = collectImageItems();
     if (!date || (!sections.length && !images.length)) {
       throw new Error("公開日と記事本文または画像を1つ以上入力してください。");
     }
+    let publishAt = null;
+    let newsStatus = status;
+    if (publishAtInput) {
+      const publishDate = new Date(publishAtInput);
+      if (Number.isNaN(publishDate.getTime())) throw new Error("予約公開日時が正しくありません。");
+      publishAt = Timestamp.fromDate(publishDate);
+      if (publishDate.getTime() > Date.now() && status === "published") {
+        newsStatus = "scheduled";
+      } else if (publishDate.getTime() <= Date.now() && status === "scheduled") {
+        newsStatus = "published";
+      }
+    }
     const title = sections.find(item => item.heading)?.heading || "ARTICLE";
     const category = $("news-category").value;
     const categoryLabel = newsCategoryOptions.find((item) => item.value === category)?.label || category.toUpperCase();
     return {
       title, category, categoryLabel, date,
+      publishAt,
       leads, sections, images,
       // 旧形式の互換性も維持
       lead: leads[0] || "",
@@ -557,7 +573,7 @@ function buildPayload() {
       imagePositionY: images[0]?.positionY || "center",
       textPosition: $("news-text-position").value,
       bodyPosition: $("news-body-position").value,
-      status, updatedAt: serverTimestamp()
+      status: newsStatus, updatedAt: serverTimestamp()
     };
   }
   if (activeTab === "blogs") {
@@ -566,7 +582,7 @@ function buildPayload() {
     const body = $("blog-body").value.trim();
     const image = $("blog-image").value.trim();
     if (!title || !date || !body) throw new Error("記事タイトル・公開日・本文を入力してください。");
-    if (image && !/^https?:\/\//i.test(image)) throw new Error("画像URLは https:// または http:// から入力してください。");
+    if (image && !/^https?:\\/\\//i.test(image)) throw new Error("画像URLは https:// または http:// から入力してください。");
     const category = $("blog-category").value;
     const categoryLabels = { team: "TEAM", member: "MEMBER", event: "EVENT", activity: "ACTIVITY", update: "UPDATE" };
     return {

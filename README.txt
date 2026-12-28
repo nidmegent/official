@@ -1,29 +1,30 @@
-Nidmegent BLOG CMS 更新ファイル
+Nidmegent NEWS 予約公開機能
 
-【追加・変更内容】
-- admin-tool.html に「Blog Articles」タブを追加
-- admin.js に blogs コレクションの追加・編集・削除処理を追加
-- Blog記事のタイトル、カテゴリー、公開日、サムネイルURL、概要、本文を管理可能
-- 公開状態が「公開」の記事だけ blog.html に自動表示
-- 記事カードから blog/article.html?id=FirestoreドキュメントID を開く
-- blog/article.html はFirestoreの記事データを読み込んで詳細を表示
+■ できること
+- admin-tool.html の News Articles から記事を事前登録
+- 「公開開始日時（予約公開）」に日時を設定
+- 指定日時より前はNEWS一覧と記事ページに表示しない
+- 指定日時になるとNEWS一覧に自動表示され、記事URLも閲覧可能
+- 予約日時を空欄にすれば従来どおり即時公開
+- 下書きは公開されません
 
-【設置】
-ZIP内のファイルをGitHub Pagesの同じ階層構成で配置してください。
-admin-tool.html / admin.js / admin.css / blog.html / blog.js / blog.css をルートへ。
-blog/article.html は blog フォルダ内へ配置してください。
+■ 設置
+ZIP内の以下ファイルをGitHub Pagesのルートへ上書きしてください。
+admin-tool.html / admin.js / news.html / news-firebase.js / news-article.html / news-article.js
 
-【Firestore】
-新しいコレクション「blogs」を使用します。
-管理者は作成・編集・削除可能、公開ページは読み取り可能にしてください。
-既存のFirestore Rulesに以下の考え方で blogs ルールを追加し、既存ルールを置き換えないでください。
+■ Firestore Rules
+firestore.rules-snippet.txt の match /news/{newsId} を、既存の match /databases/{database}/documents の中へ追加してください。
+既存の isAdmin() を利用します。既存の他コレクションのルールは削除しないでください。
+予約公開は指定時刻前の一般読み取りを拒否し、指定時刻到来後に閲覧を許可します。
 
-match /blogs/{blogId} {
-  allow read: if resource.data.status == "published" || isAdmin();
-  allow create, update, delete: if isAdmin();
-}
+■ Firestore Index
+firestore.indexes.json に予約公開用インデックスを記載しています。
+Firebase ConsoleのFirestore Indexesから同じ複合インデックス（news / status ASC / publishAt ASC）を作成してください。
+インデックスが作成されるまで、予約公開記事の一覧取得が失敗する場合があります。
 
-※上記は既存のadmins/{uid}管理者判定を利用する例です。現在のRulesの構成に合わせて統合してください。
-※既存の blog/001.html などの静的記事はそのまま残ります。今回から管理ツールで新規作成した記事はFirestoreのblogsで管理されます。
-※Firestoreに旧静的記事を移行する場合は、記事ごとに管理ツールから再登録してください。
-\nカテゴリー：TEAM / MEMBER / EVENT / ACTIVITY / UPDATE に対応しています。\n
+■ データ仕様
+publishAt: Firestore Timestamp
+status: draft / published / scheduled
+date: NEWSカードに表示する公開日（既存仕様を維持）
+予約日時が未来で、管理画面の公開状態が「公開」の場合は status=scheduled で保存されます。
+指定日時が到来した後も status=scheduled のままで問題ありません。公開側が時刻を判定して表示します。

@@ -1,0 +1,10 @@
+// newsルールを既存の match /databases/{database}/documents 内に追加。
+// isAdmin() は既存の管理者判定関数を利用します。
+match /news/{newsId} {
+  allow read: if isAdmin()
+    || resource.data.status == "published"
+    || (resource.data.status == "scheduled"
+        && resource.data.publishAt is timestamp
+        && resource.data.publishAt <= request.time);
+  allow create, update, delete: if isAdmin();
+}
