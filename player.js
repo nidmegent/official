@@ -361,20 +361,6 @@ if (!player) {
     };
     renderResults(player.results || []);
 
-    // Firestoreで管理されているResultがあれば、既存のローカル表示を置き換える
-    import("./firebase-config.js").then(async ({ db }) => {
-        const { collection, getDocs, query, where, orderBy } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
-        const resultQuery = query(
-            collection(db, "playerResults"),
-            where("playerId", "==", playerId),
-            where("status", "==", "published"),
-            orderBy("displayOrder", "asc")
-        );
-        const snapshot = await getDocs(resultQuery);
-        if (!snapshot.empty) {
-            // 既存のplayer.js内データは残し、管理画面で追加したResultを後ろに追加
-            const managedResults = snapshot.docs.map(item => item.data());
-            renderResults([...(player.results || []), ...managedResults]);
-        }
-    }).catch(error => console.error("Player Result Firestore load failed:", error));
+    // Firestoreの選手情報・Resultは player-firebase.js が優先して反映します。
+
 }

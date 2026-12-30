@@ -45,8 +45,9 @@ function makeNewsCard(item) {
   const date = normalizeDate(item.date);
   const category = item.category || "announcement";
   const categoryLabel = item.categoryLabel || categoryLabels[category] || category.toUpperCase();
+  const href = item.legacyPath || `news-article.html?id=${encodeURIComponent(item.id)}`;
   return `<article class="news-card news-card--managed" data-category="${escapeHTML(category)}">
-    <a href="news-article.html?id=${encodeURIComponent(item.id)}" class="news-card__link">
+    <a href="${escapeHTML(href)}" class="news-card__link">
       <div class="news-card__image">${image}</div>
       <div class="news-card__body">
         <div class="news-card__meta"><time datetime="${escapeHTML(date)}">${escapeHTML(date.replaceAll("-", "."))}</time><span>${escapeHTML(categoryLabel)}</span></div>

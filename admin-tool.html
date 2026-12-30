@@ -50,6 +50,7 @@
           <button class="tab" data-tab="news" type="button"><i class="ri-newspaper-line"></i> News Articles</button>
           <button class="tab" data-tab="blogs" type="button"><i class="ri-book-open-line"></i> Blog Articles</button>
           <button class="tab" data-tab="playerResults" type="button"><i class="ri-medal-line"></i> Player Results</button>
+          <button class="tab" data-tab="players" type="button"><i class="ri-team-line"></i> Players</button>
         </nav>
 
         <div class="manager-layout">
@@ -161,6 +162,30 @@
                 <p class="muted small-note">本文は空行ごとに段落として表示されます。URLはHTTPS画像URLを推奨します。</p>
               </div>
 
+              <div id="players-fields" class="field-group" hidden>
+                <p class="muted small-note">PLAYERS一覧とプロフィールページに表示するメンバー情報を管理します。</p>
+                <div class="field-grid">
+                  <label>選手ID（URL用・英数字）<input id="player-key" maxlength="40" pattern="[A-Za-z0-9_-]+" placeholder="例：newplayer"></label>
+                  <label>表示名<input id="player-name" maxlength="80" required placeholder="例：New Player"></label>
+                </div>
+                <div class="field-grid">
+                  <label>所属・ロール<input id="player-role" maxlength="100" placeholder="例：CREATOR / VALORANT"></label>
+                  <label>一覧カテゴリー<select id="player-category"><option value="creator">CREATOR</option><option value="streamer">STREAMER</option><option value="valorant">VALORANT</option><option value="apex">APEX</option></select></label>
+                </div>
+                <div class="field-grid">
+                  <label>加入日<input id="player-joined" maxlength="30" placeholder="例：2026.12"></label>
+                  <label>誕生日<input id="player-birthday" maxlength="30" placeholder="例：12/28"></label>
+                </div>
+                <label>プロフィール画像URL<input id="player-image" type="text" placeholder="player/name.png または https://..."></label>
+                <label>紹介文<textarea id="player-description" rows="3" placeholder="プロフィール紹介"></textarea></label>
+                <div class="field-grid">
+                  <label>X URL<input id="player-x" type="url" placeholder="https://x.com/..."></label>
+                  <label>YouTube URL<input id="player-youtube" type="url" placeholder="https://youtube.com/..."></label>
+                  <label>Twitch URL<input id="player-twitch" type="url" placeholder="https://twitch.tv/..."></label>
+                  <label>表示順<input id="player-order" type="number" step="1" value="1"></label>
+                </div>
+              </div>
+
               <div id="playerResults-fields" class="field-group" hidden>
                 <label>メンバー<select id="result-player" required>
                   <option value="">メンバーを選択</option>
@@ -191,7 +216,7 @@
           </section>
 
           <section class="records-panel">
-            <div class="records-heading"><div><p class="eyebrow">REGISTERED DATA</p><h2 id="records-title">イベント一覧</h2></div><button id="refresh-button" class="icon-button" type="button" aria-label="再読み込み"><i class="ri-refresh-line"></i></button></div>
+            <div class="records-heading"><div><p class="eyebrow">REGISTERED DATA</p><h2 id="records-title">イベント一覧</h2></div><div class="records-tools"><button id="import-legacy-button" class="button button-ghost" type="button"><i class="ri-database-2-line"></i> 既存データを取り込む</button><button id="refresh-button" class="icon-button" type="button" aria-label="再読み込み"><i class="ri-refresh-line"></i></button></div></div>
             <div id="achievement-category-filters" class="achievement-filters" hidden aria-label="活動実績の絞り込み">
               <div class="category-filters" aria-label="カテゴリーで絞り込み">
                 <button class="category-filter active" type="button" data-category-filter="all">すべて</button>

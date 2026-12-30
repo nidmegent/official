@@ -123,7 +123,4 @@ footer{display:flex;justify-content:space-between;padding:22px 0;border-top:1px 
   line-height:1.5;
   overflow-wrap:anywhere;
 }
-
-/* BLOG CMS */
-#blogs-fields textarea { min-height: 110px; }
-#blogs-fields #blog-body { min-height: 320px; line-height: 1.8; }
+.records-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.records-tools .button{white-space:nowrap}

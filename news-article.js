@@ -29,12 +29,12 @@ function setNavigation(items, currentId) {
   const next = index > 0 ? items[index - 1] : null;
   if (previous) {
     const el = $("previousArticle");
-    el.href = `news-article.html?id=${encodeURIComponent(previous.id)}`;
+    el.href = previous.legacyPath || `news-article.html?id=${encodeURIComponent(previous.id)}`;
     el.hidden = false;
   }
   if (next) {
     const el = $("nextArticle");
-    el.href = `news-article.html?id=${encodeURIComponent(next.id)}`;
+    el.href = next.legacyPath || `news-article.html?id=${encodeURIComponent(next.id)}`;
     el.hidden = false;
   }
 }

@@ -3,7 +3,7 @@ import {
   onAuthStateChanged, signInWithEmailAndPassword, signOut
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
-  collection, getDocs, addDoc, updateDoc, deleteDoc, doc,
+  collection, getDocs, addDoc, updateDoc, deleteDoc, doc, setDoc, getDoc, where,
   serverTimestamp, Timestamp, query, orderBy
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
@@ -15,7 +15,8 @@ const COLLECTIONS = {
   achievements: "achievements",
   news: "news",
   blogs: "blogs",
-  playerResults: "playerResults"
+  playerResults: "playerResults",
+  players: "players"
 };
 const LABELS = {
   events: "参加・出場イベント一覧",
@@ -24,7 +25,8 @@ const LABELS = {
   achievements: "活動実績一覧",
   news: "ニュース記事一覧",
   blogs: "BLOG記事一覧",
-  playerResults: "メンバーResult一覧"
+  playerResults: "メンバーResult一覧",
+  players: "PLAYERS一覧"
 };
 let activeTab = "hostedEvents";
 let records = [];
@@ -71,7 +73,8 @@ function showTab(tab) {
     achievements: $("achievement-fields"),
     news: $("news-fields"),
     blogs: $("blogs-fields"),
-    playerResults: $("playerResults-fields")
+    playerResults: $("playerResults-fields"),
+    players: $("players-fields")
   };
   Object.entries(fieldGroups).forEach(([key, group]) => {
     const isActive = key === tab;
@@ -82,7 +85,7 @@ function showTab(tab) {
     });
   });
   $("form-eyebrow").textContent = `${tab.toUpperCase()} MANAGEMENT`;
-  const formNames = { events: "参加・出場イベント", hostedEvents: "主催イベント", birthdays: "誕生日", achievements: "活動実績", news: "ニュース記事", blogs: "BLOG記事", playerResults: "メンバーResult" };
+  const formNames = { events: "参加・出場イベント", hostedEvents: "主催イベント", birthdays: "誕生日", achievements: "活動実績", news: "ニュース記事", blogs: "BLOG記事", playerResults: "メンバーResult", players: "PLAYERS" };
   $("form-title").textContent = `${formNames[tab]}を登録`;
   $("records-title").textContent = LABELS[tab];
   $("achievement-category-filters").hidden = tab !== "achievements";
@@ -94,6 +97,7 @@ function showTab(tab) {
     updateAchievementFilters();
   }
   resetForm();
+  if (tab === "playerResults") refreshPlayerSelect();
   loadRecords();
 }
 
@@ -103,6 +107,7 @@ function resetForm() {
   $("record-status").value = "published";
   $("birthday-active").checked = true;
   $("birthday-order").value = "1";
+  if ($("news-publish-at")) $("news-publish-at").value = "";
   if ($("news-image-x")) $("news-image-x").value = "center";
   if ($("news-image-y")) $("news-image-y").value = "center";
   if ($("news-text-position")) $("news-text-position").value = "left";
@@ -117,6 +122,7 @@ function resetForm() {
     updateNewsPreview();
   }
   $("achievement-order").value = "1";
+  if ($("player-order")) $("player-order").value = "1";
   $("cancel-edit").hidden = true;
   $("save-label").textContent = "登録する";
   setMessage("form-message", "");
@@ -137,10 +143,13 @@ function formatRecord(record) {
     };
   }
   if (activeTab === "news") {
-    return { title: record.title || "ARTICLE", meta: [record.date, record.categoryLabel || record.category].filter(Boolean) };
+    return { title: record.title || "ARTICLE", meta: [record.date, record.categoryLabel || record.category, record.status === "scheduled" && record.publishAt?.toDate ? `予約公開：${record.publishAt.toDate().toLocaleString("ja-JP")}` : record.status === "scheduled" ? "予約公開" : ""].filter(Boolean) };
   }
   if (activeTab === "blogs") {
     return { title: record.title || "タイトル未設定", meta: [record.date, record.categoryLabel || record.category, record.summary].filter(Boolean) };
+  }
+  if (activeTab === "players") {
+    return { title: record.name || record.id, meta: [record.role, record.category?.toUpperCase(), record.joined ? `加入 ${record.joined}` : "", record.birthday ? `誕生日 ${record.birthday}` : ""].filter(Boolean) };
   }
   if (activeTab === "playerResults") {
     const playerLabels = { m1yun:"M1yuN", hati:"hati", yuiri:"Minato Yuiri", kanzaki:"Kanzaki Ayaka", nade:"Nade", denden:"Denden", hakuanoru:"HakuaNoru", keto:"keto", hanannnnt:"Hanannnnt", yamakazenagi:"Yamakaze Nagi", muraneko:"muraneko", liesan:"Liesan", rainaq:"Rainaq", ruru:"ru²", yuugetu:"YorunoYuugetu" };
@@ -204,6 +213,19 @@ function updateNewsCategoryFilters() {
   filter.value = newsCategoryOptions.some((item) => item.value === selected) ? selected : "all";
   activeNewsCategory = filter.value;
 }
+async function refreshPlayerSelect() {
+  const select = $("result-player"); if (!select) return;
+  try {
+    const snap = await getDocs(query(collection(db, "players"), where("status", "==", "published")));
+    const current = select.value;
+    const entries = snap.docs.map(d => ({ id:d.id, name:d.data().name || d.id })).sort((a,b)=>a.name.localeCompare(b.name,"ja"));
+    const known = new Map(entries.map(x=>[x.id,x.name]));
+    Object.entries(PLAYER_LABELS).forEach(([id,name])=>{if(!known.has(id))known.set(id,name);});
+    select.innerHTML = '<option value="">メンバーを選択</option>' + [...known].map(([id,name])=>`<option value="${escapeHTML(id)}">${escapeHTML(name)}</option>`).join("");
+    if (known.has(current)) select.value=current;
+  } catch(e) { console.error("Player selector load failed:",e); }
+}
+
 function updatePlayerFilters() {
   const select = $("player-record-member");
   const selected = activeResultPlayer;
@@ -357,7 +379,7 @@ function renderRecords() {
   }
   list.innerHTML = visibleRecords.map((record) => {
     const view = formatRecord(record);
-    const status = record.status === "published"
+    const status = record.status === "published" || activeTab === "players"
       ? '<span class="pill red">公開</span>'
       : '<span class="pill draft">下書き</span>';
     const newsImage = activeTab === "news"
@@ -410,6 +432,7 @@ async function loadRecords() {
         return da - db;
       }
       if (activeTab === "news" || activeTab === "blogs") return String(b.date || "").localeCompare(String(a.date || ""));
+      if (activeTab === "players") return Number(a.displayOrder || 0) - Number(b.displayOrder || 0);
       return Number(a.displayOrder || 0) - Number(b.displayOrder || 0);
     });
     renderRecords();
@@ -444,6 +467,7 @@ function editRecord(id) {
     $("news-title").value = record.title || "";
     $("news-category").value = record.category || "announcement";
     $("news-date").value = record.date || "";
+    $("news-publish-at").value = record.publishAt?.toDate ? dateToInput(record.publishAt) : "";
     $("news-leads-list").replaceChildren();
     $("news-sections-list").replaceChildren();
     $("news-images-list").replaceChildren();
@@ -464,6 +488,19 @@ function editRecord(id) {
     $("blog-image").value = record.image || "";
     $("blog-summary").value = record.summary || "";
     $("blog-body").value = record.body || "";
+  } else if (activeTab === "players") {
+    $("player-key").value = record.id || "";
+    $("player-name").value = record.name || "";
+    $("player-role").value = record.role || "";
+    $("player-category").value = record.category || "creator";
+    $("player-joined").value = record.joined || "";
+    $("player-birthday").value = record.birthday || "";
+    $("player-image").value = record.image || "";
+    $("player-description").value = record.description || "";
+    $("player-x").value = record.x || "";
+    $("player-youtube").value = record.youtube || "";
+    $("player-twitch").value = record.twitch || "";
+    $("player-order").value = Number(record.displayOrder ?? 1);
   } else if (activeTab === "playerResults") {
     $("result-player").value = record.playerId || "";
     $("result-type").value = record.type || "";
@@ -537,17 +574,31 @@ function buildPayload() {
   }
   if (activeTab === "news") {
     const date = $("news-date").value;
+    const publishAtInput = $("news-publish-at").value;
     const leads = [];
     const sections = collectSectionItems();
     const images = collectImageItems();
     if (!date || (!sections.length && !images.length)) {
       throw new Error("公開日と記事本文または画像を1つ以上入力してください。");
     }
+    let publishAt = null;
+    let newsStatus = status;
+    if (publishAtInput) {
+      const publishDate = new Date(publishAtInput);
+      if (Number.isNaN(publishDate.getTime())) throw new Error("予約公開日時が正しくありません。");
+      publishAt = Timestamp.fromDate(publishDate);
+      if (publishDate.getTime() > Date.now() && status === "published") {
+        newsStatus = "scheduled";
+      } else if (publishDate.getTime() <= Date.now() && status === "scheduled") {
+        newsStatus = "published";
+      }
+    }
     const title = sections.find(item => item.heading)?.heading || "ARTICLE";
     const category = $("news-category").value;
     const categoryLabel = newsCategoryOptions.find((item) => item.value === category)?.label || category.toUpperCase();
     return {
       title, category, categoryLabel, date,
+      publishAt,
       leads, sections, images,
       // 旧形式の互換性も維持
       lead: leads[0] || "",
@@ -557,7 +608,7 @@ function buildPayload() {
       imagePositionY: images[0]?.positionY || "center",
       textPosition: $("news-text-position").value,
       bodyPosition: $("news-body-position").value,
-      status, updatedAt: serverTimestamp()
+      status: newsStatus, updatedAt: serverTimestamp()
     };
   }
   if (activeTab === "blogs") {
@@ -566,7 +617,7 @@ function buildPayload() {
     const body = $("blog-body").value.trim();
     const image = $("blog-image").value.trim();
     if (!title || !date || !body) throw new Error("記事タイトル・公開日・本文を入力してください。");
-    if (image && !(image.startsWith("https://") || image.startsWith("http://"))) throw new Error("画像URLは https:// または http:// から入力してください。");
+    if (image && !/^https?:\\/\\//i.test(image)) throw new Error("画像URLは https:// または http:// から入力してください。");
     const category = $("blog-category").value;
     const categoryLabels = { team: "TEAM", member: "MEMBER", event: "EVENT", activity: "ACTIVITY", update: "UPDATE" };
     return {
@@ -574,6 +625,15 @@ function buildPayload() {
       date, image, summary: $("blog-summary").value.trim(), body,
       status, updatedAt: serverTimestamp()
     };
+  }
+  if (activeTab === "players") {
+    const key = $("player-key").value.trim();
+    const name = $("player-name").value.trim();
+    if (!key || !/^[A-Za-z0-9_-]+$/.test(key)) throw new Error("選手IDは英数字・ハイフン・アンダースコアで入力してください。");
+    if (!name) throw new Error("表示名を入力してください。");
+    const image = $("player-image").value.trim();
+    if (image && !image.startsWith("https://") && !image.startsWith("http://") && !/^[A-Za-z0-9_./-]+$/.test(image)) throw new Error("画像URLまたは画像パスを確認してください。");
+    return { id:key, name, role:$("player-role").value.trim(), category:$("player-category").value, joined:$("player-joined").value.trim(), birthday:$("player-birthday").value.trim(), image, description:$("player-description").value.trim(), x:$("player-x").value.trim() || "#", youtube:$("player-youtube").value.trim() || "#", twitch:$("player-twitch").value.trim() || "#", displayOrder:Number($("player-order").value || 1), status, updatedAt:serverTimestamp() };
   }
   if (activeTab === "playerResults") {
     const playerId = $("result-player").value;
@@ -598,6 +658,35 @@ function buildPayload() {
   };
 }
 
+async function importLegacyContent() {
+  if (!currentUser) return;
+  const button = $("import-legacy-button");
+  if (!confirm("既存のNEWS・BLOG・PLAYERS・Player ResultをFirestoreへ取り込みます。既存記事・画像ファイルは削除されません。続行しますか？")) return;
+  button.disabled = true;
+  const old = button.innerHTML; button.textContent = "取り込み中...";
+  try {
+    const response = await fetch("legacy-content-seed.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("legacy-content-seed.jsonを読み込めませんでした。");
+    const seed = await response.json();
+    const groups = [["news", seed.news || []], ["blogs", seed.blogs || []], ["players", seed.players || []], ["playerResults", seed.playerResults || []]];
+    let added = 0, skipped = 0;
+    for (const [collectionName, items] of groups) {
+      for (const item of items) {
+        const key = item.data.legacyKey;
+        const already = await getDocs(query(collection(db, collectionName), where("legacyKey", "==", key)));
+        if (!already.empty) { skipped++; continue; }
+        await setDoc(doc(db, collectionName, item.id), { ...item.data, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }, { merge: false });
+        added++;
+      }
+    }
+    setMessage("form-message", `既存データを取り込みました（新規 ${added}件 / 重複スキップ ${skipped}件）。`, "success");
+    await loadRecords();
+  } catch (error) {
+    console.error(error);
+    setMessage("form-message", error.message || "取り込みに失敗しました。Firestoreルールを確認してください。", "error");
+  } finally { button.disabled = false; button.innerHTML = old; }
+}
+
 $("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   setMessage("login-message", "ログイン中...");
@@ -612,6 +701,7 @@ $("login-form").addEventListener("submit", async (event) => {
 $("logout-button").addEventListener("click", () => signOut(auth));
 $("cancel-edit").addEventListener("click", resetForm);
 $("refresh-button").addEventListener("click", loadRecords);
+$("import-legacy-button").addEventListener("click", importLegacyContent);
 document.querySelectorAll(".tab").forEach((button) =>
   button.addEventListener("click", () => showTab(button.dataset.tab))
 );
@@ -644,7 +734,13 @@ $("content-form").addEventListener("submit", async (event) => {
   try {
     const payload = buildPayload();
     const id = $("record-id").value;
-    if (id) {
+    if (activeTab === "players") {
+      const playerId = payload.id; delete payload.id;
+      const existingId = id || playerId;
+      if (id && id !== playerId) { await deleteDoc(doc(db, "players", id)); }
+      await setDoc(doc(db, "players", playerId), payload, { merge: true });
+      setMessage("form-message", "選手情報を保存しました。", "success");
+    } else if (id) {
       await updateDoc(doc(db, COLLECTIONS[activeTab], id), payload);
       setMessage("form-message", "変更を保存しました。", "success");
     } else {
