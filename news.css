@@ -1485,3 +1485,62 @@ NEWS FILTER ANIMATION
   .player-card, .news-card { min-width: 0; }
   .player-card { -webkit-tap-highlight-color: transparent; }
 }
+
+
+/* FILTER BUTTON REFRESH — squared corners on desktop and mobile */
+.news-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+.news-filter__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid #d7d7d7;
+    border-radius: 4px;
+    background: #fff;
+    color: #777;
+    letter-spacing: .12em;
+    line-height: 1.2;
+    cursor: pointer;
+}
+.news-filter__btn::after { display: none; }
+.news-filter__btn:hover, .news-filter__btn.active {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+}
+@media (max-width: 768px) {
+    .news-filter { gap: 8px; margin-bottom: 36px; padding-bottom: 16px; }
+    .news-filter__btn { min-height: 38px; padding: 8px 12px; font-size: .72rem; border-radius: 4px; }
+}
+
+
+/* NEWS MOBILE MENU — ensure button stays above page layers and receives taps */
+.nd-header { z-index: 2000; }
+.nd-header__inner { position: relative; }
+.nd-menu {
+    position: relative;
+    z-index: 2002;
+    display: none;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 11px;
+    border: 1px solid rgba(255,255,255,.28);
+    background: #111;
+    color: #fff;
+    touch-action: manipulation;
+    pointer-events: auto;
+    cursor: pointer;
+}
+.nd-nav { z-index: 2001; }
+@media (max-width: 900px) { .nd-menu { display: flex !important; } }

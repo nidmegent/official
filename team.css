@@ -1029,3 +1029,34 @@ END OF KYOTO CINEMATIC — PLAYERS
   .player-card, .news-card { min-width: 0; }
   .player-card { -webkit-tap-highlight-color: transparent; }
 }
+
+
+/* FILTER BUTTON REFRESH — squared corners on desktop and mobile */
+.player-filter {
+    flex-wrap: wrap;
+    row-gap: 12px;
+}
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid #d7d7d7;
+    border-radius: 4px;
+    background: #fff;
+    color: #777;
+    letter-spacing: .12em;
+    line-height: 1.2;
+    cursor: pointer;
+}
+.filter-btn::after { display: none; }
+.filter-btn:hover, .filter-btn.active {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+}
+@media (max-width: 768px) {
+    .player-filter { gap: 8px; margin-bottom: 36px; padding-bottom: 16px; }
+    .filter-btn { min-height: 38px; padding: 8px 12px; font-size: .72rem; border-radius: 4px; }
+}
