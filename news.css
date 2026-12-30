@@ -1478,3 +1478,10 @@ NEWS FILTER ANIMATION
     position:relative;
 
 }
+
+
+@media (max-width: 768px) {
+  .player-filter, .news-filter { position: relative; z-index: 5; }
+  .player-card, .news-card { min-width: 0; }
+  .player-card { -webkit-tap-highlight-color: transparent; }
+}

@@ -336,21 +336,36 @@ NEWS SCRIPT
 
 <script>
 (() => {
-  const menu = document.querySelector(".nd-menu");
-  const nav = document.querySelector(".nd-nav");
-  if (menu && nav) {
-    menu.addEventListener("click", () => {
-      const open = menu.classList.toggle("is-open");
-      nav.classList.toggle("is-open", open);
-      menu.setAttribute("aria-expanded", String(open));
-      menu.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
-    });
-    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      menu.classList.remove("is-open");
-      nav.classList.remove("is-open");
-      menu.setAttribute("aria-expanded", "false");
-    }));
-  }
+  const closeMenu = () => {
+    const menu = document.querySelector('.nd-menu');
+    const nav = document.querySelector('.nd-nav');
+    if (!menu || !nav) return;
+    menu.classList.remove('is-open');
+    nav.classList.remove('is-open');
+    menu.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-label', 'メニューを開く');
+  };
+  document.addEventListener('click', (event) => {
+    const menu = event.target.closest('.nd-menu');
+    const nav = document.querySelector('.nd-nav');
+    const toggle = document.querySelector('.nd-menu');
+    if (menu && nav) {
+      event.preventDefault();
+      const open = !nav.classList.contains('is-open');
+      nav.classList.toggle('is-open', open);
+      menu.classList.toggle('is-open', open);
+      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      return;
+    }
+    if (nav && nav.classList.contains('is-open')) {
+      if (event.target.closest('.nd-nav a')) closeMenu();
+      else if (!event.target.closest('.nd-nav')) closeMenu();
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
 })();
 </script>
 

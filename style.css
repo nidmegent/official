@@ -2532,3 +2532,98 @@ The uploaded stylesheet did not contain header/logo/navigation rules.
         font-size: 0.68rem;
     }
 }
+
+
+/*==================================================
+NIDMEGENT HOME - MOBILE LAYOUT REBUILD
+Preserves the existing hero artwork and desktop composition.
+==================================================*/
+@media (max-width: 768px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+  body { min-width: 0; }
+  .hero {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #101010;
+  }
+  .hero__picture {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+  .hero__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    object-fit: contain;
+    object-position: center top;
+  }
+  .hero__video { width: 100%; height: auto; max-height: none; object-fit: cover; }
+  .hero__container { width: min(100% - 32px, 560px); margin-inline: auto; padding: 0; }
+  .hero__content { width: 100%; max-width: 100%; padding: 0; }
+  .hero__title { max-width: 100%; font-size: clamp(2.5rem, 12vw, 5rem); line-height: .96; overflow-wrap: anywhere; }
+  .hero__subtitle { max-width: 100%; font-size: clamp(1rem, 4vw, 1.35rem); line-height: 1.45; }
+  .hero__description { max-width: 100%; font-size: .9rem; line-height: 1.7; }
+  .hero__buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero__buttons > * { max-width: 100%; }
+  .hero__bottom { position: relative; inset: auto; display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 24px; }
+  .hero__grid, .hero__noise { pointer-events: none; }
+  .header > .container { width: min(100% - 32px, 560px); }
+  .footer .container { width: min(100% - 32px, 560px); }
+  .footer__top { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  .footer__menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .footer__menu > div { min-width: 0; }
+  .footer__bottom { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 420px) {
+  .hero__title { font-size: clamp(2.2rem, 11.5vw, 3.4rem); }
+  .hero__buttons { flex-direction: column; align-items: stretch; }
+  .hero__buttons > * { width: 100%; }
+  .footer__menu { grid-template-columns: 1fr 1fr; column-gap: 14px; }
+}
+
+/* Responsive filter controls: wrapped pills instead of tiny horizontal targets. */
+@media (max-width: 768px) {
+  .player-filter, .news-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    overflow: visible;
+    border: 0;
+    padding: 0;
+    margin: 0 0 34px;
+  }
+  .filter-btn, .news-filter__btn {
+    min-height: 40px;
+    padding: 10px 14px;
+    border: 1px solid #dedede;
+    border-radius: 999px;
+    background: #fff;
+    color: #777;
+    font-size: .7rem;
+    line-height: 1.2;
+    letter-spacing: .08em;
+    white-space: nowrap;
+    touch-action: manipulation;
+  }
+  .filter-btn::after, .news-filter__btn::after { display: none; }
+  .filter-btn.active, .news-filter__btn.active {
+    color: #fff;
+    background: #e6002f;
+    border-color: #e6002f;
+  }
+  .filter-btn:focus-visible, .news-filter__btn:focus-visible {
+    outline: 3px solid rgba(230,0,47,.25);
+    outline-offset: 2px;
+  }
+}
