@@ -1060,3 +1060,22 @@ END OF KYOTO CINEMATIC — PLAYERS
     .player-filter { gap: 8px; margin-bottom: 36px; padding-bottom: 16px; }
     .filter-btn { min-height: 38px; padding: 8px 12px; font-size: .72rem; border-radius: 4px; }
 }
+
+
+/* Active category/filter contrast: keep labels readable on selected backgrounds */
+.kyoto-players .filter-btn.active,
+.player-filter .filter-btn.active,
+.news-filter__btn.active {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+
+/* Selected filter contrast fix: keep labels readable on active backgrounds (desktop/mobile). */
+.filter-btn.active,
+.player-filter .filter-btn.active,
+.news-filter__btn.active,
+.kyoto-players .filter-btn.active {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}

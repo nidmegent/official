@@ -245,6 +245,58 @@ function addNewsCategory() {
   setMessage("form-message", `カテゴリー「${label}」を追加しました。記事を保存すると利用できます。`, "success");
 }
 
+
+const defaultPlayerCategories = [
+  { value: "creator", label: "CREATOR" },
+  { value: "streamer", label: "STREAMER" },
+  { value: "valorant", label: "VALORANT" },
+  { value: "apex", label: "APEX" }
+];
+let playerCategoryOptions = [...defaultPlayerCategories];
+
+function playerCategorySlug(label) {
+  const value = label.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return value || `division-${Date.now()}`;
+}
+
+function renderPlayerCategoryOptions(selected = $("player-category")?.value) {
+  const select = $("player-category");
+  if (!select) return;
+  select.innerHTML = playerCategoryOptions.map(item => `<option value="${escapeHTML(item.value)}">${escapeHTML(item.label)}</option>`).join("");
+  if (playerCategoryOptions.some(item => item.value === selected)) select.value = selected;
+}
+
+async function loadPlayerCategories() {
+  const snapshot = await getDocs(collection(db, "playerCategories"));
+  playerCategoryOptions = [...defaultPlayerCategories];
+  snapshot.forEach(item => {
+    const data = item.data();
+    const value = data.value || item.id;
+    const label = data.label || value.toUpperCase();
+    if (!playerCategoryOptions.some(option => option.value === value)) playerCategoryOptions.push({ value, label });
+  });
+  renderPlayerCategoryOptions();
+}
+
+async function addPlayerCategory() {
+  const label = $("player-new-category").value.trim();
+  if (!label) return setMessage("form-message", "部門名を入力してください。", "error");
+  const value = playerCategorySlug(label);
+  if (playerCategoryOptions.some(item => item.value === value || item.label.toLowerCase() === label.toLowerCase())) {
+    return setMessage("form-message", "同じ部門は登録済みです。", "error");
+  }
+  try {
+    await setDoc(doc(db, "playerCategories", value), { value, label: label.toUpperCase(), createdAt: serverTimestamp() });
+    playerCategoryOptions.push({ value, label: label.toUpperCase() });
+    renderPlayerCategoryOptions(value);
+    $("player-new-category").value = "";
+    setMessage("form-message", `部門「${label.toUpperCase()}」を登録しました。`, "success");
+  } catch (error) {
+    console.error(error);
+    setMessage("form-message", "部門の登録に失敗しました。Firestore Rulesを確認してください。", "error");
+  }
+}
+
 function addLeadEditor(value = "") {
   const wrap = document.createElement("div");
   wrap.className = "repeatable-card";
@@ -492,6 +544,7 @@ function editRecord(id) {
     $("player-key").value = record.id || "";
     $("player-name").value = record.name || "";
     $("player-role").value = record.role || "";
+    renderPlayerCategoryOptions(record.category || "creator");
     $("player-category").value = record.category || "creator";
     $("player-joined").value = record.joined || "";
     $("player-birthday").value = record.birthday || "";
@@ -541,16 +594,20 @@ function buildPayload() {
     const prefix = activeTab === "hostedEvents" ? "hostedEvent" : "event";
     const title = $(`${prefix}-title`).value.trim();
     const dateValue = $(`${prefix}-date`).value;
-    if (!title || !dateValue) throw new Error("イベント名と開催日時を入力してください。");
-    const date = new Date(dateValue);
-    if (Number.isNaN(date.getTime())) throw new Error("開催日時が正しくありません。");
+    if (!title) throw new Error("イベント名を入力してください。");
+    // 主催イベントは開催日時未定でも登録可能。参加・出場イベントは従来どおり必須。
+    if (activeTab === "events" && !dateValue) {
+      throw new Error("開催日時を入力してください。");
+    }
+    const date = dateValue ? new Date(dateValue) : null;
+    if (dateValue && Number.isNaN(date.getTime())) throw new Error("開催日時が正しくありません。");
     const url = $(`${prefix}-url`).value.trim();
     if (url && !/^https?:\/\//i.test(url)) throw new Error("URLは https:// または http:// から入力してください。");
     return {
       title,
       division: $(`${prefix}-division`).value.trim(),
       category: $(`${prefix}-category`).value.trim(),
-      date: Timestamp.fromDate(date),
+      date: date ? Timestamp.fromDate(date) : null,
       description: $(`${prefix}-description`).value.trim(),
       url,
       status,
@@ -755,6 +812,7 @@ $("player-record-member").addEventListener("change", (event) => {
   renderRecords();
 });
 $("add-news-category").addEventListener("click", addNewsCategory);
+$("add-player-category")?.addEventListener("click", addPlayerCategory);
 
 $("add-news-section").addEventListener("click", () => addSectionEditor("", ""));
 $("add-news-image").addEventListener("click", () => addImageEditor());
@@ -797,6 +855,7 @@ onAuthStateChanged(auth, async (user) => {
   $("logout-button").hidden = !user;
   $("user-email").textContent = user?.email || "";
   if (user) {
+    try { await loadPlayerCategories(); } catch (error) { console.error("Player category load failed:", error); }
     showTab("hostedEvents");
   }
 });

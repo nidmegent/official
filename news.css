@@ -1544,3 +1544,22 @@ NEWS FILTER ANIMATION
 }
 .nd-nav { z-index: 2001; }
 @media (max-width: 900px) { .nd-menu { display: flex !important; } }
+
+
+/* Active category/filter contrast: keep labels readable on selected backgrounds */
+.kyoto-players .filter-btn.active,
+.player-filter .filter-btn.active,
+.news-filter__btn.active {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+
+/* Selected filter contrast fix: keep labels readable on active backgrounds (desktop/mobile). */
+.filter-btn.active,
+.player-filter .filter-btn.active,
+.news-filter__btn.active,
+.kyoto-players .filter-btn.active {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}

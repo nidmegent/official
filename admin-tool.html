@@ -66,7 +66,7 @@
                   <label>ゲーム・部門<input id="hostedEvent-division" placeholder="例：VALORANT"></label>
                   <label>イベント種別<input id="hostedEvent-category" placeholder="例：主催大会 / オンラインイベント"></label>
                 </div>
-                <label>開催日時<input id="hostedEvent-date" type="datetime-local" required></label>
+                <label>開催日時（任意・未定でも登録可）<input id="hostedEvent-date" type="datetime-local"></label>
                 <label>イベント概要<textarea id="hostedEvent-description" rows="3" placeholder="大会ルール、参加条件、開催内容など"></textarea></label>
                 <label>イベント特設ページURL<input id="hostedEvent-url" type="url" placeholder="https://..."></label>
               </div>
@@ -176,6 +176,11 @@
                   <label>加入日<input id="player-joined" maxlength="30" placeholder="例：2026.12"></label>
                   <label>誕生日<input id="player-birthday" maxlength="30" placeholder="例：12/28"></label>
                 </div>
+                <div class="category-create-row" style="margin:10px 0 16px;">
+                  <label>新しい部門を追加<input id="player-new-category" maxlength="40" placeholder="例：FORTNITE / OVERWATCH"></label>
+                  <button class="button button-ghost" id="add-player-category" type="button"><i class="ri-add-line"></i> 部門を登録</button>
+                </div>
+                <p class="muted small-note">登録した部門は一覧カテゴリーの選択肢に追加されます。</p>
                 <label>プロフィール画像URL<input id="player-image" type="text" placeholder="player/name.png または https://..."></label>
                 <label>紹介文<textarea id="player-description" rows="3" placeholder="プロフィール紹介"></textarea></label>
                 <div class="field-grid">
