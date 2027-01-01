@@ -658,6 +658,20 @@ function buildPayload() {
   };
 }
 
+async function checkLegacyPage(path) {
+  if (!path) return true;
+  const url = new URL(path, window.location.href);
+  let response = await fetch(url.href, { method: "HEAD", cache: "no-store" });
+  if (response.status === 405 || response.status === 501) {
+    response = await fetch(url.href, { method: "GET", cache: "no-store" });
+  }
+  // Only a definitive missing-page response is treated as deleted.
+  // Network/server errors abort the import instead of risking data deletion.
+  if (response.status === 404 || response.status === 410) return false;
+  if (!response.ok) throw new Error(`旧記事の存在確認に失敗しました (${response.status}): ${path}`);
+  return true;
+}
+
 async function importLegacyContent() {
   if (!currentUser) return;
   const button = $("import-legacy-button");
@@ -669,9 +683,29 @@ async function importLegacyContent() {
     if (!response.ok) throw new Error("legacy-content-seed.jsonを読み込めませんでした。");
     const seed = await response.json();
     const groups = [["news", seed.news || []], ["blogs", seed.blogs || []], ["players", seed.players || []], ["playerResults", seed.playerResults || []]];
-    let added = 0, skipped = 0;
+    let added = 0, skipped = 0, missingSkipped = 0, staleDeleted = 0;
+
+    // Clean up previously imported legacy BLOG records whose original HTML page
+    // has since been deleted from the deployed site.
+    const existingBlogs = await getDocs(collection(db, "blogs"));
+    for (const blogDoc of existingBlogs.docs) {
+      const blog = blogDoc.data();
+      if (blog.legacy === true && blog.legacyPath) {
+        const exists = await checkLegacyPage(blog.legacyPath);
+        if (!exists) {
+          await deleteDoc(doc(db, "blogs", blogDoc.id));
+          staleDeleted++;
+        }
+      }
+    }
+
     for (const [collectionName, items] of groups) {
       for (const item of items) {
+        // BLOG legacy entries are imported only while their original page exists.
+        if (collectionName === "blogs" && item.data.legacyPath) {
+          const exists = await checkLegacyPage(item.data.legacyPath);
+          if (!exists) { missingSkipped++; continue; }
+        }
         const key = item.data.legacyKey;
         const already = await getDocs(query(collection(db, collectionName), where("legacyKey", "==", key)));
         if (!already.empty) { skipped++; continue; }
@@ -679,7 +713,7 @@ async function importLegacyContent() {
         added++;
       }
     }
-    setMessage("form-message", `既存データを取り込みました（新規 ${added}件 / 重複スキップ ${skipped}件）。`, "success");
+    setMessage("form-message", `既存データを取り込みました（新規 ${added}件 / 重複スキップ ${skipped}件 / 削除済みBLOG除外 ${missingSkipped}件 / 既存の不要BLOG削除 ${staleDeleted}件）。`, "success");
     await loadRecords();
   } catch (error) {
     console.error(error);

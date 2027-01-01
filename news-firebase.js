@@ -37,6 +37,15 @@ function normalizeDate(value) {
   if (value instanceof Date) return value.toISOString().slice(0, 10);
   return String(value);
 }
+function normalizeLegacyPath(value) {
+  try {
+    const url = new URL(String(value || ""), window.location.href);
+    return decodeURIComponent(url.pathname).replace(/^\/+/, "").replace(/\/+/g, "/").toLowerCase();
+  } catch {
+    return String(value || "").split(/[?#]/, 1)[0].replace(/^\/+/, "").toLowerCase();
+  }
+}
+
 function makeNewsCard(item) {
   const imageData = getFirstImage(item);
   const image = imageData
@@ -75,7 +84,24 @@ async function loadManagedNews() {
     const items = [...byId.values()].sort((a, b) =>
       normalizeDate(b.date).localeCompare(normalizeDate(a.date))
     );
-    grid.querySelectorAll(".news-card--managed").forEach((card) => card.remove());
+
+    // Remove legacy static cards that are now represented by Firestore.
+    // The migrated document's legacyPath is the canonical link for the old article.
+    const legacyPaths = new Set(items
+      .map((item) => item.legacyPath)
+      .filter(Boolean)
+      .map((path) => normalizeLegacyPath(path)));
+    grid.querySelectorAll(":scope > .news-card").forEach((card) => {
+      if (card.classList.contains("news-card--managed")) {
+        card.remove();
+        return;
+      }
+      const link = card.querySelector("a[href]");
+      if (link && legacyPaths.has(normalizeLegacyPath(link.getAttribute("href")))) {
+        card.remove();
+      }
+    });
+
     if (items.length) grid.insertAdjacentHTML("afterbegin", items.map(makeNewsCard).join(""));
     document.dispatchEvent(new CustomEvent("managed-news-loaded", { detail: { count: items.length } }));
     console.info(`[Managed News] ${items.length}件を表示しました。`);
