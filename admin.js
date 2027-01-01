@@ -508,6 +508,9 @@ function editRecord(id) {
     $(`${prefix}-date`).value = dateToInput(record.date);
     $(`${prefix}-description`).value = record.description || "";
     $(`${prefix}-url`).value = record.url || "";
+    if (activeTab === "hostedEvents" && $("hostedEvent-image")) {
+      $("hostedEvent-image").value = record.image || "";
+    }
   } else if (activeTab === "birthdays") {
     $("birthday-name").value = record.name || "";
     $("birthday-date").value = record.birthday || "";
@@ -603,6 +606,8 @@ function buildPayload() {
     if (dateValue && Number.isNaN(date.getTime())) throw new Error("開催日時が正しくありません。");
     const url = $(`${prefix}-url`).value.trim();
     if (url && !/^https?:\/\//i.test(url)) throw new Error("URLは https:// または http:// から入力してください。");
+    const image = activeTab === "hostedEvents" ? $("hostedEvent-image").value.trim() : "";
+    if (image && !/^https?:\/\//i.test(image)) throw new Error("アイコン画像URLは https:// または http:// から入力してください。");
     return {
       title,
       division: $(`${prefix}-division`).value.trim(),
@@ -610,6 +615,7 @@ function buildPayload() {
       date: date ? Timestamp.fromDate(date) : null,
       description: $(`${prefix}-description`).value.trim(),
       url,
+      ...(activeTab === "hostedEvents" ? { image } : {}),
       status,
       updatedAt: serverTimestamp()
     };
@@ -690,7 +696,7 @@ function buildPayload() {
     if (!name) throw new Error("表示名を入力してください。");
     const image = $("player-image").value.trim();
     if (image && !image.startsWith("https://") && !image.startsWith("http://") && !/^[A-Za-z0-9_./-]+$/.test(image)) throw new Error("画像URLまたは画像パスを確認してください。");
-    return { id:key, name, role:$("player-role").value.trim(), category:$("player-category").value, joined:$("player-joined").value.trim(), birthday:$("player-birthday").value.trim(), image, description:$("player-description").value.trim(), x:$("player-x").value.trim() || "#", youtube:$("player-youtube").value.trim() || "#", twitch:$("player-twitch").value.trim() || "#", displayOrder:Number($("player-order").value || 1), status, updatedAt:serverTimestamp() };
+    return { id:key, name, role:$("player-role").value.trim(), category:$("player-category").value, joined:$("player-joined").value.trim(), birthday:$("player-birthday").value.trim(), image, description:$("player-description").value.trim(), x:$("player-x").value.trim(), youtube:$("player-youtube").value.trim(), twitch:$("player-twitch").value.trim(), displayOrder:Number($("player-order").value || 1), status, updatedAt:serverTimestamp() };
   }
   if (activeTab === "playerResults") {
     const playerId = $("result-player").value;
